@@ -1,0 +1,501 @@
+
+    <!DOCTYPE html>
+    <html>
+    <head>
+    <meta charset="UTF-8">
+    <title>Correlations - Elementary</title>
+    <style>
+    body { font-family: Arial, sans-serif; margin: 30px; background: #f7f8fa; }
+    h2 { text-align: center; }
+    .info { text-align: center; color: #555; line-height: 1.8; }
+    .table-container { max-width: 1200px; margin: 25px auto; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; background: white; border: 1px solid #999; }
+    th, td { padding: 12px; text-align: center; border: 1px solid #ccc; }
+    th { background: #0070ba; color: white; border-color: #00558e; }
+    tr:hover { background: #f0f5f9; }
+    a { color: #0070ba; text-decoration: none; }
+    </style>
+    </head>
+    <body>
+    <h2>Elementary</h2>
+    <div class="info">
+        <strong>Author(s):</strong> I. Ivec<br>
+        <strong>Candidates:</strong> 16<br>
+        <strong>Test connections:</strong> 51<br>
+        <strong>Estimated g-loading:</strong> 0.815<br>
+        <strong>Bootstrap uncertainty:</strong> ± 0.095 (95% range: 0.563-0.942)
+    </div>
+    <div class="table-container">
+    <table>
+    <thead><tr>
+        <th>Test Name</th><th>Author(s)</th><th>Spearman ρ</th>
+        <th>Pearson r</th><th>p value for r</th><th>Pairs</th>
+    </tr></thead>
+    <tbody>
+            <tr>
+                <td>Mach</td>
+                <td>N. Soulios</td>
+                <td>0.949</td>
+                <td>0.981</td>
+                <td><i>N/A</i></td>
+                <td>4</td>
+            </tr>
+        
+            <tr>
+                <td>Numerus Classic</td>
+                <td>I. Ivec</td>
+                <td>1.000</td>
+                <td>0.963</td>
+                <td><i>N/A</i></td>
+                <td>4</td>
+            </tr>
+        
+            <tr>
+                <td>LSHR Light</td>
+                <td>I. Ivec</td>
+                <td>1.000</td>
+                <td>0.952</td>
+                <td><i>N/A</i></td>
+                <td>4</td>
+            </tr>
+        
+            <tr>
+                <td>Numerus Light</td>
+                <td>I. Ivec</td>
+                <td>0.952</td>
+                <td>0.950</td>
+                <td><i>3.08e-04</i></td>
+                <td>8</td>
+            </tr>
+        
+            <tr>
+                <td>World Intelligence Test - WIT</td>
+                <td>J. Betts</td>
+                <td>0.800</td>
+                <td>0.947</td>
+                <td><i>N/A</i></td>
+                <td>4</td>
+            </tr>
+        
+            <tr>
+                <td>Strict Logic Sequences Examination I - SLSE I  </td>
+                <td>J. Wai</td>
+                <td>0.949</td>
+                <td>0.939</td>
+                <td><i>N/A</i></td>
+                <td>4</td>
+            </tr>
+        
+            <tr>
+                <td>Strict Logic Spatial Examination 48 - SLSE 48</td>
+                <td>J. Wai</td>
+                <td>0.800</td>
+                <td>0.933</td>
+                <td><i>N/A</i></td>
+                <td>4</td>
+            </tr>
+        
+            <tr>
+                <td>NIT Numerical</td>
+                <td>M.-A. Nydegger</td>
+                <td>0.886</td>
+                <td>0.889</td>
+                <td><i>0.018</i></td>
+                <td>6</td>
+            </tr>
+        
+            <tr>
+                <td>Lux 25</td>
+                <td>J. Betts</td>
+                <td>0.800</td>
+                <td>0.882</td>
+                <td><i>N/A</i></td>
+                <td>4</td>
+            </tr>
+        
+            <tr>
+                <td>FREE Fall</td>
+                <td>I. Ivec</td>
+                <td>0.705</td>
+                <td>0.864</td>
+                <td><i>0.006</i></td>
+                <td>8</td>
+            </tr>
+        
+            <tr>
+                <td>Numerus Delight</td>
+                <td>I. Ivec</td>
+                <td>0.949</td>
+                <td>0.863</td>
+                <td><i>N/A</i></td>
+                <td>4</td>
+            </tr>
+        
+            <tr>
+                <td>Verba 66</td>
+                <td>M. Predavec</td>
+                <td>0.800</td>
+                <td>0.860</td>
+                <td><i>0.061</i></td>
+                <td>5</td>
+            </tr>
+        
+            <tr>
+                <td>NIT Logical</td>
+                <td>M.-A. Nydegger</td>
+                <td>0.800</td>
+                <td>0.853</td>
+                <td><i>N/A</i></td>
+                <td>4</td>
+            </tr>
+        
+            <tr>
+                <td>NIT Verbal</td>
+                <td>M.-A. Nydegger</td>
+                <td>0.821</td>
+                <td>0.842</td>
+                <td><i>0.074</i></td>
+                <td>5</td>
+            </tr>
+        
+            <tr>
+                <td>Numerus Light 2</td>
+                <td>I. Ivec / T. Prousalis</td>
+                <td>0.889</td>
+                <td>0.821</td>
+                <td><i>0.024</i></td>
+                <td>7</td>
+            </tr>
+        
+            <tr>
+                <td>XVLingua</td>
+                <td>M. Predavec</td>
+                <td>0.800</td>
+                <td>0.816</td>
+                <td><i>N/A</i></td>
+                <td>4</td>
+            </tr>
+        
+            <tr>
+                <td>Numerus</td>
+                <td>I. Ivec</td>
+                <td>0.956</td>
+                <td>0.809</td>
+                <td><i>0.051</i></td>
+                <td>6</td>
+            </tr>
+        
+            <tr>
+                <td>Einplex</td>
+                <td>I. Ivec</td>
+                <td>0.721</td>
+                <td>0.802</td>
+                <td><i>0.030</i></td>
+                <td>7</td>
+            </tr>
+        
+            <tr>
+                <td>Hieroglyphica</td>
+                <td>M. Predavec</td>
+                <td>0.551</td>
+                <td>0.752</td>
+                <td><i>0.085</i></td>
+                <td>6</td>
+            </tr>
+        
+            <tr>
+                <td>Triplex</td>
+                <td>I. Ivec</td>
+                <td>0.316</td>
+                <td>0.738</td>
+                <td><i>N/A</i></td>
+                <td>4</td>
+            </tr>
+        
+            <tr>
+                <td>Lipt</td>
+                <td>I. Ivec</td>
+                <td>0.410</td>
+                <td>0.724</td>
+                <td><i>0.167</i></td>
+                <td>5</td>
+            </tr>
+        
+            <tr>
+                <td>Simtollect</td>
+                <td>I. Ivec</td>
+                <td>0.782</td>
+                <td>0.720</td>
+                <td><i>0.068</i></td>
+                <td>7</td>
+            </tr>
+        
+            <tr>
+                <td>NGT-F</td>
+                <td>T. Prousalis</td>
+                <td>0.725</td>
+                <td>0.688</td>
+                <td><i>0.199</i></td>
+                <td>5</td>
+            </tr>
+        
+            <tr>
+                <td>Mathema</td>
+                <td>J. Betts</td>
+                <td>0.643</td>
+                <td>0.687</td>
+                <td><i>0.060</i></td>
+                <td>8</td>
+            </tr>
+        
+            <tr>
+                <td>HI-Qlass</td>
+                <td>I. Ivec</td>
+                <td>0.735</td>
+                <td>0.657</td>
+                <td><i>0.156</i></td>
+                <td>6</td>
+            </tr>
+        
+            <tr>
+                <td>Sequentia Numerica I</td>
+                <td>A. Herkner</td>
+                <td>0.718</td>
+                <td>0.621</td>
+                <td><i>0.264</i></td>
+                <td>5</td>
+            </tr>
+        
+            <tr>
+                <td>Lexiq</td>
+                <td>N. Soulios</td>
+                <td>0.450</td>
+                <td>0.614</td>
+                <td><i>0.142</i></td>
+                <td>7</td>
+            </tr>
+        
+            <tr>
+                <td>PerspectIQ</td>
+                <td>T. Sellen</td>
+                <td>0.791</td>
+                <td>0.614</td>
+                <td><i>0.271</i></td>
+                <td>5</td>
+            </tr>
+        
+            <tr>
+                <td>LSHR</td>
+                <td>I. Ivec</td>
+                <td>0.673</td>
+                <td>0.605</td>
+                <td><i>0.150</i></td>
+                <td>7</td>
+            </tr>
+        
+            <tr>
+                <td>ASMuDi</td>
+                <td>J. Dorsey</td>
+                <td>0.778</td>
+                <td>0.577</td>
+                <td><i>N/A</i></td>
+                <td>4</td>
+            </tr>
+        
+            <tr>
+                <td>MCST 32</td>
+                <td>P.L. Miranda</td>
+                <td>0.359</td>
+                <td>0.548</td>
+                <td><i>0.339</i></td>
+                <td>5</td>
+            </tr>
+        
+            <tr>
+                <td>Alphabet </td>
+                <td>J. Dorsey</td>
+                <td>0.530</td>
+                <td>0.536</td>
+                <td><i>0.273</i></td>
+                <td>6</td>
+            </tr>
+        
+            <tr>
+                <td>Strict Logic Sequences Examination II - SLSE II</td>
+                <td>J. Wai</td>
+                <td>0.448</td>
+                <td>0.481</td>
+                <td><i>0.334</i></td>
+                <td>6</td>
+            </tr>
+        
+            <tr>
+                <td>WARP</td>
+                <td>N. Soulios</td>
+                <td>0.330</td>
+                <td>0.443</td>
+                <td><i>0.320</i></td>
+                <td>7</td>
+            </tr>
+        
+            <tr>
+                <td>AdSub</td>
+                <td>J. Dorsey</td>
+                <td>0.811</td>
+                <td>0.428</td>
+                <td><i>0.473</i></td>
+                <td>5</td>
+            </tr>
+        
+            <tr>
+                <td>NIT Abstract</td>
+                <td>M.-A. Nydegger</td>
+                <td>0.316</td>
+                <td>0.412</td>
+                <td><i>N/A</i></td>
+                <td>4</td>
+            </tr>
+        
+            <tr>
+                <td>Spectacular Reasoning Assessment - SPECTRA </td>
+                <td>J. Dorsey</td>
+                <td>0.500</td>
+                <td>0.396</td>
+                <td><i>N/A</i></td>
+                <td>4</td>
+            </tr>
+        
+            <tr>
+                <td>LSHR Classic</td>
+                <td>I. Ivec</td>
+                <td>0.687</td>
+                <td>0.395</td>
+                <td><i>0.333</i></td>
+                <td>8</td>
+            </tr>
+        
+            <tr>
+                <td>Triplex Light</td>
+                <td>I. Ivec</td>
+                <td>0.418</td>
+                <td>0.352</td>
+                <td><i>0.439</i></td>
+                <td>7</td>
+            </tr>
+        
+            <tr>
+                <td>Asterix*</td>
+                <td>J. Betts</td>
+                <td>0.447</td>
+                <td>0.311</td>
+                <td><i>N/A</i></td>
+                <td>4</td>
+            </tr>
+        
+            <tr>
+                <td>International Spatial Reasoning Contest 2018 / SEE30</td>
+                <td>T. Prousalis</td>
+                <td>0.371</td>
+                <td>0.258</td>
+                <td><i>0.621</i></td>
+                <td>6</td>
+            </tr>
+        
+            <tr>
+                <td>World Intelligence Championship 2014 - WIC2014</td>
+                <td>I. Ivec</td>
+                <td>0.000</td>
+                <td>0.231</td>
+                <td><i>0.709</i></td>
+                <td>5</td>
+            </tr>
+        
+            <tr>
+                <td>International Verbal Reasoning Contest 2018</td>
+                <td>T. Prousalis</td>
+                <td>0.308</td>
+                <td>0.135</td>
+                <td><i>0.829</i></td>
+                <td>5</td>
+            </tr>
+        
+            <tr>
+                <td>PatNum</td>
+                <td>J. Dorsey</td>
+                <td>0.026</td>
+                <td>0.109</td>
+                <td><i>0.862</i></td>
+                <td>5</td>
+            </tr>
+        
+            <tr>
+                <td>PerspectIQ Light	</td>
+                <td>T. Sellen</td>
+                <td>-0.200</td>
+                <td>0.030</td>
+                <td><i>N/A</i></td>
+                <td>4</td>
+            </tr>
+        
+            <tr>
+                <td>NIT Spatial</td>
+                <td>M.-A. Nydegger</td>
+                <td>0.257</td>
+                <td>0.025</td>
+                <td><i>0.962</i></td>
+                <td>6</td>
+            </tr>
+        
+            <tr>
+                <td>MCST 40</td>
+                <td>P.L. Miranda</td>
+                <td>-0.200</td>
+                <td>0.016</td>
+                <td><i>N/A</i></td>
+                <td>4</td>
+            </tr>
+        
+            <tr>
+                <td>Reduction Riddles</td>
+                <td>J. Dorsey</td>
+                <td>-0.400</td>
+                <td>-0.053</td>
+                <td><i>N/A</i></td>
+                <td>4</td>
+            </tr>
+        
+            <tr>
+                <td>Comprehensive Spatial Mental Inspection - COSMIC</td>
+                <td>J. Dorsey</td>
+                <td>-0.224</td>
+                <td>-0.124</td>
+                <td><i>0.842</i></td>
+                <td>5</td>
+            </tr>
+        
+            <tr>
+                <td>Online Advanced Spatial Intelligence Scale - OASIS</td>
+                <td>J. Dorsey</td>
+                <td>-0.211</td>
+                <td>-0.327</td>
+                <td><i>N/A</i></td>
+                <td>4</td>
+            </tr>
+        
+            <tr>
+                <td>Intellectual Spatial Orientation - ILLUSION </td>
+                <td>J. Dorsey</td>
+                <td>-0.816</td>
+                <td>-0.889</td>
+                <td><i>N/A</i></td>
+                <td>4</td>
+            </tr>
+        </tbody>
+    </table>
+    </div>
+    <p style="text-align:center;">
+        <a href="../external_test_g-loadings.html">Back to main report</a>
+    </p>
+    </body>
+    </html>
+    

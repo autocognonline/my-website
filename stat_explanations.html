@@ -84,7 +84,7 @@
     }
 
     .toc {
-      width: 320px;
+      width: 400px;
       border: 2px solid #000000;
       padding: 10px 10px;
       border-radius: 10px;
@@ -159,14 +159,15 @@
         <a class="toc-button" href="index.html">Back to main page</a>
       </div>
       <h2>Table of Contents</h2>
-      <small>Last update 23 November 2026</small>
+      <small>Last update 9 December 2026</small>
       <ul style="list-style-type: none; padding-left: 0;">
         <li><a href="#ivec-qual">Ivec Item Quality</a></li>
         <li><a href="#item-qual">Item Discrimination</a></li>
         <li><a href="#g-loading-subtest">g-loading for subtests</a></li>
         <li><a href="#dim">Test Dimensionality</a></li>
         <li><a href="#item-rest">Corrected Point-Biserial Correlation</a></li>
-        <li><a href="#g-loading">Estimated g-loading (external)</a></li>
+        <li><a href="#g-loading">Estimated g factor loading (Cooijmans method)</a></li>
+        <li><a href="#g-loading-new">Estimated g-loading (external)</a></li>
         <li><a href="#g-loading2">Estimated g-loading (internal)</a></li>
         <li><a href="#kurt">Excess Kurtosis</a></li>
         <li><a href="#skewness">Skewness</a></li>
@@ -587,7 +588,7 @@
 
       <hr>
 
-      <h1 id="g-loading">Estimated g-loading (external)</h1>
+      <h1 id="g-loading">Estimated g-loading (Cooijmans method)</h1>
       <h2>Description</h2>
       <div class="section">
         <p>
@@ -631,6 +632,89 @@
         </div>
       </div>
 
+      <a href="https://iq-tests-for-the-high-range.com/statistics/explained/estimated_g_factor_loading.html"
+            target="_blank" rel="noopener noreferrer">
+            Method used
+      </a>
+
+      <hr>
+    
+      <h1 id="g-loading-new">Estimated g-loading (external)</h1>
+
+      <h2>Description</h2>
+      <div class="section">
+        <p>
+          The estimated g-loading of a test measures its association with the general intelligence factor \(g\), representing the common variance shared across cognitive ability tests.
+        </p>
+        <p>
+          A higher g-loading indicates a stronger association with general intelligence, while a lower value indicates a greater contribution from abilities not captured by the general factor.
+        </p>
+        <p>
+          Estimates can be affected by sample size, measurement error, restricted score ranges, the quality and diversity of available comparison tests, errors in score reporting or recording, and candidate fraud. 
+        </p>
+      </div>
+
+      <h2>Definition</h2>
+
+      <div class="section">
+        <h3>1. General and group factors</h3>
+        <p>
+          The general-factor loading of each test is estimated using a bifactor model. 
+          Each standardized score is represented by one general factor and five orthogonal group factors.
+        </p>
+
+        <p>
+          The number of group factors was selected by testing alternative models with one to six group factors. 
+          The five-factor solution provided the best overall results among the tested configurations. 
+          This solution also corresponds to the five distinct item types observed among high range cognitive tests, providing an additional empirical rationale for the selected model structure.
+        </p>
+        <p>
+          In the equation below, \(x_i\) represents the standardized score of test \(i\); 
+          \(G\) is the general intelligence factor; \(S_1,\ldots,S_5\) are the five orthogonal group factors;
+          \(g_i\) is the loading of score \(i\) on the general factor; \(s_{i1},\ldots,s_{i5}\) are its loadings on the group factors; 
+          and \(\varepsilon_i\) represents the residual variance specific to that score.
+        </p>
+
+        <div class="math-block">
+          \(x_i = g_iG + \sum_{k=1}^{5}s_{ik}S_k + \varepsilon_i\)
+        </div>
+
+        <p>
+          The group factors are estimated from the observed correlation structure; they are not assigned based on a test's items type(s).
+        </p>
+      </div>
+
+      <div class="section">
+        <h3>2. Decomposition of observed correlations</h3>
+        <p>
+          Let \(r_{ij}\) denote the observed correlation between two standardized scores \(i\) and \(j\).
+          The corresponding model-implied correlation is expressed as the sum of their shared general-factor and group-factor contributions.
+          Here, \(g_i\) and \(g_j\) are their respective general-factor loadings, while \(s_{ik}\) and \(s_{jk}\) are their loadings on group factor \(k\).
+        </p>
+
+        <div class="math-block">
+          \(r_{ij} \approx g_i g_j + \sum_{k=1}^{5}s_{ik}s_{jk}\)
+        </div>
+
+        <p>
+          The model is fitted jointly to the available observed correlations. 
+          For tests developed by the author of this project, additional correlation matrices are available. 
+          The available subtest correlations are incorporated directly into the model-fitting process, alongside correlations between different tests.
+        </p>
+
+        <p>
+          This provides additional empirical information about the relationships between subtests, helping the model distinguish variance shared through the general factor from variance associated with group factors. 
+          The matrices are used as observed input to the fitting procedure, rather than as predefined factor structures or assumptions about which subtests measure the same ability.
+        </p>
+      </div>
+
+      <div class="section">
+        <h3>3. Estimation of the g-loading</h3>
+        <p>
+          The general and five group-factor loadings are estimated together to reproduce the observed correlation structure as closely as possible. The resulting general-factor loading, \(g_i\), is the estimated g-loading reported for each test.
+        </p>
+      </div>
+
       <div style="display: flex; justify-content: center;">
         <table style="max-width: 1200px;">
           <thead>
@@ -641,21 +725,62 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td>\(g_\text{est}  \ge 0.90\)</td><td>Exceptional</td><td>Exceptionally strong measure of general cognitive ability. Values this high are rarely achieved.</td></tr>
-            <tr><td>\(0.8 \le g_\text{est}  < 0.9\)</td><td>Excellent</td><td>Very strong measure of general cognitive ability, comparable to standardized cognitive tests.</td></tr>
-            <tr><td>\(0.7 \le g_\text{est}  < 0.8\)</td><td>Good</td><td>Strong measure of general cognitive ability, particularly meaningful for high range tests.</td></tr>
-            <tr><td>\(0.6 \le g_\text{est}  < 0.7\)</td><td>Acceptable</td><td>Meaningful measure of general cognitive ability, although specific abilities might contribute more substantially to the score.</td></tr>
-            <tr><td>\(0.5 \le g_\text{est}  < 0.6\)</td><td>Borderline</td><td>Provides useful information about general ability, but is better used as a subtest.</td></tr>
-            <tr><td>\(0.3\le g_\text{est}  < 0.5\)</td><td>Poor</td><td>Primarily reflects more specific cognitive abilities. A substantial number of such subtests would be needed to obtain a reliable estimate of general ability.</td></tr>
-            <tr><td>\(g_\text{est}  < 0.3\)</td><td>Problematic</td><td>Weak association with general cognitive ability. The test is better regarded as measuring a specific ability, if any.</td></tr>
+            <tr>
+              <td>\(g_\text{internal} \ge 0.95\)</td>
+              <td>Exceptional</td>
+              <td>
+                Values in this range are rarely observed.
+              </td>
+            </tr>
+            <tr>
+              <td>\(0.90 \le g_\text{internal} < 0.95\)</td>
+              <td>Very strong</td>
+              <td>
+                Comparable to values often found in comprehensive intelligence tests.
+              </td>
+            </tr>
+            <tr>
+              <td>\(0.80 \le g_\text{internal} < 0.90\)</td>
+              <td>Strong</td>
+              <td>
+                The general ability accounts for a large part of the score's variance.
+              </td>
+            </tr>
+            <tr>
+              <td>\(0.70 \le g_\text{internal} < 0.80\)</td>
+              <td>Moderate-strong</td>
+              <td>
+                Clear general factor saturation but specific abilities have some contribution.
+              </td>
+            </tr>
+            <tr>
+              <td>\(0.60 \le g_\text{internal} < 0.70\)</td>
+              <td>Moderate</td>
+              <td>
+                A meaningful general factor is present alongside substantial contributions from more specific abilities.
+              </td>
+            </tr>
+            <tr>
+              <td>\(0.50 \le g_\text{internal} < 0.60\)</td>
+              <td>Limited</td>
+              <td>
+                The general factor is present but accounts for a limited part of the score's variance. Values in this range can be expected for narrower cognitive subtests.
+              </td>
+            </tr>
+            <tr>
+              <td>\(g_\text{internal} < 0.50\)</td>
+              <td>Weak</td>
+              <td>
+                Relatively little of the score's variance is associated with the
+                general factor.
+              </td>
+            </tr>
           </tbody>
         </table>
       </div>
-      <p>These categories are intended as practical benchmarks for comparing cognitive tests using this metric. They should not be confused with g-loadings derived from factor analysis. </p>
-      <a href="https://iq-tests-for-the-high-range.com/statistics/explained/estimated_g_factor_loading.html"
-            target="_blank" rel="noopener noreferrer">
-            Method used
-      </a>
+      <p>
+        These categories are intended as practical benchmarks for comparing cognitive tests using this metric. They are descriptive rather than formal psychometric classifications.
+      </p>
 
       <hr>
 
@@ -736,7 +861,7 @@
         <table style="max-width: 1200px;">
           <thead>
             <tr style="background-color: #0070ba; color: white; font-size: 21px;">
-              <th style="min-width: 250px;">Internal g-loading</th>
+              <th style="min-width: 250px;">Estimated g-loading</th>
               <th>Interpretation</th>
               <th>Comment</th>
             </tr>
@@ -789,8 +914,7 @@
               <td>Weak</td>
               <td>
                 Relatively little of the score's variance is associated with the
-                general factor. This can be appropriate for tests or subtests
-                designed to measure a more specific ability.
+                general factor.
               </td>
             </tr>
           </tbody>
@@ -804,7 +928,6 @@
       </p>
 
       <hr>
-
 
       <h1 id="kurt">Excess Kurtosis</h1>
       <h2>Description</h2>
