@@ -159,7 +159,7 @@
         <a class="toc-button" href="index.html">Back to main page</a>
       </div>
       <h2>Table of Contents</h2>
-      <small>Last update 9 December 2026</small>
+      <small>Last update 12 December 2026</small>
       <ul style="list-style-type: none; padding-left: 0;">
         <li><a href="#ivec-qual">Ivec Item Quality</a></li>
         <li><a href="#item-qual">Item Discrimination</a></li>
@@ -641,81 +641,102 @@
     
       <h1 id="g-loading-new">Estimated g-loading (external)</h1>
 
-      <h2>Description</h2>
-      <div class="section">
-        <p>
-          The estimated g-loading of a test measures its association with the general intelligence factor \(g\), representing the common variance shared across cognitive ability tests.
-        </p>
-        <p>
-          The estimated g-loading ranges from -1 to 1. 
-          Values closer to 1 indicate a stronger positive association with general intelligence, values closer to 0 indicates a greater contribution from abilities not captured by the general factor,
-          and values closer to -1 indicate a stronger negative association.
-        </p>
-        <p>
-          Estimates can be affected by sample size, measurement error, restricted score ranges, the quality and diversity of available comparison tests, errors in score reporting or recording, and candidate fraud. 
-        </p>
-      </div>
+<h2>Description</h2>
+<div class="section">
+  <p>
+    The estimated g-loading of a test measures its association with the general intelligence factor \(g\), representing the common variance shared across cognitive ability tests.
+  </p>
+  <p>
+    The estimated g-loading ranges from -1 to 1.
+    Values closer to 1 indicate a stronger positive association with the general factor, values closer to 0 indicate a weaker association, and values closer to -1 indicate a stronger negative association.
+  </p>
+  <p>
+    Estimates can be affected by sample size, measurement error, restricted score ranges, the quality and diversity of available comparison tests, errors in score reporting or recording, and candidate fraud.
+  </p>
+</div>
 
-      <h2>Definition</h2>
+<h2>Definition</h2>
 
-      <div class="section">
-        <h3>1. General and group factors</h3>
-        <p>
-          The general-factor loading of each test is estimated using a bifactor model. 
-          Each standardized score is represented by one general factor and five orthogonal group factors.
-        </p>
+<div class="section">
+  <h3>1. General and group factors</h3>
+  <p>
+    The correlation structure is modelled using one general factor and five orthogonal group factors.
+    Each standardized score is represented by a loading on the general factor and loadings on the five group factors.
+  </p>
 
-        <p>
-          The number of group factors was selected by testing alternative models with one to six group factors. 
-          The five-factor solution provided the best overall results among the tested configurations. 
-          This solution also corresponds to the five distinct item types observed among high range cognitive tests, providing an additional empirical rationale for the selected model structure.
-        </p>
-        <p>
-          In the equation below, \(x_i\) represents the standardized score of test \(i\); 
-          \(G\) is the general intelligence factor; \(S_1,\ldots,S_5\) are the five orthogonal group factors;
-          \(g_i\) is the loading of score \(i\) on the general factor; \(s_{i1},\ldots,s_{i5}\) are its loadings on the group factors; 
-          and \(\varepsilon_i\) represents the residual variance specific to that score.
-        </p>
+  <p>
+    In the equation below, \(x_i\) represents the standardized score of test \(i\);
+    \(G\) is the general intelligence factor; \(S_1,\ldots,S_5\) are the five orthogonal group factors;
+    \(g_i\) is the loading of score \(i\) on the general factor; \(s_{i1},\ldots,s_{i5}\) are its loadings on the group factors;
+    and \(\varepsilon_i\) represents the residual variance specific to that score.
+  </p>
 
-        <div class="math-block">
-          \(x_i = g_iG + \sum_{k=1}^{5}s_{ik}S_k + \varepsilon_i\)
-        </div>
+  <div class="math-block">
+    \(x_i = g_iG + \sum_{k=1}^{5}s_{ik}S_k + \varepsilon_i\)
+  </div>
 
-        <p>
-          The group factors are estimated from the observed correlation structure; they are not assigned based on a test's items type(s).
-        </p>
-      </div>
+  <p>
+    The group-factor loadings are estimated from the observed correlation structure.
+    They are not constrained according to a test's item types: a test may load on any combination of group factors.
+    The group-factor axes are oriented using the five domain labels to provide a consistent interpretation, but this does not restrict individual tests to a particular domain.
+  </p>
+</div>
 
-      <div class="section">
-        <h3>2. Decomposition of observed correlations</h3>
-        <p>
-          Let \(r_{ij}\) denote the observed correlation between two standardized scores \(i\) and \(j\).
-          The corresponding model-implied correlation is expressed as the sum of their shared general-factor and group-factor contributions.
-          Here, \(g_i\) and \(g_j\) are their respective general-factor loadings, while \(s_{ik}\) and \(s_{jk}\) are their loadings on group factor \(k\).
-        </p>
+<div class="section">
+  <h3>2. Decomposition of observed correlations</h3>
+  <p>
+    Let \(r_{ij}\) denote the observed correlation between two standardized scores \(i\) and \(j\).
+    The corresponding model-implied correlation is expressed as the sum of their shared general-factor and group-factor contributions.
+    Here, \(g_i\) and \(g_j\) are their respective general-factor loadings, while \(s_{ik}\) and \(s_{jk}\) are their loadings on group factor \(k\).
+  </p>
 
-        <div class="math-block">
-          \(r_{ij} \approx g_i g_j + \sum_{k=1}^{5}s_{ik}s_{jk}\)
-        </div>
+  <div class="math-block">
+    \(r_{ij} \approx g_i g_j + \sum_{k=1}^{5}s_{ik}s_{jk}\)
+  </div>
 
-        <p>
-          The model is fitted jointly to the available observed correlations. 
-          For tests developed by the author of this project, additional correlation matrices are available. 
-          The available subtest correlations are incorporated directly into the model-fitting process, alongside correlations between different tests.
-        </p>
+  <p>
+    The model is fitted jointly to the available observed correlations.
+    This includes correlations between different tests as well as available subtest correlations.
+    Subtest correlations provide additional information about the relationships between related cognitive measures and help estimate the underlying loading structure.
+  </p>
 
-        <p>
-          This provides additional empirical information about the relationships between subtests, helping the model distinguish variance shared through the general factor from variance associated with group factors. 
-          The matrices are used as observed input to the fitting procedure, rather than as predefined factor structures or assumptions about which subtests measure the same ability.
-        </p>
-      </div>
+  <p>Subtests are also used to identify five domain-specific loading subspaces: Numerical, Verbal, Spatial, Logical, and Abstract.</p>
 
-      <div class="section">
-        <h3>3. Estimation of the g-loading</h3>
-        <p>
-          The general and five group-factor loadings are estimated together to reproduce the observed correlation structure as closely as possible. The resulting general-factor loading, \(g_i\), is the estimated g-loading reported for each test.
-        </p>
-      </div>
+  <p>
+    These domain labels are used to identify the general-factor direction within the fitted loading space.
+    They do not prescribe the group-factor loadings of individual tests or impose predefined factor structures on the observed correlations.
+  </p>
+</div>
+
+<div class="section">
+  <h3>3. Identification of the general-factor direction</h3>
+  <p>The general-factor direction is identified using the common structure across the five domain-specific subspaces.</p>
+
+  <p>
+    For each domain, the leading two directions of its anchor-subtest loading space are retained.
+    These directions define a subspace representing the main shared loading patterns within that domain.
+    A projection matrix is constructed for each domain, and the five projection matrices are summed.
+  </p>
+
+  <p>
+    The general-factor direction is defined as the leading eigenvector of this summed projection matrix.
+    This identifies the dimension most consistently represented across the different cognitive domains.
+  </p>
+
+</div>
+
+<div class="section">
+  <h3>4. Estimation of the g-loading</h3>
+  <p>
+    Once the general-factor direction has been identified, each test's fitted loading vector is expressed relative to that direction and the five orthogonal group-factor directions.
+    The test's coordinate along the general-factor direction is its estimated g-loading, \(g_i\).
+    Its remaining five coordinates are its group-factor loadings.
+  </p>
+
+  <p>
+    The reported g-loading therefore reflects how strongly a test is associated with the common dimension identified across the five cognitive domains, rather than simply its overall association with the other tests in the database.
+  </p>
+</div>
 
       <div style="display: flex; justify-content: center;">
         <table style="max-width: 1200px;">
