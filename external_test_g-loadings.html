@@ -35,13 +35,6 @@ td.g-cell a {
     text-decoration: none;
 }
 td.g-cell a:hover { text-decoration: none; filter: brightness(0.94); }
-.g-at-least-095 { background-color: #D8B4FE; }
-.g-090-to-095 { background-color: #93C5FD; }
-.g-080-to-090 { background-color: #86EFAC; }
-.g-070-to-080 { background-color: #FDE68A; }
-.g-060-to-070 { background-color: #FDBA74; }
-.g-050-to-060 { background-color: #ff9393; }
-.g-below-050 { background-color: #e43333; }
 .g-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 12px auto 20px; max-width: 1300px; }
 .g-legend span { display: inline-block; padding: 6px 10px; border: 1px solid #bbb; border-radius: 5px; color: #111; font-size: 13px; }
 .subtitle { text-align: center; color: #666; }
@@ -59,12 +52,12 @@ td.g-cell a:hover { text-decoration: none; filter: brightness(0.94); }
 </script>
 </head>
 <body>
-<h1>External tests g-loadings comparison v3</h1>
-<h2>9 December 2026</h2>
+<h1>External tests g-loadings comparison v4.2</h1>
+<h2>12 December 2026</h2>
 
 <div class="intro">
     <p>This page presents estimated <a href="stat_explanations.html#g-loading-new">g-loadings</a> for external cognitive tests for which a sufficient amount of data are available in the database.
-    These estimates should be considered preliminary, as the available sample sizes and test connections are still quite limited.</p>
+    These estimates are experimental and should be considered preliminary, as the available sample sizes and test connections are quite limited.</p>
 
     <p>A "test connection" refers to a valid correlation computed between the test in question and another test in the database.</p>
 
@@ -77,11 +70,13 @@ td.g-cell a:hover { text-decoration: none; filter: brightness(0.94); }
 
     <p>Clicking on a g-loading cell provides access to the corresponding detailed report, containing all the computed individual correlations.</p>
 
-    <p>g-loadings are estimated using a general factor and five group factors. Correlations between tests are fitted jointly using Fisher-z transformed correlations weighted by their sampling uncertainty.</p>
+    <p>g-loadings are estimated using a general factor identified as the direction common across the Numerical, Verbal, Spatial, Logical and Abstract loading subspaces. 
+    These subspaces are estimated from full tests classified by their test type. 
+    Correlations are fitted jointly using Fisher-z transformed correlations weighted by their sampling uncertainty.</p>
 </div>
 
 <p class="subtitle">
-42 tests listed out of 738 external tests |
+37 tests listed out of 741 external tests |
 Minimum score pairs per correlation: 4 |
 Maximum bootstrap SD: 0.15
 </p>
@@ -99,203 +94,13 @@ Maximum bootstrap SD: 0.15
 </tr></thead>
 <tbody>
         <tr>
-            <td>INSC 2024 - NGTF</td>
+            <td>Tetraktys - NC 2026</td>
             <td>T. Prousalis</td>
-            <td>34</td>
-            <td>120</td>
-            <td>0.594</td>
-            <td class="g-cell g-090-to-095"><a href="Individual_Test_Correlations/insc2024_596.html">0.916</a></td>
-            <td>± 0.054 (95% range: 0.780-0.972)</td>
-        </tr>
-    
-        <tr>
-            <td>NVRA 80</td>
-            <td>T. Prousalis</td>
-            <td>28</td>
-            <td>79</td>
-            <td>0.687</td>
-            <td class="g-cell g-090-to-095"><a href="Individual_Test_Correlations/nvra80_634.html">0.906</a></td>
-            <td>± 0.065 (95% range: 0.731-0.976)</td>
-        </tr>
-    
-        <tr>
-            <td>Cooijmans Intelligence Test - Form 3E (CIT3E)</td>
-            <td>P. Cooijmans</td>
-            <td>9</td>
-            <td>81</td>
-            <td>0.630</td>
-            <td class="g-cell g-090-to-095"><a href="Individual_Test_Correlations/cit3_58.html">0.904</a></td>
-            <td>± 0.148 (95% range: 0.507-0.974)</td>
-        </tr>
-    
-        <tr>
-            <td>Numerus Light 2</td>
-            <td>I. Ivec / T. Prousalis</td>
-            <td>25</td>
-            <td>93</td>
-            <td>0.611</td>
-            <td class="g-cell g-080-to-090"><a href="Individual_Test_Correlations/numeruslight2_37.html">0.899</a></td>
-            <td>± 0.064 (95% range: 0.716-0.964)</td>
-        </tr>
-    
-        <tr>
-            <td>Logos Test - VC 2026</td>
-            <td>T. Prousalis</td>
-            <td>15</td>
-            <td>79</td>
-            <td>0.557</td>
-            <td class="g-cell g-080-to-090"><a href="Individual_Test_Correlations/logostest_664.html">0.891</a></td>
-            <td>± 0.141 (95% range: 0.363-0.961)</td>
-        </tr>
-    
-        <tr>
-            <td>International Numerical Sequences Contest 2017 / NPRA-F</td>
-            <td>T. Prousalis</td>
-            <td>54</td>
-            <td>96</td>
-            <td>0.590</td>
-            <td class="g-cell g-080-to-090"><a href="Individual_Test_Correlations/npra-f_637.html">0.865</a></td>
-            <td>± 0.066 (95% range: 0.717-0.954)</td>
-        </tr>
-    
-        <tr>
-            <td>VGT-F</td>
-            <td>T. Prousalis</td>
-            <td>25</td>
-            <td>84</td>
-            <td>0.611</td>
-            <td class="g-cell g-080-to-090"><a href="Individual_Test_Correlations/vgt-f_449.html">0.863</a></td>
-            <td>± 0.107 (95% range: 0.533-0.967)</td>
-        </tr>
-    
-        <tr>
-            <td>Einplex</td>
-            <td>I. Ivec</td>
-            <td>59</td>
-            <td>172</td>
-            <td>0.574</td>
-            <td class="g-cell g-080-to-090"><a href="Individual_Test_Correlations/einplex_29.html">0.852</a></td>
-            <td>± 0.064 (95% range: 0.717-0.957)</td>
-        </tr>
-    
-        <tr>
-            <td>The Sargasso Test</td>
-            <td>P. Cooijmans</td>
-            <td>9</td>
-            <td>83</td>
-            <td>0.622</td>
-            <td class="g-cell g-080-to-090"><a href="Individual_Test_Correlations/sargasso_116.html">0.852</a></td>
-            <td>± 0.112 (95% range: 0.566-0.958)</td>
-        </tr>
-    
-        <tr>
-            <td>Strict Logic Sequences Examination II - SLSE II</td>
-            <td>J. Wai</td>
-            <td>50</td>
-            <td>74</td>
-            <td>0.510</td>
-            <td class="g-cell g-080-to-090"><a href="Individual_Test_Correlations/slseii_16.html">0.851</a></td>
-            <td>± 0.106 (95% range: 0.588-0.957)</td>
-        </tr>
-    
-        <tr>
-            <td>Logima Strictica 36 - LS 36</td>
-            <td>R. Lato</td>
-            <td>58</td>
-            <td>62</td>
-            <td>0.565</td>
-            <td class="g-cell g-080-to-090"><a href="Individual_Test_Correlations/ls36_18.html">0.839</a></td>
-            <td>± 0.093 (95% range: 0.623-0.964)</td>
-        </tr>
-    
-        <tr>
-            <td>Simtollect</td>
-            <td>I. Ivec</td>
-            <td>28</td>
-            <td>95</td>
-            <td>0.608</td>
-            <td class="g-cell g-080-to-090"><a href="Individual_Test_Correlations/simtollect_28.html">0.836</a></td>
-            <td>± 0.110 (95% range: 0.566-0.967)</td>
-        </tr>
-    
-        <tr>
-            <td>Strict Logic Sequences Examination I - SLSE I  </td>
-            <td>J. Wai</td>
-            <td>47</td>
-            <td>135</td>
-            <td>0.543</td>
-            <td class="g-cell g-080-to-090"><a href="Individual_Test_Correlations/slsei_14.html">0.833</a></td>
-            <td>± 0.073 (95% range: 0.680-0.951)</td>
-        </tr>
-    
-        <tr>
-            <td>Numerus Light</td>
-            <td>I. Ivec</td>
-            <td>69</td>
-            <td>106</td>
-            <td>0.573</td>
-            <td class="g-cell g-080-to-090"><a href="Individual_Test_Correlations/numeruslight_36.html">0.827</a></td>
-            <td>± 0.067 (95% range: 0.703-0.954)</td>
-        </tr>
-    
-        <tr>
-            <td>HI-Qlass</td>
-            <td>I. Ivec</td>
-            <td>19</td>
-            <td>39</td>
-            <td>0.657</td>
-            <td class="g-cell g-080-to-090"><a href="Individual_Test_Correlations/hiqlass_655.html">0.823</a></td>
-            <td>± 0.085 (95% range: 0.630-0.956)</td>
-        </tr>
-    
-        <tr>
-            <td>Strict Logic Spatial Examination 48 - SLSE 48</td>
-            <td>J. Wai</td>
-            <td>50</td>
-            <td>63</td>
-            <td>0.550</td>
-            <td class="g-cell g-080-to-090"><a href="Individual_Test_Correlations/slse48_15.html">0.815</a></td>
-            <td>± 0.138 (95% range: 0.446-0.960)</td>
-        </tr>
-    
-        <tr>
-            <td>Elementary</td>
-            <td>I. Ivec</td>
-            <td>16</td>
-            <td>51</td>
-            <td>0.557</td>
-            <td class="g-cell g-080-to-090"><a href="Individual_Test_Correlations/elementary_32.html">0.815</a></td>
-            <td>± 0.095 (95% range: 0.563-0.942)</td>
-        </tr>
-    
-        <tr>
-            <td>Levant</td>
-            <td>D. Kutle</td>
-            <td>16</td>
-            <td>67</td>
-            <td>0.481</td>
-            <td class="g-cell g-080-to-090"><a href="Individual_Test_Correlations/levant_464.html">0.815</a></td>
-            <td>± 0.143 (95% range: 0.381-0.940)</td>
-        </tr>
-    
-        <tr>
-            <td>Triplex</td>
-            <td>I. Ivec</td>
-            <td>30</td>
-            <td>107</td>
-            <td>0.478</td>
-            <td class="g-cell g-080-to-090"><a href="Individual_Test_Correlations/triplex_30.html">0.806</a></td>
-            <td>± 0.143 (95% range: 0.425-0.933)</td>
-        </tr>
-    
-        <tr>
-            <td>Hat-triq</td>
-            <td>A. Andersson</td>
-            <td>32</td>
-            <td>61</td>
-            <td>0.603</td>
-            <td class="g-cell g-080-to-090"><a href="Individual_Test_Correlations/hat-triq_444.html">0.806</a></td>
-            <td>± 0.136 (95% range: 0.485-0.958)</td>
+            <td>17</td>
+            <td>73</td>
+            <td>0.609</td>
+            <td class="g-cell" style="background-color: #8FD2E4;"><a href="Individual_Test_Correlations/tetraktys_665.html">0.919</a></td>
+            <td>± 0.103 (95% range: 0.604-0.964)</td>
         </tr>
     
         <tr>
@@ -304,118 +109,88 @@ Maximum bootstrap SD: 0.15
             <td>38</td>
             <td>76</td>
             <td>0.576</td>
-            <td class="g-cell g-080-to-090"><a href="Individual_Test_Correlations/mach_190.html">0.804</a></td>
-            <td>± 0.111 (95% range: 0.539-0.952)</td>
+            <td class="g-cell" style="background-color: #8CDBD2;"><a href="Individual_Test_Correlations/mach_190.html">0.897</a></td>
+            <td>± 0.131 (95% range: 0.465-0.957)</td>
         </tr>
     
         <tr>
-            <td>World Intelligence Championship 2014 - WIC2014</td>
-            <td>I. Ivec</td>
-            <td>44</td>
-            <td>64</td>
-            <td>0.498</td>
-            <td class="g-cell g-080-to-090"><a href="Individual_Test_Correlations/wic2014_639.html">0.804</a></td>
-            <td>± 0.120 (95% range: 0.425-0.917)</td>
+            <td>The Sargasso Test</td>
+            <td>P. Cooijmans</td>
+            <td>9</td>
+            <td>83</td>
+            <td>0.622</td>
+            <td class="g-cell" style="background-color: #8CDBD2;"><a href="Individual_Test_Correlations/sargasso_116.html">0.897</a></td>
+            <td>± 0.114 (95% range: 0.650-0.979)</td>
         </tr>
     
         <tr>
-            <td>LSHR Light</td>
-            <td>I. Ivec</td>
-            <td>60</td>
-            <td>119</td>
-            <td>0.603</td>
-            <td class="g-cell g-070-to-080"><a href="Individual_Test_Correlations/lshrlight_26.html">0.795</a></td>
-            <td>± 0.087 (95% range: 0.625-0.957)</td>
-        </tr>
-    
-        <tr>
-            <td>Arcanum</td>
-            <td>D. Kutle</td>
-            <td>35</td>
-            <td>144</td>
-            <td>0.457</td>
-            <td class="g-cell g-070-to-080"><a href="Individual_Test_Correlations/arcanum_446.html">0.757</a></td>
-            <td>± 0.094 (95% range: 0.541-0.928)</td>
-        </tr>
-    
-        <tr>
-            <td>International Verbal Reasoning Contest 2017 / VCAA</td>
-            <td>T. Prousalis</td>
-            <td>52</td>
-            <td>91</td>
-            <td>0.516</td>
-            <td class="g-cell g-070-to-080"><a href="Individual_Test_Correlations/vcaa_636.html">0.747</a></td>
-            <td>± 0.099 (95% range: 0.531-0.911)</td>
-        </tr>
-    
-        <tr>
-            <td>LSHR</td>
-            <td>I. Ivec</td>
-            <td>25</td>
-            <td>60</td>
-            <td>0.595</td>
-            <td class="g-cell g-070-to-080"><a href="Individual_Test_Correlations/lshr_25.html">0.741</a></td>
-            <td>± 0.123 (95% range: 0.474-0.945)</td>
-        </tr>
-    
-        <tr>
-            <td>Comprehensive Spatial Mental Inspection - COSMIC</td>
-            <td>J. Dorsey</td>
-            <td>78</td>
-            <td>146</td>
-            <td>0.435</td>
-            <td class="g-cell g-070-to-080"><a href="Individual_Test_Correlations/cosmic_281.html">0.737</a></td>
-            <td>± 0.129 (95% range: 0.414-0.914)</td>
-        </tr>
-    
-        <tr>
-            <td>X&amp;Y</td>
-            <td>P.L. Miranda</td>
-            <td>33</td>
-            <td>64</td>
-            <td>0.517</td>
-            <td class="g-cell g-070-to-080"><a href="Individual_Test_Correlations/x_y_59.html">0.737</a></td>
-            <td>± 0.137 (95% range: 0.404-0.941)</td>
-        </tr>
-    
-        <tr>
-            <td>Hieroglyphica</td>
-            <td>M. Predavec</td>
-            <td>53</td>
-            <td>150</td>
-            <td>0.435</td>
-            <td class="g-cell g-070-to-080"><a href="Individual_Test_Correlations/hieroglyphica_57.html">0.708</a></td>
-            <td>± 0.130 (95% range: 0.427-0.906)</td>
-        </tr>
-    
-        <tr>
-            <td>Numerus</td>
-            <td>I. Ivec</td>
-            <td>70</td>
-            <td>109</td>
-            <td>0.464</td>
-            <td class="g-cell g-060-to-070"><a href="Individual_Test_Correlations/numerus_33.html">0.694</a></td>
-            <td>± 0.117 (95% range: 0.451-0.901)</td>
-        </tr>
-    
-        <tr>
-            <td>NPRA-R</td>
+            <td>INSC 2024 - NGTF</td>
             <td>T. Prousalis</td>
             <td>34</td>
-            <td>57</td>
-            <td>0.513</td>
-            <td class="g-cell g-060-to-070"><a href="Individual_Test_Correlations/nprar_127.html">0.691</a></td>
-            <td>± 0.121 (95% range: 0.464-0.937)</td>
+            <td>120</td>
+            <td>0.594</td>
+            <td class="g-cell" style="background-color: #8CDCD0;"><a href="Individual_Test_Correlations/insc2024_596.html">0.895</a></td>
+            <td>± 0.065 (95% range: 0.727-0.967)</td>
         </tr>
     
         <tr>
-            <td>International Verbal Reasoning Contest 2018</td>
+            <td>Numerus Delight</td>
+            <td>I. Ivec</td>
+            <td>14</td>
+            <td>69</td>
+            <td>0.572</td>
+            <td class="g-cell" style="background-color: #8CDDCE;"><a href="Individual_Test_Correlations/numerusdelight_35.html">0.893</a></td>
+            <td>± 0.146 (95% range: 0.482-0.947)</td>
+        </tr>
+    
+        <tr>
+            <td>NVRA 80</td>
             <td>T. Prousalis</td>
-            <td>49</td>
-            <td>89</td>
-            <td>0.511</td>
-            <td class="g-cell g-060-to-070"><a href="Individual_Test_Correlations/ivrc2018_692.html">0.689</a></td>
-            <td>± 0.109 (95% range: 0.465-0.873)</td>
+            <td>28</td>
+            <td>79</td>
+            <td>0.687</td>
+            <td class="g-cell" style="background-color: #89E6BD;"><a href="Individual_Test_Correlations/nvra80_634.html">0.871</a></td>
+            <td>± 0.078 (95% range: 0.646-0.950)</td>
+        </tr>
+    
+        <tr>
+            <td>VGT-F</td>
+            <td>T. Prousalis</td>
+            <td>25</td>
+            <td>84</td>
+            <td>0.611</td>
+            <td class="g-cell" style="background-color: #88E8BA;"><a href="Individual_Test_Correlations/vgt-f_449.html">0.868</a></td>
+            <td>± 0.126 (95% range: 0.471-0.967)</td>
+        </tr>
+    
+        <tr>
+            <td>Numerus Classic</td>
+            <td>I. Ivec</td>
+            <td>37</td>
+            <td>56</td>
+            <td>0.672</td>
+            <td class="g-cell" style="background-color: #88EAB6;"><a href="Individual_Test_Correlations/numerusclassic_34.html">0.862</a></td>
+            <td>± 0.081 (95% range: 0.627-0.940)</td>
+        </tr>
+    
+        <tr>
+            <td>International Numerical Sequences Contest 2017 / NPRA-F</td>
+            <td>T. Prousalis</td>
+            <td>54</td>
+            <td>96</td>
+            <td>0.590</td>
+            <td class="g-cell" style="background-color: #87ECB1;"><a href="Individual_Test_Correlations/npra-f_637.html">0.857</a></td>
+            <td>± 0.079 (95% range: 0.631-0.959)</td>
+        </tr>
+    
+        <tr>
+            <td>Strict Logic Sequences Examination II - SLSE II</td>
+            <td>J. Wai</td>
+            <td>50</td>
+            <td>74</td>
+            <td>0.510</td>
+            <td class="g-cell" style="background-color: #88EFAC;"><a href="Individual_Test_Correlations/slseii_16.html">0.849</a></td>
+            <td>± 0.126 (95% range: 0.505-0.957)</td>
         </tr>
     
         <tr>
@@ -424,8 +199,118 @@ Maximum bootstrap SD: 0.15
             <td>36</td>
             <td>50</td>
             <td>0.453</td>
-            <td class="g-cell g-060-to-070"><a href="Individual_Test_Correlations/logicaverbalis_450.html">0.679</a></td>
-            <td>± 0.120 (95% range: 0.486-0.925)</td>
+            <td class="g-cell" style="background-color: #88EFAB;"><a href="Individual_Test_Correlations/logicaverbalis_450.html">0.848</a></td>
+            <td>± 0.136 (95% range: 0.406-0.937)</td>
+        </tr>
+    
+        <tr>
+            <td>Elementary</td>
+            <td>I. Ivec</td>
+            <td>16</td>
+            <td>51</td>
+            <td>0.557</td>
+            <td class="g-cell" style="background-color: #8BEFAA;"><a href="Individual_Test_Correlations/elementary_32.html">0.845</a></td>
+            <td>± 0.112 (95% range: 0.498-0.934)</td>
+        </tr>
+    
+        <tr>
+            <td>Strict Logic Sequences Examination I - SLSE I  </td>
+            <td>J. Wai</td>
+            <td>47</td>
+            <td>135</td>
+            <td>0.543</td>
+            <td class="g-cell" style="background-color: #8DEEAA;"><a href="Individual_Test_Correlations/slsei_14.html">0.844</a></td>
+            <td>± 0.082 (95% range: 0.635-0.953)</td>
+        </tr>
+    
+        <tr>
+            <td>Numerus Light 2</td>
+            <td>I. Ivec / T. Prousalis</td>
+            <td>25</td>
+            <td>93</td>
+            <td>0.611</td>
+            <td class="g-cell" style="background-color: #92EEA9;"><a href="Individual_Test_Correlations/numeruslight2_37.html">0.840</a></td>
+            <td>± 0.081 (95% range: 0.633-0.942)</td>
+        </tr>
+    
+        <tr>
+            <td>Numerus Light</td>
+            <td>I. Ivec</td>
+            <td>69</td>
+            <td>106</td>
+            <td>0.573</td>
+            <td class="g-cell" style="background-color: #94EEA8;"><a href="Individual_Test_Correlations/numeruslight_36.html">0.838</a></td>
+            <td>± 0.089 (95% range: 0.631-0.957)</td>
+        </tr>
+    
+        <tr>
+            <td>Strict Logic Spatial Examination 48 - SLSE 48</td>
+            <td>J. Wai</td>
+            <td>50</td>
+            <td>63</td>
+            <td>0.550</td>
+            <td class="g-cell" style="background-color: #9EEDA5;"><a href="Individual_Test_Correlations/slse48_15.html">0.830</a></td>
+            <td>± 0.147 (95% range: 0.361-0.946)</td>
+        </tr>
+    
+        <tr>
+            <td>Einplex</td>
+            <td>I. Ivec</td>
+            <td>59</td>
+            <td>172</td>
+            <td>0.574</td>
+            <td class="g-cell" style="background-color: #B9EB9E;"><a href="Individual_Test_Correlations/einplex_29.html">0.808</a></td>
+            <td>± 0.086 (95% range: 0.612-0.944)</td>
+        </tr>
+    
+        <tr>
+            <td>Logima Strictica 36 - LS 36</td>
+            <td>R. Lato</td>
+            <td>58</td>
+            <td>62</td>
+            <td>0.565</td>
+            <td class="g-cell" style="background-color: #C9EA99;"><a href="Individual_Test_Correlations/ls36_18.html">0.794</a></td>
+            <td>± 0.110 (95% range: 0.548-0.944)</td>
+        </tr>
+    
+        <tr>
+            <td>Simtollect</td>
+            <td>I. Ivec</td>
+            <td>28</td>
+            <td>95</td>
+            <td>0.608</td>
+            <td class="g-cell" style="background-color: #CBEA98;"><a href="Individual_Test_Correlations/simtollect_28.html">0.792</a></td>
+            <td>± 0.134 (95% range: 0.480-0.957)</td>
+        </tr>
+    
+        <tr>
+            <td>LSHR</td>
+            <td>I. Ivec</td>
+            <td>25</td>
+            <td>60</td>
+            <td>0.595</td>
+            <td class="g-cell" style="background-color: #E1E892;"><a href="Individual_Test_Correlations/lshr_25.html">0.774</a></td>
+            <td>± 0.144 (95% range: 0.402-0.942)</td>
+        </tr>
+    
+        <tr>
+            <td>LSHR Light</td>
+            <td>I. Ivec</td>
+            <td>60</td>
+            <td>119</td>
+            <td>0.603</td>
+            <td class="g-cell" style="background-color: #F3E78D;"><a href="Individual_Test_Correlations/lshrlight_26.html">0.758</a></td>
+            <td>± 0.118 (95% range: 0.508-0.957)</td>
+        </tr>
+    
+        <tr>
+            <td>Hieroglyphica</td>
+            <td>M. Predavec</td>
+            <td>53</td>
+            <td>150</td>
+            <td>0.435</td>
+            <td class="g-cell" style="background-color: #F9E68B;"><a href="Individual_Test_Correlations/hieroglyphica_57.html">0.753</a></td>
+            <td>± 0.134 (95% range: 0.402-0.923)</td>
         </tr>
     
         <tr>
@@ -434,8 +319,58 @@ Maximum bootstrap SD: 0.15
             <td>36</td>
             <td>165</td>
             <td>0.444</td>
-            <td class="g-cell g-060-to-070"><a href="Individual_Test_Correlations/freefall_19.html">0.668</a></td>
-            <td>± 0.098 (95% range: 0.493-0.872)</td>
+            <td class="g-cell" style="background-color: #FAE68B;"><a href="Individual_Test_Correlations/freefall_19.html">0.752</a></td>
+            <td>± 0.092 (95% range: 0.555-0.912)</td>
+        </tr>
+    
+        <tr>
+            <td>Arcanum</td>
+            <td>D. Kutle</td>
+            <td>35</td>
+            <td>144</td>
+            <td>0.457</td>
+            <td class="g-cell" style="background-color: #FDE288;"><a href="Individual_Test_Correlations/arcanum_446.html">0.740</a></td>
+            <td>± 0.114 (95% range: 0.453-0.917)</td>
+        </tr>
+    
+        <tr>
+            <td>HI-Qlass</td>
+            <td>I. Ivec</td>
+            <td>19</td>
+            <td>39</td>
+            <td>0.657</td>
+            <td class="g-cell" style="background-color: #FDE288;"><a href="Individual_Test_Correlations/hiqlass_655.html">0.740</a></td>
+            <td>± 0.110 (95% range: 0.515-0.942)</td>
+        </tr>
+    
+        <tr>
+            <td>World Intelligence Championship 2014 - WIC2014</td>
+            <td>I. Ivec</td>
+            <td>44</td>
+            <td>64</td>
+            <td>0.498</td>
+            <td class="g-cell" style="background-color: #FDE087;"><a href="Individual_Test_Correlations/wic2014_639.html">0.737</a></td>
+            <td>± 0.149 (95% range: 0.312-0.911)</td>
+        </tr>
+    
+        <tr>
+            <td>Comprehensive Spatial Mental Inspection - COSMIC</td>
+            <td>J. Dorsey</td>
+            <td>78</td>
+            <td>146</td>
+            <td>0.435</td>
+            <td class="g-cell" style="background-color: #FDD783;"><a href="Individual_Test_Correlations/cosmic_281.html">0.716</a></td>
+            <td>± 0.149 (95% range: 0.371-0.919)</td>
+        </tr>
+    
+        <tr>
+            <td>Numerus</td>
+            <td>I. Ivec</td>
+            <td>70</td>
+            <td>109</td>
+            <td>0.464</td>
+            <td class="g-cell" style="background-color: #FDC278;"><a href="Individual_Test_Correlations/numerus_33.html">0.668</a></td>
+            <td>± 0.133 (95% range: 0.354-0.902)</td>
         </tr>
     
         <tr>
@@ -444,8 +379,28 @@ Maximum bootstrap SD: 0.15
             <td>36</td>
             <td>75</td>
             <td>0.496</td>
-            <td class="g-cell g-060-to-070"><a href="Individual_Test_Correlations/tractatusnumericus_599.html">0.668</a></td>
-            <td>± 0.134 (95% range: 0.429-0.938)</td>
+            <td class="g-cell" style="background-color: #FDC278;"><a href="Individual_Test_Correlations/tractatusnumericus_599.html">0.667</a></td>
+            <td>± 0.150 (95% range: 0.324-0.909)</td>
+        </tr>
+    
+        <tr>
+            <td>International Verbal Reasoning Contest 2017 / VCAA</td>
+            <td>T. Prousalis</td>
+            <td>52</td>
+            <td>91</td>
+            <td>0.516</td>
+            <td class="g-cell" style="background-color: #FDC278;"><a href="Individual_Test_Correlations/vcaa_636.html">0.667</a></td>
+            <td>± 0.113 (95% range: 0.423-0.862)</td>
+        </tr>
+    
+        <tr>
+            <td>NPRA-R</td>
+            <td>T. Prousalis</td>
+            <td>34</td>
+            <td>57</td>
+            <td>0.513</td>
+            <td class="g-cell" style="background-color: #FDB37A;"><a href="Individual_Test_Correlations/nprar_127.html">0.632</a></td>
+            <td>± 0.150 (95% range: 0.328-0.919)</td>
         </tr>
     
         <tr>
@@ -454,8 +409,8 @@ Maximum bootstrap SD: 0.15
             <td>30</td>
             <td>116</td>
             <td>0.437</td>
-            <td class="g-cell g-060-to-070"><a href="Individual_Test_Correlations/rtd_463.html">0.665</a></td>
-            <td>± 0.114 (95% range: 0.465-0.911)</td>
+            <td class="g-cell" style="background-color: #FDB27A;"><a href="Individual_Test_Correlations/rtd_463.html">0.630</a></td>
+            <td>± 0.120 (95% range: 0.415-0.879)</td>
         </tr>
     
         <tr>
@@ -464,18 +419,8 @@ Maximum bootstrap SD: 0.15
             <td>60</td>
             <td>83</td>
             <td>0.415</td>
-            <td class="g-cell g-060-to-070"><a href="Individual_Test_Correlations/isrc2018_640.html">0.641</a></td>
-            <td>± 0.112 (95% range: 0.454-0.876)</td>
-        </tr>
-    
-        <tr>
-            <td>Alphabet </td>
-            <td>J. Dorsey</td>
-            <td>50</td>
-            <td>154</td>
-            <td>0.438</td>
-            <td class="g-cell g-060-to-070"><a href="Individual_Test_Correlations/alphabet_265.html">0.639</a></td>
-            <td>± 0.111 (95% range: 0.409-0.854)</td>
+            <td class="g-cell" style="background-color: #FEAB80;"><a href="Individual_Test_Correlations/isrc2018_640.html">0.611</a></td>
+            <td>± 0.132 (95% range: 0.346-0.866)</td>
         </tr>
     
         <tr>
@@ -484,28 +429,28 @@ Maximum bootstrap SD: 0.15
             <td>72</td>
             <td>161</td>
             <td>0.364</td>
-            <td class="g-cell g-050-to-060"><a href="Individual_Test_Correlations/oasis_64.html">0.585</a></td>
-            <td>± 0.120 (95% range: 0.352-0.817)</td>
+            <td class="g-cell" style="background-color: #FEA882;"><a href="Individual_Test_Correlations/oasis_64.html">0.605</a></td>
+            <td>± 0.127 (95% range: 0.352-0.831)</td>
         </tr>
     
         <tr>
-            <td>WARP</td>
-            <td>N. Soulios</td>
-            <td>74</td>
-            <td>79</td>
-            <td>0.384</td>
-            <td class="g-cell g-050-to-060"><a href="Individual_Test_Correlations/warp_565.html">0.578</a></td>
-            <td>± 0.144 (95% range: 0.234-0.791)</td>
-        </tr>
-    
-        <tr>
-            <td>AdSub</td>
+            <td>Alphabet </td>
             <td>J. Dorsey</td>
-            <td>66</td>
-            <td>147</td>
-            <td>0.427</td>
-            <td class="g-cell g-050-to-060"><a href="Individual_Test_Correlations/adsub_273.html">0.560</a></td>
-            <td>± 0.145 (95% range: 0.315-0.897)</td>
+            <td>50</td>
+            <td>154</td>
+            <td>0.438</td>
+            <td class="g-cell" style="background-color: #FEA386;"><a href="Individual_Test_Correlations/alphabet_265.html">0.590</a></td>
+            <td>± 0.131 (95% range: 0.299-0.815)</td>
+        </tr>
+    
+        <tr>
+            <td>International Verbal Reasoning Contest 2018</td>
+            <td>T. Prousalis</td>
+            <td>49</td>
+            <td>89</td>
+            <td>0.511</td>
+            <td class="g-cell" style="background-color: #FEA089;"><a href="Individual_Test_Correlations/ivrc2018_692.html">0.582</a></td>
+            <td>± 0.128 (95% range: 0.327-0.817)</td>
         </tr>
     
         <tr>
@@ -514,8 +459,8 @@ Maximum bootstrap SD: 0.15
             <td>98</td>
             <td>106</td>
             <td>0.373</td>
-            <td class="g-cell g-below-050"><a href="Individual_Test_Correlations/lexiq_52.html">0.447</a></td>
-            <td>± 0.138 (95% range: 0.258-0.771)</td>
+            <td class="g-cell" style="background-color: #e43333;"><a href="Individual_Test_Correlations/lexiq_52.html">0.364</a></td>
+            <td>± 0.141 (95% range: 0.170-0.744)</td>
         </tr>
     </tbody>
 </table>
