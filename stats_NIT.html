@@ -2,292 +2,164 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Statistics of NIT-Form 1</title>
   <style>
-  * {
-    box-sizing: border-box;
-  }
-
-  html, body {
-    overflow-x: hidden;
-    max-width: 100%;
-  }
-
-  body {
-    font-family: Arial, sans-serif;
-    background: #f9f9f9;
-    margin: 30px;
-    text-align: center;
-    line-height: 1.6;
-  }
-
-  h1 {
-    font-size: 36px;
-    margin-bottom: 30px;
-  }
-
-  h2 {
-    margin-top: 60px;
-  }
-
-  p {
-    max-width: 1400px;
-    margin: 10px auto;
-    font-size: 18px;
-    text-align: justify;
-    overflow-wrap: break-word;
-    word-wrap: break-word;
-  }
-
-  a {
-    text-decoration: none;
-    font-size: 18px;
-    overflow-wrap: break-word;
-    word-wrap: break-word;
-  }
-
-  .section {
-    margin: 50px auto;
-    max-width: 1400px;
-    width: 100%;
-  }
-
-  .button {
-    display: inline-block;
-    padding: 12px 28px;
-    font-size: 20px;
-    border-radius: 8px;
-    color: white;
-    background-color: #0070ba;
-    transition: background-color 0.3s ease;
-    margin: 5px;
-    min-width: 150px;
-    max-width: 100%;
-  }
-
-  .button:hover {
-    background-color: #005c99;
-  }
-
-  hr {
-    border: none;
-    height: 1px;
-    background-color: #ccc;
-    margin: 60px auto;
-    width: 80%;
-    max-width: 100%;
-  }
-
-  table {
-    border-collapse: collapse;
-    border: 4px solid #000;
-    width: 100%;
-    font-family: sans-serif;
-    margin-bottom: 40px;
-  }
-
-  th, td {
-    border: 1px solid #ddd;
-    padding: 10px 16px;
-    text-align: center;
-    font-size: 11px;
-    white-space: nowrap;
-  }
-
-  th {
-    background-color: #0070ba;
-    color: white;
-    font-size: 15px;
-  }
-
-  tr:hover {
-    background-color: #f2f2f2;
-  }
-
-  .table-container {
-    width: 100%;
-    max-width: 100%;
-    overflow-x: auto;
-    overflow-y: hidden;
-    -webkit-overflow-scrolling: touch;
-    margin-bottom: 20px;
-  }
-
-  .table-container table {
-    min-width: 600px;
-  }
-
-  caption {
-    font-size: 22px;
-    font-weight: bold;
-    margin: 15px 0;
-  }
-
-  tbody tr:first-child td {
-    font-weight: bold;
-  }
-
-  .default-table table,
-  .default-table table th,
-  .default-table table td {
-    font-size: 16px;
-    font-weight: normal;
-  }
-
-  .default-table thead tr:first-child th {
-    font-weight: normal;
-    color: revert;
-    background-color: revert;
-  }
-
-  .default-table tbody tr:first-child td {
-    font-weight: normal;
-  }
-
-  #certForm {
-    max-width: 100%;
-    width: 100%;
-  }
-
-  #certForm input[type="text"] {
-    font-size: 15px;
-    padding: 12px 10px;
-    height: calc(20px + 24px);
-    border-radius: 8px;
-    border: 1px solid #ccc;
-    box-sizing: border-box;
-    width: 30%;
-    margin-right: 0;
-    max-width: 100%;
-  }
-
-  iframe,
-  img {
-    max-width: 100%;
-  }
-
-  @media (max-width: 768px) {
+    * { box-sizing: border-box; }
+    html, body { max-width: 100%; overflow-x: hidden; }
     body {
-      margin: 12px;
+      font-family: Arial, sans-serif; background: #f9f9f9;
+      margin: 30px; text-align: center; line-height: 1.6; color: #222;
     }
-
-    h1 {
-      font-size: 28px;
-    }
-
-    h2 {
-      margin-top: 40px;
-    }
-
+    h1 { font-size: 36px; margin: 0 0 30px; }
+    h2 { margin-top: 48px; }
     p {
-      font-size: 16px;
+      max-width: 1000px; margin: 10px auto; font-size: 18px;
+      text-align: justify; overflow-wrap: anywhere;
     }
-
-    a {
-      font-size: 16px;
-    }
-
-    .section {
-      margin: 30px auto;
-    }
-
+    a { text-decoration: none; font-size: 18px; overflow-wrap: anywhere; }
+    .section { margin: 42px auto; max-width: 1200px; width: 100%; }
     .button {
-      width: 100%;
-      min-width: 0;
-      font-size: 18px;
-      padding: 12px 16px;
+      display: inline-block; padding: 12px 28px; font-size: 20px;
+      border-radius: 8px; color: white; background-color: #0070ba;
+      transition: background-color .3s ease; margin: 5px;
+      min-width: 150px; max-width: 100%; border: 0; cursor: pointer;
     }
-
+    .button:hover { background-color: #005c99; }
+    hr { border: 0; height: 1px; background: #ccc; margin: 50px auto; width: 80%; }
+    .table-container { width: 100%; max-width: 100%; margin: 0 auto 34px; }
+    table {
+      border-collapse: collapse; border: 2px solid #222; width: 100%;
+      margin: 0 auto 12px; font-family: Arial, sans-serif;
+      table-layout: auto; background: #fff;
+    }
+    caption { font-size: 22px; font-weight: bold; padding: 12px 8px; }
     th, td {
-      padding: 8px 12px;
+      border: 1px solid #ddd; padding: 10px 12px; text-align: center;
+      font-size: 14px; white-space: normal; overflow-wrap: anywhere;
     }
-
+    th { background: #0070ba; color: white; font-size: 14px; }
+    tbody tr:hover { background: #f2f2f2; }
+    .default-table th { background: #e9eef2; color: #222; font-weight: normal; }
+    .default-table td { font-size: 15px; }
+    .note { color: #555; font-size: 15px; text-align: left; }
+    .chart-wrap { max-width: 850px; margin: 20px auto 34px; text-align: left; }
+    .bar-row {
+      display: grid; grid-template-columns: 130px minmax(80px,1fr) 58px;
+      gap: 12px; align-items: center; margin: 10px 0;
+    }
+    .bar-track { height: 13px; background: #e5e5e5; border-radius: 20px; overflow: hidden; }
+    .bar-fill { height: 100%; background: #0070ba; border-radius: 20px; }
+    .bar-value { text-align: right; font-variant-numeric: tabular-nums; }
+    .heatmap td { font-weight: bold; min-width: 65px; }
+    .heatmap th { background: #e9eef2; color: #222; }
+    .heatmap .row-label { text-align: left; white-space: nowrap; }
+    #certForm { width: 100%; max-width: 100%; }
     #certForm input[type="text"] {
-      width: 100%;
-      margin-bottom: 10px;
+      font-size: 15px; padding: 12px 10px; height: 44px;
+      border-radius: 8px; border: 1px solid #ccc; width: 30%; max-width: 100%;
     }
-
-    .table-container table {
-      min-width: 600px;
+    iframe, img { max-width: 100%; }
+    @media (max-width: 768px) {
+      body { margin: 12px; }
+      h1 { font-size: 28px; }
+      h2 { margin-top: 34px; }
+      p, a { font-size: 16px; }
+      .section { margin: 30px auto; }
+      .button { width: 100%; min-width: 0; font-size: 18px; padding: 12px 16px; }
+      table { border: 1px solid #ccc; }
+      th, td { padding: 8px 6px; font-size: 12px; }
+      caption { font-size: 19px; }
+      .bar-row { grid-template-columns: 92px minmax(50px,1fr) 48px; gap: 7px; font-size: 13px; }
+      .heatmap td { min-width: 0; padding: 8px 3px; font-size: 11px; }
+      .heatmap .row-label { white-space: normal; }
+      #certForm input[type="text"] { width: 100%; margin-bottom: 10px; }
     }
-  }
-</style>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-3XHMB3NM73"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+    @media (max-width: 420px) {
+      th, td { font-size: 11px; padding: 7px 4px; }
+      .heatmap td { font-size: 10px; }
+    }
+  </style>
 
-  gtag('config', 'G-3XHMB3NM73', {
-    'send_page_view': true,
-    'allow_google_signals': true
-  });
-</script>
-<link rel="icon" href="favicon.png">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3XHMB3NM73"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-3XHMB3NM73', {
+      'send_page_view': true,
+      'allow_google_signals': true
+    });
+  </script>
+  <link rel="icon" href="favicon.png">
 </head>
 <body>
   <h1>Statistics of NIT-Form 1 and its subtests</h1>
 
   <div class="section" style="max-width: 1000px;">
-    <p>  NIT-Form 1, developed around 2012, was one of the predecessors of NAIT and remained in use for approximately 3 years.</p>
-    <p>  It was an untimed, 115-item heterogeneous test that included numerical, verbal, logical, abstract, and spatial questions.</p>
-    <p>  During that time, it was accepted as an admission tool by several high-I.Q. societies, including the SPIQR Society, the Real IQ Society, the Global Genius Generation Group, the High Intellect Society, and WIQF.</p>
-    <p>  Below you can find the final statistics from the test before it was officially discontinued.</p>
+    <p>NIT-Form 1, developed around 2012, was one of the predecessors of NAIT and remained in use for approximately 3 years.</p>
+    <p>It was an untimed, 115-item heterogeneous test that included numerical, verbal, logical, abstract, and spatial questions.</p>
+    <p>During that time, it was accepted as an admission tool by several high-IQ societies, including the SPIQR Society, the Real IQ Society, the Global Genius Generation Group, the High Intellect Society, and WIQF.</p>
+    <p>Below you can find the final statistics from the test before it was officially discontinued.</p>
   </div>
 
   <hr>
 
   <div class="section">
-
     <div class="table-container">
       <table>
-        <caption>Statistical Summary</caption>
-        <thead>
-          <tr>
-            <th>Test or subtest</th>
-            <th>N</th>
-            <th>Lowest raw score</th>
-            <th>Highest raw score</th>
-            <th>Mean</th>
-            <th>Median</th>
-            <th>Raw score standard deviation</th>
-            <th>Quartile deviation</th>
-            <th>Skewness</th>
-            <th>Excess Kurtosis</th>
-            <th>Cronbach's alpha</th>
-            <th>Split-half reliability index</th>
-            <th>Spearman–Brown corrected</th>
-          </tr>
-        </thead>
+        <caption>Descriptive Statistics</caption>
+        <thead><tr><th>Test or subtest</th><th>N</th><th>Lowest raw score</th><th>Highest raw score</th><th>Mean</th><th>Median</th><th>Standard deviation</th></tr></thead>
         <tbody>
-          <tr><td>NIT-Form 1</td><td>44</td><td>45</td><td>104.5</td><td>76.97</td><td>76.5</td><td>13.67</td><td>8.81</td><td>-0.28</td><td>-0.08</td><td>0.92</td><td>0.87</td><td>0.93</td></tr>
-          <tr><td>Abstract</td><td>101</td><td>3.5</td><td>21.5</td><td>15.95</td><td>16.5</td><td>3.3</td><td>2</td><td>-0.78</td><td>1.04</td><td>0.76</td><td>0.64</td><td>0.78</td></tr>
-          <tr><td>Numerical</td><td>92</td><td>1.5</td><td>23</td><td>17.74</td><td>18.5</td><td>3.66</td><td>1.75</td><td>-1.89</td><td>4.69</td><td>0.84</td><td>0.74</td><td>0.85</td></tr>
-          <tr><td>Verbal</td><td>64</td><td>6</td><td>24</td><td>17.89</td><td>17.5</td><td>3.81</td><td>2.63</td><td>-0.64</td><td>0.21</td><td>0.79</td><td>0.67</td><td>0.81</td></tr>
-          <tr><td>Logical</td><td>65</td><td>3</td><td>22</td><td>14.37</td><td>15</td><td>3.84</td><td>2.5</td><td>-0.61</td><td>0.26</td><td>0.79</td><td>0.67</td><td>0.80</td></tr>
-          <tr><td>Spatial</td><td>84</td><td>0.5</td><td>20</td><td>10.05</td><td>10</td><td>4.12</td><td>3</td><td>0.11</td><td>-0.37</td><td>0.8</td><td>0.68</td><td>0.81</td></tr>
+          <tr><td>NIT-Form 1</td><td>44</td><td>45</td><td>104.5</td><td>76.97</td><td>76.5</td><td>13.67</td></tr>
+          <tr><td>Abstract</td><td>101</td><td>3.5</td><td>21.5</td><td>15.95</td><td>16.5</td><td>3.30</td></tr>
+          <tr><td>Numerical</td><td>92</td><td>1.5</td><td>23</td><td>17.74</td><td>18.5</td><td>3.66</td></tr>
+          <tr><td>Verbal</td><td>64</td><td>6</td><td>24</td><td>17.89</td><td>17.5</td><td>3.81</td></tr>
+          <tr><td>Logical</td><td>65</td><td>3</td><td>22</td><td>14.37</td><td>15</td><td>3.84</td></tr>
+          <tr><td>Spatial</td><td>84</td><td>0.5</td><td>20</td><td>10.05</td><td>10</td><td>4.12</td></tr>
         </tbody>
       </table>
     </div>
+
+    <div class="table-container">
+      <table>
+        <caption>Score Distribution</caption>
+        <thead><tr><th>Test or subtest</th><th>Quartile deviation</th><th>Skewness</th><th>Excess kurtosis</th></tr></thead>
+        <tbody>
+          <tr><td>NIT-Form 1</td><td>8.81</td><td>-0.28</td><td>-0.08</td></tr>
+          <tr><td>Abstract</td><td>2</td><td>-0.78</td><td>1.04</td></tr>
+          <tr><td>Numerical</td><td>1.75</td><td>-1.89</td><td>4.69</td></tr>
+          <tr><td>Verbal</td><td>2.63</td><td>-0.64</td><td>0.21</td></tr>
+          <tr><td>Logical</td><td>2.5</td><td>-0.61</td><td>0.26</td></tr>
+          <tr><td>Spatial</td><td>3</td><td>0.11</td><td>-0.37</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-container">
+      <table>
+        <caption>Reliability</caption>
+        <thead><tr><th>Test or subtest</th><th>Items</th><th>Cronbach's alpha</th><th>Split-half reliability</th><th>Spearman–Brown corrected</th></tr></thead>
+        <tbody>
+          <tr><td>NIT-Form 1</td><td>115</td><td>0.92</td><td>0.87</td><td>0.93</td></tr>
+          <tr><td>Abstract</td><td>22</td><td>0.76</td><td>0.64</td><td>0.78</td></tr>
+          <tr><td>Numerical</td><td>23</td><td>0.84</td><td>0.74</td><td>0.85</td></tr>
+          <tr><td>Verbal</td><td>26</td><td>0.79</td><td>0.67</td><td>0.81</td></tr>
+          <tr><td>Logical</td><td>22</td><td>0.79</td><td>0.67</td><td>0.80</td></tr>
+          <tr><td>Spatial</td><td>22</td><td>0.80</td><td>0.68</td><td>0.81</td></tr>
+        </tbody>
+      </table>
+    </div>
+
     <div class="table-container">
       <table>
         <caption>More Statistics</caption>
-        <thead>
-          <tr>
-            <th>Test or subtest</th>
-            <th>Range</th>
-            <th>Resolution</th>
-            <th>Sample-dependent hardness</th>
-            <th>Sample-independent hardness</th>
-            <th>Standard error of measurement</th>
-          </tr>
-        </thead>
+        <thead><tr><th>Test or subtest</th><th>Range</th><th>Resolution</th><th>Sample-dependent hardness</th><th>Sample-independent hardness</th><th>Standard error of measurement</th></tr></thead>
         <tbody>
           <tr><td>NIT-Form 1</td><td>60.5</td><td>18.88</td><td>0.33</td><td>0.36</td><td>3.78</td></tr>
           <tr><td>Abstract</td><td>19</td><td>4.25</td><td>0.25</td><td>0.27</td><td>1.63</td></tr>
-          <tr><td>Numerical</td><td>22.5</td><td>3.5</td><td>0.2</td><td>0.14</td><td>1.45</td></tr>
+          <tr><td>Numerical</td><td>22.5</td><td>3.5</td><td>0.20</td><td>0.14</td><td>1.45</td></tr>
           <tr><td>Verbal</td><td>19</td><td>2.88</td><td>0.33</td><td>0.31</td><td>1.74</td></tr>
           <tr><td>Logical</td><td>20</td><td>3</td><td>0.32</td><td>0.40</td><td>1.75</td></tr>
           <tr><td>Spatial</td><td>20.5</td><td>6</td><td>0.55</td><td>0.65</td><td>1.84</td></tr>
@@ -296,103 +168,131 @@
     </div>
 
     <div class="table-container default-table">
-      <table>
-        <caption>Correlations matrix between subtests</caption>
-        <thead>
-          <tr>
-            <th> </th>
-            <th>Abstract</th>
-            <th>Numerical</th>
-            <th>Verbal</th>
-            <th>Spatial</th>
-            <th>Logical</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>Abstract</td><td>1</td><td>0.666</td><td>0.670</td><td>0.527</td><td>0.474</td></tr>
-          <tr><td>Numerical</td><td>0.666</td><td>1</td><td>0.685</td><td>0.785</td><td>0.755</td></tr>
-          <tr><td>Verbal</td><td>0.670</td><td>0.685</td><td>1</td><td>0.732</td><td>0.779</td></tr>
-          <tr><td>Spatial</td><td>0.527</td><td>0.785</td><td>0.732</td><td>1</td><td>0.380</td></tr>
-          <tr><td>Logical</td><td>0.474</td><td>0.755</td><td>0.779</td><td>0.380</td><td>1</td></tr>
-        </tbody>
-      </table>
-    </div>
+    <table class="heatmap">
+      <caption>Correlations matrix between subtests</caption>
+      <thead><tr><th></th>
+        <th>Abstract</th>
+        <th>Numerical</th>
+        <th>Spatial</th>
+        <th>Verbal</th>
+        <th>Logical</th>
+        </tr></thead><tbody>
+        <tr><td class="row-label">Abstract</td>
+        <td style="background:#2563a6;color:white">1</td>
+        <td style="background:#e8d9b9;color:#24333b">0.395</td>
+        <td style="background:#b8d9d9;color:#24333b">0.521</td>
+        <td style="background:#b8d9d9;color:#24333b">0.579</td>
+        <td style="background:#e8d9b9;color:#24333b">0.411</td>
+        </tr>
+        <tr><td class="row-label">Numerical</td>
+        <td style="background:#e8d9b9;color:#24333b">0.395</td>
+        <td style="background:#2563a6;color:white">1</td>
+        <td style="background:#79b9c6;color:white">0.600</td>
+        <td style="background:#79b9c6;color:white">0.608</td>
+        <td style="background:#e8d9b9;color:#24333b">0.498</td>
+        </tr>
+        <tr><td class="row-label">Spatial</td>
+        <td style="background:#b8d9d9;color:#24333b">0.521</td>
+        <td style="background:#79b9c6;color:white">0.600</td>
+        <td style="background:#2563a6;color:white">1</td>
+        <td style="background:#79b9c6;color:white">0.624</td>
+        <td style="background:#b8d9d9;color:#24333b">0.548</td>
+        </tr>
+        <tr><td class="row-label">Verbal</td>
+        <td style="background:#b8d9d9;color:#24333b">0.579</td>
+        <td style="background:#79b9c6;color:white">0.608</td>
+        <td style="background:#79b9c6;color:white">0.624</td>
+        <td style="background:#2563a6;color:white">1</td>
+        <td style="background:#79b9c6;color:white">0.639</td>
+        </tr>
+        <tr><td class="row-label">Logical</td>
+        <td style="background:#e8d9b9;color:#24333b">0.411</td>
+        <td style="background:#e8d9b9;color:#24333b">0.498</td>
+        <td style="background:#b8d9d9;color:#24333b">0.548</td>
+        <td style="background:#79b9c6;color:white">0.639</td>
+        <td style="background:#2563a6;color:white">1</td>
+        </tr>
+        </tbody></table></div>
 
-    <div class="table-container default-table">
-      <table>
-        <caption>g-loadings</caption>
-        <tbody>
-          <tr><td>Numerical subtest</td><td>0.920</td></tr>
-          <tr><td>Verbal subtest</td><td>0.914</td></tr>
-          <tr><td>Spatial subtest</td><td>0.812</td></tr>
-          <tr><td>Logical subtest</td><td>0.803</td></tr>
-          <tr><td>Abstract subtest</td><td>0.783</td></tr>
-        </tbody>
-      </table>
+        <div class="chart-wrap">
+          <h2>One-factor MINRES FA loadings</h2>
+          <p class="note">Exploratory one-factor minimum residual (MINRES) solution fitted to the subtest correlation matrix. Bars show standardized factor loadings.</p>
+
+        <div class="bar-row"><strong>Verbal</strong><div class="bar-track"><div class="bar-fill" style="width:86.39%"></div></div><span class="bar-value">0.864</span></div>
+        <div class="bar-row"><strong>Spatial</strong><div class="bar-track"><div class="bar-fill" style="width:78.46%"></div></div><span class="bar-value">0.785</span></div>
+        <div class="bar-row"><strong>Numerical</strong><div class="bar-track"><div class="bar-fill" style="width:70.86%"></div></div><span class="bar-value">0.709</span></div>
+        <div class="bar-row"><strong>Logical</strong><div class="bar-track"><div class="bar-fill" style="width:70.58%"></div></div><span class="bar-value">0.706</span></div>
+        <div class="bar-row"><strong>Abstract</strong><div class="bar-track"><div class="bar-fill" style="width:62.60%"></div></div><span class="bar-value">0.626</span></div>
+        </div>
+    <div>
+      <a class="button" href="Individual_Test_Correlations/nit-form1_8.html">Correlations with other tests and estimated g-loading.</a>
     </div>
-    <div class="section" style="max-width: 1000px;">
-    <p>Variance explained by g (first principal component): 0.720, meaning 72% of the total variance in subtests is accounted for by the general factor.</p>
-    <p>Method used for computing g-loadings: Principal Component Analysis (PCA) applied to the subtest correlation matrix; the first unrotated principal component was interpreted as g.</p>
-    </div>
+  </div>
+  <hr>
+  <div class="section">
 
     <h1>Final norms of NIT-Form 1 and its subtests</h1>
     <a class="button" href="norms.xlsx">Norms before the discontinuation (2015)</a>
+  </div>
+  
+  <hr>
 
+  <div class="section">
     <div class="section" style="max-width: 1000px; margin-top:20px;">
       <p>If you have taken NIT-Form 1, you can retrieve your certificate as it was issued by entering your full name below.</p>
     </div>
 
     <form id="certForm" style="margin-top: 20px;">
-      <label>Name:</label>
-      <input type="text" id="name" required />
+      <label for="name">Name:</label>
+      <input type="text" id="name" required>
       <button type="submit" class="button">Show Certificate</button>
     </form>
 
     <div id="result" style="margin-top: 20px;"></div>
+  </div>
+  <script>
+    let browserId = localStorage.getItem("browserId");
+    if (!browserId) {
+      browserId = crypto.randomUUID();
+      localStorage.setItem("browserId", browserId);
+    }
 
-    <script>
-      let browserId = localStorage.getItem("browserId");
-      if (!browserId) {
-        browserId = crypto.randomUUID();
-        localStorage.setItem("browserId", browserId);
-      }
-      const form = document.getElementById("certForm");
-      const container = document.getElementById("result");
-      form.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const name = document.getElementById("name").value.trim();
-        if (!name) return;
-        container.innerHTML = `<p style="font-weight:bold;">Certificate is being retrieved…</p>`;
-        try {
-          const res = await fetch(
-            "https://qlmlvtohtkiycwtohqwk.supabase.co/functions/v1/get_nitcert",
-            {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ name, browserId }),
-            }
-          );
-          const data = await res.json();
-          if (!res.ok) {
-            container.innerHTML = `<p style="color:red;">${data.error || "Certificate not available."}</p>`;
-            return;
+    const form = document.getElementById("certForm");
+    const container = document.getElementById("result");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      if (!name) return;
+
+      container.innerHTML = `<p style="font-weight:bold;">Certificate is being retrieved…</p>`;
+      try {
+        const res = await fetch(
+          "https://qlmlvtohtkiycwtohqwk.supabase.co/functions/v1/get_nitcert",
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ name, browserId }),
           }
-          container.innerHTML = `
-            <iframe 
-              src="${data.url}" 
-              style="width:100%;height:600px;border:1px solid #ccc;margin-top:10px;" 
-              allowfullscreen>
-            </iframe>
-          `;
-        } catch (err) {
-          container.innerHTML = `<p style="color:red;">An error occurred. Please try again later.</p>`;
-          console.error(err);
+        );
+        const data = await res.json();
+        if (!res.ok) {
+          container.textContent = data.error || "Certificate not available.";
+          return;
         }
-      });
-    </script>
+        const iframe = document.createElement("iframe");
+        iframe.src = data.url;
+        iframe.style.cssText = "width:100%;height:600px;border:1px solid #ccc;margin-top:10px;";
+        iframe.allowFullscreen = true;
+        container.replaceChildren(iframe);
+      } catch (err) {
+        container.textContent = "An error occurred. Please try again later.";
+        console.error(err);
+      }
+    });
+  </script>
 
   <div class="section">
-    <a class="button" href="stat_explanations.html">Statistical explanations</a>
     <a class="button" href="index.html">Back to main page</a>
   </div>
 </body>
