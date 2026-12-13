@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Composite score calculator</title>
+  <style>
+    :root {
+      --blue: #0070ba;
+      --blue-dark: #005c99;
+      --ink: #222;
+      --muted: #5b6570;
+      --line: #d7e0e8;
+      --panel: #fff;
+      --page: #f6f8fa;
+      --soft-blue: #eef4f8;
+      --danger: #a52a2a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--page);
+      margin: 0;
+      padding: 28px 18px;
+      line-height: 1.6;
+      color: var(--ink);
+    }
+    main { max-width: 1050px; margin: 0 auto; }
+    h1 { font-size: clamp(28px, 4vw, 36px); margin: 0 0 18px; text-align: center; }
+    h2 { font-size: 24px; margin: 0 0 14px; }
+    h3 { font-size: 19px; margin: 0 0 10px; }
+    p { margin: 10px 0; font-size: 16px; }
+    .section { margin: 34px auto; }
+    .card {
+      padding: 24px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: 0 4px 14px rgba(0,0,0,.045);
+      text-align: left;
+    }
+    .formula {
+      overflow-x: auto;
+      padding: 6px 0;
+      text-align: center;
+    }
+    .muted { color: var(--muted); }
+    .small { font-size: 13px; }
+    .status {
+      border-radius: 8px;
+      padding: 11px 14px;
+      margin: 12px 0;
+      background: #eef4f8;
+      border: 1px solid var(--line);
+      overflow-wrap: anywhere;
+    }
+    .status.error { color: var(--danger); background: #fff3f3; border-color: #e6bcbc; }
+    .status.success { color: #245b37; background: #eff8f1; border-color: #bfddc7; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    input[type="search"], input[type="number"] {
+      width: 100%;
+      min-width: 0;
+      border: 1px solid #b9c5cf;
+      border-radius: 8px;
+      padding: 11px 12px;
+      font-size: 16px;
+      background: #fff;
+      color: var(--ink);
+    }
+    input:focus, button:focus, a:focus {
+      outline: 3px solid rgba(0,112,186,.2);
+      outline-offset: 2px;
+    }
+    .search-wrap { margin: 14px 0; }
+    .test-list { display: grid; gap: 8px; max-height: 380px; overflow-y: auto; padding-right: 3px; }
+    .test-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: #fff;
+    }
+    .test-option strong { display: block; }
+    .test-option .meta { color: var(--muted); font-size: 13px; }
+    .test-option button, .button {
+      display: inline-block;
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 17px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #fff;
+      background: var(--blue);
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .test-option button:hover, .button:hover { background: var(--blue-dark); }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+    .button.secondary, .test-option button.secondary {
+      color: var(--blue-dark);
+      background: #eaf3f9;
+      border: 1px solid #c8deed;
+    }
+    .button.secondary:hover, .test-option button.secondary:hover { background: #dcecf6; }
+    .button.danger { color: #8a2020; background: #fff0f0; border: 1px solid #edcaca; }
+    .button.danger:hover { background: #ffe2e2; }
+    .selected-list { display: grid; gap: 12px; margin-top: 12px; }
+    .selected-test {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(130px, 190px) auto;
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+    }
+    .selected-test label { font-weight: 600; }
+    .selected-test .meta { display: block; font-size: 13px; color: var(--muted); font-weight: 400; }
+    .empty { padding: 18px; color: var(--muted); text-align: center; border: 1px dashed #bdc9d3; border-radius: 9px; }
+    .results { margin-top: 22px; }
+    .result-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+    .result-box { background: #f8fafc; border: 1px solid var(--line); border-radius: 10px; padding: 15px; }
+    .result-label { color: var(--muted); font-size: 13px; }
+    .result-value { font-size: 27px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+
+    hr { border: 0; height: 1px; background: #ccc; margin: 42px auto; width: 80%; }
+    footer { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; }
+    footer a {
+      display: inline-block;
+      padding: 12px 28px;
+      font-size: 20px;
+      font-weight: 400;
+      border-radius: 8px;
+      color: white;
+      background-color: #0070ba;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      margin: 5px;
+      white-space: normal;
+    } 
+    footer a.button {
+        display: inline-block;
+        padding: 12px 28px;
+        font-size: 20px;
+        font-weight: 400;
+        border-radius: 8px;
+        color: white;
+        background-color: #0070ba;
+        border: none;
+        cursor: pointer;
+        text-decoration: none;
+        margin: 5px;
+        white-space: normal;
+        transition: background-color 0.3s ease;
+    }
+
+    footer a.button:hover {
+        background-color: #005c99;
+    }
+    footer a:hover { background-color: #005c99; }
+    .hidden { display: none !important; }
+    @media (max-width: 650px) {
+      body { padding: 18px 12px; }
+      .card { padding: 17px; }
+      .selected-test { grid-template-columns: 1fr; }
+      .selected-test .button { justify-self: start; }
+      .result-grid { grid-template-columns: 1fr; }
+      .test-option { align-items: flex-start; }
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      main { max-width: none; }
+      .no-print, footer, hr { display: none !important; }
+      .card { box-shadow: none; border: 1px solid #bbb; }
+      .section { margin: 12px 0; }
+    }
+  </style>
+
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-3XHMB3NM73');
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3XHMB3NM73"></script>
+  <script>
+    window.MathJax = { tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <link rel="icon" href="favicon.png">
+</head>
+<body>
+<main>
+  <h1>General ability calculator</h1>
+
+  <section class="section card">
+    <h2>Instructions</h2>
+    <p>This calculator estimates general ability (g) from the scores of the tests you select, using a fitted factor model. Only tests that passed the model's data-quality and uncertainty criteria are available, see the "External tests g-loading estimates" page.</p>
+    <p>Enter each test score on the Wechsler I.Q. scale (mean 100, standard deviation 15).</p>
+  </section>
+
+  <section class="section card">
+    <h2>1. Select tests and enter scores</h2>
+    <div class="actions no-print">
+      <button id="importExcelButton" class="button secondary" type="button">Load scores from Excel</button>
+      <input id="importExcelInput" type="file" accept=".xlsx,.xls" class="hidden">
+    </div>
+    <p class="muted small">You can reload a previously exported Excel file. Only tests that are currently eligible in the loaded model will be restored.</p>
+
+    <h3 style="margin-top:18px;">Available tests</h3>
+    <div id="availableTests" class="test-list no-print">
+      <div class="empty">The available tests will appear here after you choose the JSON file.</div>
+    </div>
+
+    <h3 style="margin-top:26px;">Selected tests</h3>
+    <div id="selectedTests" class="selected-list">
+      <div class="empty">No tests selected yet.</div>
+    </div>
+
+    <div class="actions no-print">
+      <button id="calculateButton" class="button" disabled>Calculate composite</button>
+      <button id="clearButton" class="button secondary" disabled>Clear selection</button>
+    </div>
+    <div id="calcStatus" class="status hidden" role="status"></div>
+  </section>
+
+  <section id="resultSection" class="section card results hidden">
+    <h2>2. Result</h2>
+    <div class="result-grid">
+      <div class="result-box">
+        <div class="result-label">Estimated I.Q.</div>
+        <div id="gIQ" class="result-value">—</div>
+      </div>
+      <div class="result-box">
+        <div class="result-label">95% confidence interval</div>
+        <div id="gCI" class="result-value" style="font-size:22px;">—</div>
+      </div>
+    </div>
+    <div class="actions no-print">
+      <button id="excelButton" class="button">Export scores to Excel</button>
+      <button id="editButton" class="button secondary">Edit selected tests</button>
+    </div>
+  </section>
+  <hr>
+  <section class="section card">
+    <h2>About this calculator</h2>
+    <p>The calculator estimates general ability (g), the factor that the selected tests have in common. Each test's score is weighted according to how strongly it reflects g and how much it overlaps with the other selected tests, so several similar tests do not count as much as several different ones.</p>
+    <p>The 95% interval shows the range in which the general ability score is the most likely to be. It widens when you select fewer tests.</p>
+
+    <h3>Model</h3>
+    <p>Each score is converted to a standard score, which the model describes as the sum of general ability, domain-specific abilities and error:</p>
+    <div class="formula">
+      \[
+      z_i=\frac{IQ_i-100}{15},
+      \qquad
+      z_i=\lambda_i\,g+\sum_{k=1}^{5}\gamma_{ik}\,f_k+e_i
+      \]
+    </div>
+    <ul>
+      <li>\(IQ_i\) is the score entered for test \(i\), and \(z_i\) is its standard score.</li>
+      <li>\(g\) is general ability, with mean 0 and standard deviation 1 in the population (I.Q. 100 and 15).</li>
+      <li>\(\lambda_i\) is the g-loading of test \(i\).</li>
+      <li>\(f_k\) are five group factors (numerical, verbal, spatial, logical, abstract) with loadings \(\gamma_{ik}\). They capture what tests of the same domain share beyond g.</li>
+      <li>\(e_i\) is the test-specific part of the score, including measurement error.</li>
+    </ul>
+
+    <h3>Weights and estimate</h3>
+    <p>Everything except g is collected in the covariance matrix \(\Psi\) of the selected tests:</p>
+    <div class="formula">
+      \[
+      \Psi=\Gamma\Gamma^{T}+\operatorname{diag}(\psi_1,\dots,\psi_n),
+      \qquad
+      \psi_i=\max(u_i,\;1-r_i)+0.05
+      \]
+    </div>
+    <ul>
+      <li>\(\Gamma\) is the matrix of group loadings \(\gamma_{ik}\) of the selected tests, and \(n\) is the number of selected tests.</li>
+      <li>\(u_i\) is the unique variance of test \(i\) in the fitted model.</li>
+      <li>\(r_i\) is the reliability of test \(i\) (measured, or estimated from its number of items), so \(1-r_i\) is its measurement-error variance.</li>
+      <li>The constant 0.05 is a small allowance for imprecise norms.</li>
+    </ul>
+    <p>The test weights are those that give the most precise estimate of g:</p>
+    <div class="formula">
+      \[
+      \mathbf w=\arg\min_{\mathbf w\ge 0}\;\mathbf w^{T}\Psi\,\mathbf w
+      \quad\text{subject to}\quad
+      \boldsymbol\lambda^{T}\mathbf w=1,
+      \qquad
+      \hat g=\mathbf w^{T}\mathbf z,
+      \qquad
+      v=\mathbf w^{T}\Psi\,\mathbf w
+      \]
+    </div>
+    <ul>
+      <li>\(\mathbf w\) is the vector of test weights, \(\boldsymbol\lambda\) the vector of g-loadings, and \(\mathbf z\) the vector of standard scores.</li>
+      <li>The constraint \(\boldsymbol\lambda^{T}\mathbf w=1\) makes \(\hat g\) unbiased, and minimizing \(\mathbf w^{T}\Psi\mathbf w\) makes it as precise as possible.</li>
+      <li>\(\hat g\) is the unshrunk estimate of g, and \(v\) is its error variance.</li>
+    </ul>
+
+    <h3>Final estimate</h3>
+    <p>Because g has mean 0 and variance 1 in the population, the estimate is pulled toward the population mean, more so when \(v\) is large (few or weak tests):</p>
+    <div class="formula">
+      \[
+      \hat g_{\text{post}}=\frac{\hat g}{1+v},
+      \qquad
+      \operatorname{Var}(g\mid\mathbf z)=\frac{v}{1+v},
+      \qquad
+      IQ_{\text{est}}=100+15\,\hat g_{\text{post}}
+      \]
+    </div>
+
+    <h3>95% confidence interval</h3>
+    <p>The whole procedure is repeated for each of the \(B\) bootstrap refits of the factor model, which gives a mean \(m_b\) and a variance \(s_b^2\) of \(g\) for each refit \(b\). The interval runs from the 2.5th to the 97.5th percentile of the mixture of these distributions, converted to the I.Q. scale:</p>
+    <div class="formula">
+      \[
+      g\sim\frac{1}{B}\sum_{b=1}^{B}\mathcal N\!\left(m_b,\,s_b^{2}\right)
+      \]
+    </div>
+    <p>It reflects both the uncertainty in each person's score and the uncertainty in the model's loadings.</p>
+
+    <h3>Caveat</h3>
+    <p>This calculator does not assess the quality or representativeness of each test's norms. Results are most meaningful when all tests you have taken are included, not only the best ones.</p>
+  </section>
+
+  <hr>
+  <footer class="section no-print">
+    <a class="button" href="external_test_g-loadings.html">External tests g-loading estimates</a>
+    <a class="button" href="stats.html">Statistics</a>
+    <a class="button" href="index.html">Back to main page</a>
+  </footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>
+let model = null;
+let tests = [];
+let selected = [];
+let latestResult = null;
+const $ = (id) => document.getElementById(id);
+function setCalcStatus(message, type = "") {
+  const el = $("calcStatus");
+  el.textContent = message;
+  el.className = "status" + (type ? " " + type : "");
+  el.classList.remove("hidden");
+}
+function hideCalcStatus() { $("calcStatus").classList.add("hidden"); }
+const DEFAULT_DOMAIN_ORDER = [
+  "numerical", "verbal", "spatial", "logical", "abstract"
+];
+
+function normalizeDomainToken(value) {
+  const token = String(value ?? "").trim().toLowerCase().replace(/[^a-z]/g, "");
+  const aliases = {
+    n: "numerical", num: "numerical", numeric: "numerical", numerical: "numerical",
+    v: "verbal", ver: "verbal", verbal: "verbal",
+    s: "spatial", spa: "spatial", spatial: "spatial",
+    l: "logical", log: "logical", logic: "logical", logical: "logical",
+    a: "abstract", abs: "abstract", abstract: "abstract"
+  };
+  return aliases[token] || null;
+}
+
+function normalizeDomainList(value, domainOrder) {
+  const rawValues = Array.isArray(value)
+    ? value
+    : String(value ?? "").split(/[,;/+&|]+/);
+  const found = new Set();
+
+  for (const rawValue of rawValues) {
+    const domain = normalizeDomainToken(rawValue);
+    if (domain && domainOrder.includes(domain)) found.add(domain);
+  }
+  return domainOrder.filter(domain => found.has(domain));
+}
+
+function buildTotalCovariance(g, groupMatrix, unique) {
+  const n = g.length;
+  if (!Array.isArray(groupMatrix) || groupMatrix.length !== n ||
+      !Array.isArray(unique) || unique.length !== n) {
+    throw new Error("The model does not contain the factor parameters needed to reconstruct its covariance matrix.");
+  }
+
+  return Array.from({ length: n }, (_, i) =>
+    Array.from({ length: n }, (_, j) => {
+      if (!Array.isArray(groupMatrix[i]) || !Array.isArray(groupMatrix[j]) ||
+          groupMatrix[i].length !== groupMatrix[j].length) {
+        throw new Error("The group-loading matrix has inconsistent dimensions.");
+      }
+      const groupCovariance = dot(groupMatrix[i].map(Number), groupMatrix[j].map(Number));
+      return Number(g[i]) * Number(g[j]) + groupCovariance + (i === j ? Number(unique[i]) : 0);
+    })
+  );
+}
+
+function normalizeModel(raw) {
+  if (!raw || typeof raw !== "object") {
+    throw new Error("Invalid composite model JSON.");
+  }
+
+  const testRows = raw.tests;
+  const ids = raw.matrix_test_ids;
+  if (!Array.isArray(testRows) || !Array.isArray(ids)) {
+    throw new Error("The JSON must contain both a tests array and a matrix_test_ids array.");
+  }
+
+  const configuredOrder = Array.isArray(raw.model?.domain_order)
+    ? raw.model.domain_order.map(normalizeDomainToken).filter(Boolean)
+    : DEFAULT_DOMAIN_ORDER;
+  const domainOrder = configuredOrder.length
+    ? [...new Set(configuredOrder)]
+    : DEFAULT_DOMAIN_ORDER.slice();
+  const matrixIds = ids.map(String);
+
+  let covariance = raw.implied_correlation_matrix;
+  if (!Array.isArray(covariance)) {
+    if (!Array.isArray(raw.g_loading_vector) ||
+        !Array.isArray(raw.group_loading_matrix) ||
+        !Array.isArray(raw.unique_variance_vector)) {
+      throw new Error("The JSON is missing the model-implied covariance matrix and the parameters needed to reconstruct it.");
+    }
+    covariance = buildTotalCovariance(
+      raw.g_loading_vector,
+      raw.group_loading_matrix,
+      raw.unique_variance_vector
+    );
+  }
+
+  const tests = testRows
+    .filter(test => test && test.eligible_for_calculator === true)
+    .map(test => {
+      const id = String(test.test_id);
+      const matrixIndex =
+        test.matrix_index !== undefined && Number.isInteger(Number(test.matrix_index))
+          ? Number(test.matrix_index)
+          : matrixIds.indexOf(id);
+
+      if (matrixIndex < 0 || matrixIndex >= matrixIds.length || matrixIds[matrixIndex] !== id) {
+        throw new Error("Could not find the correct matrix position for test: " + (test.name || id));
+      }
+
+      const anchorDomains = normalizeDomainList(test.anchor_domain, domainOrder);
+      const domains = anchorDomains.length
+        ? anchorDomains
+        : normalizeDomainList(test.test_type, domainOrder);
+
+      return {
+        ...test,
+        id,
+        testType: test.test_type,
+        domains,
+        matrix_index: matrixIndex
+      };
+    });
+
+  if (!tests.length) {
+    throw new Error("No eligible tests were found in the model.");
+  }
+
+  return {
+    raw,
+    tests,
+    test_ids: ids,
+    ids: matrixIds,
+    covariance,
+    bootstrap_model: raw.bootstrap_model || null,
+    domain_order: domainOrder,
+    selection_conflicts: raw.selection_conflicts || [],
+    conflicts: (raw.selection_conflicts || []).map(pair => ({
+      parent: String(pair.parent_test_id),
+      child: String(pair.child_test_id)
+    })),
+    score_scale: raw.score_scale
+  };
+}
+
+function validateModel(model) {
+  const n = model.test_ids.length;
+  if (!Array.isArray(model.covariance) || model.covariance.length !== n) {
+    throw new Error("The model-implied covariance matrix has an incorrect number of rows.");
+  }
+
+  for (const row of model.covariance) {
+    if (!Array.isArray(row) || row.length !== n ||
+        row.some(value => value === null || value === undefined || !Number.isFinite(Number(value)))) {
+      throw new Error("The model-implied covariance matrix must be square and contain only finite numbers.");
+    }
+  }
+
+  for (let i = 0; i < n; i++) {
+    if (!(Number(model.covariance[i][i]) > 0)) {
+      throw new Error("The model-implied covariance matrix has a non-positive variance.");
+    }
+    for (let j = i + 1; j < n; j++) {
+      const a = Number(model.covariance[i][j]);
+      const b = Number(model.covariance[j][i]);
+      if (Math.abs(a - b) > 1e-7) {
+        throw new Error("The model-implied covariance matrix is not symmetric.");
+      }
+    }
+  }
+
+  return true;
+}
+function gLoadingLabel(test) {
+  const g = Number(test.g_loading);
+  return Number.isFinite(g) ? "g-loading " + g.toFixed(2) : "";
+}
+function renderAvailable() {
+  const available = tests
+  .filter(test => !selected.some(item => item.id === String(test.id)))
+  .sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: "base", numeric: true }));
+  const container = $("availableTests");
+  container.innerHTML = "";
+  if (!available.length) {
+    container.innerHTML = '<div class="empty">No available tests match your search.</div>';
+    return;
+  }
+  for (const test of available) {
+    const item = document.createElement("div");
+    item.className = "test-option";
+    const info = document.createElement("div");
+    const title = document.createElement("strong");
+    title.textContent = test.name;
+    const meta = document.createElement("div");
+    meta.className = "meta";
+    meta.textContent = [
+      test.author,
+      test.domains.length ? test.domains.join(", ") : "Domain not classified",
+      gLoadingLabel(test)
+    ].filter(Boolean).join(" · ");
+    info.append(title, meta);
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = "Add";
+    button.disabled = test.domains.length === 0;
+    button.title = test.domains.length ? "Add this test" : "This test has no usable domain classification in the model.";
+    button.addEventListener("click", () => addTest(test.id));
+    item.append(info, button);
+    container.append(item);
+  }
+}
+function hasConflict(testId) {
+  return model.conflicts.find(pair =>
+    (pair.parent === String(testId) && selected.some(x => x.id === pair.child)) ||
+    (pair.child === String(testId) && selected.some(x => x.id === pair.parent))
+  );
+}
+function addTest(testId) {
+  const test = tests.find(t => String(t.id) === String(testId));
+  if (!test || selected.some(t => String(t.id) === String(testId))) return;
+  if (!test.domains || !test.domains.length) {
+    setCalcStatus(
+      "This test has no recognized cognitive-domain classification in the model and cannot be included in a domain-balanced composite.",
+      "error"
+    );
+    return;
+  }
+  const conflict = hasConflict(testId);
+  if (conflict) {
+    const otherId = conflict.parent === String(testId) ? conflict.child : conflict.parent;
+    const other = tests.find(t => String(t.id) === otherId);
+    setCalcStatus(
+      "These tests are a parent test and one of its subtests and should not be combined: " +
+      test.name + " / " + (other ? other.name : otherId) + ". Remove one before adding the other.",
+      "error"
+    );
+    return;
+  }
+  selected.push({ id: String(test.id), score: "" });
+  hideCalcStatus();
+  $("resultSection").classList.add("hidden");
+  latestResult = null;
+  renderAll();
+}
+function removeTest(testId) {
+  selected = selected.filter(t => t.id !== String(testId));
+  $("resultSection").classList.add("hidden");
+  latestResult = null;
+  renderAll();
+}
+function renderSelected() {
+  const container = $("selectedTests");
+  container.innerHTML = "";
+  if (!selected.length) {
+    container.innerHTML = '<div class="empty">No tests selected yet. Add at least two tests above.</div>';
+    return;
+  }
+  for (const entry of selected) {
+    const test = tests.find(t => String(t.id) === entry.id);
+    if (!test) continue;
+    const row = document.createElement("div");
+    row.className = "selected-test";
+    const label = document.createElement("label");
+    label.textContent = test.name;
+    const meta = document.createElement("span");
+    meta.className = "meta";
+    meta.textContent = [test.domains.join(", "), gLoadingLabel(test), test.author].filter(Boolean).join(" · ");
+    label.append(meta);
+    const input = document.createElement("input");
+    input.type = "number";
+    input.step = "any";
+    input.inputMode = "decimal";
+    input.placeholder = "I.Q. score";
+    input.setAttribute("aria-label", "I.Q. score for " + test.name);
+    input.value = entry.score;
+    input.addEventListener("input", () => {
+      entry.score = input.value;
+      $("resultSection").classList.add("hidden");
+      latestResult = null;
+      hideCalcStatus();
+    });
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "button danger";
+    remove.textContent = "Remove";
+    remove.addEventListener("click", () => removeTest(entry.id));
+    row.append(label, input, remove);
+    container.append(row);
+  }
+}
+function renderAll() {
+  renderAvailable();
+  renderSelected();
+  $("calculateButton").disabled = selected.length < 2;
+  $("clearButton").disabled = selected.length === 0;
+}
+
+function dot(a, b) {
+  return a.reduce((sum, value, i) => sum + value * b[i], 0);
+}
+
+function quadraticForm(weights, matrix) {
+  let value = 0;
+  for (let i = 0; i < weights.length; i++) {
+    for (let j = 0; j < weights.length; j++) {
+      value += weights[i] * Number(matrix[i][j]) * weights[j];
+    }
+  }
+  return value;
+}
+
+function normCdf(x) {
+  const t = 1 / (1 + 0.3275911 * Math.abs(x) / Math.SQRT2);
+  const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x / 2);
+  return x >= 0 ? 0.5 * (1 + y) : 0.5 * (1 - y);
+}
+
+function solveLinear(A, b) {
+  const n = b.length;
+  const M = A.map((row, i) => [...row, b[i]]);
+  for (let c = 0; c < n; c++) {
+    let p = c;
+    for (let r = c + 1; r < n; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r;
+    if (Math.abs(M[p][c]) < 1e-12) throw new Error("The covariance matrix of the selected tests is singular.");
+    [M[c], M[p]] = [M[p], M[c]];
+    for (let r = c + 1; r < n; r++) {
+      const f = M[r][c] / M[c][c];
+      for (let k = c; k <= n; k++) M[r][k] -= f * M[c][k];
+    }
+  }
+  const x = new Array(n);
+  for (let r = n - 1; r >= 0; r--) {
+    let sum = M[r][n];
+    for (let k = r + 1; k < n; k++) sum -= M[r][k] * x[k];
+    x[r] = sum / M[r][r];
+  }
+  return x;
+}
+
+function gWeights(lam, Psi, nonneg) {
+  const n = lam.length;
+  let active = lam.map((_, i) => i);
+  const solveOn = idx => {
+    const sub = idx.map(i => idx.map(j => Psi[i][j]));
+    const v = solveLinear(sub, idx.map(i => lam[i]));
+    const prec = idx.reduce((sum, i, k) => sum + lam[i] * v[k], 0);
+    return v.map(x => x / prec);
+  };
+  let w = new Array(n).fill(0);
+  for (let iter = 0; iter < 4 * n + 10; iter++) {
+    const wa = solveOn(active);
+    w = new Array(n).fill(0);
+    active.forEach((i, k) => { w[i] = wa[k]; });
+    if (!nonneg) return w;
+    let worst = -1, worstVal = -1e-12;
+    active.forEach(i => { if (w[i] < worstVal) { worstVal = w[i]; worst = i; } });
+    if (worst >= 0) { active = active.filter(i => i !== worst); continue; }
+    const mu = quadraticForm(w, Psi);
+    let add = -1, addVal = -1e-9;
+    for (let i = 0; i < n; i++) {
+      if (active.includes(i)) continue;
+      const grad = Psi[i].reduce((sum, x, j) => sum + x * w[j], 0) - mu * lam[i];
+      if (grad < addVal) { addVal = grad; add = i; }
+    }
+    if (add < 0) return w;
+    active.push(add);
+  }
+  w = w.map(x => Math.max(0, x));
+  const scale = dot(w, lam);
+  return w.map(x => x / scale);
+}
+
+function gEstimate(lam, Psi, z, nonneg, shrink) {
+  const w = gWeights(lam, Psi, nonneg);
+  const ghat = dot(w, z);
+  const v = quadraticForm(w, Psi);
+  return {
+    w, ghat, v,
+    mean: shrink ? ghat / (1 + v) : ghat,
+    sd: Math.sqrt(shrink ? v / (1 + v) : v)
+  };
+}
+
+function pointParams(ids) {
+  const raw = model.raw;
+  const idx = ids.map(id => model.ids.indexOf(String(id)));
+  if (idx.some(i => i < 0)) throw new Error("A selected test is missing from the model.");
+  return {
+    lam: idx.map(i => Number(raw.g_loading_vector[i])),
+    G: idx.map(i => raw.group_loading_matrix[i].map(Number)),
+    u: idx.map(i => Math.max(0, Number(raw.unique_variance_vector[i])))
+  };
+}
+
+function drawParams(draw, ids) {
+  const b = model.bootstrap_model;
+  if (!b || !Array.isArray(b.test_ids) || !draw) return null;
+  const pos = new Map(b.test_ids.map((id, i) => [String(id), i]));
+  const lam = [], G = [], u = [];
+  for (const id of ids) {
+    const i = pos.get(String(id));
+    if (i === undefined || !draw.g_loading_vector || !draw.group_loading_matrix || !draw.unique_variance_vector) return null;
+    const l = draw.g_loading_vector[i], row = draw.group_loading_matrix[i], uu = draw.unique_variance_vector[i];
+    if (l === null || l === undefined || uu === null || uu === undefined ||
+        !Array.isArray(row) || row.some(x => x === null || x === undefined)) return null;
+    const vals = [Number(l), Number(uu), ...row.map(Number)];
+    if (vals.some(x => !Number.isFinite(x))) return null;
+    lam.push(Number(l)); u.push(Math.max(0, Number(uu))); G.push(row.map(Number));
+  }
+  return { lam, G, u };
+}
+const NORM_ALLOWANCE = 0.05;          
+const UNKNOWN_ERROR_VARIANCE = 0.15;  
+const LEGACY_EXTRA_VARIANCE = 0.2;   
+
+function reliabilityErrors(ids) {
+  const raw = model.raw;
+  if (!Array.isArray(raw.reliability_vector)) return null;
+  const byId = new Map();
+  raw.reliability_vector.forEach((value, i) => {
+    const r = Number(value);
+    if (value !== null && value !== undefined && Number.isFinite(r) && r > 0 && r <= 1) {
+      byId.set(String(raw.matrix_test_ids[i]), r);
+    }
+  });
+  return ids.map(id => byId.has(String(id)) ? 1 - byId.get(String(id)) : UNKNOWN_ERROR_VARIANCE);
+}
+
+function buildPsi(p) {
+  const n = p.lam.length;
+  return Array.from({ length: n }, (_, i) =>
+    Array.from({ length: n }, (_, j) => {
+      let value = dot(p.G[i], p.G[j]);
+      if (i === j) {
+        value += p.err
+          ? Math.max(p.u[i], p.err[i]) + NORM_ALLOWANCE
+          : p.u[i] + LEGACY_EXTRA_VARIANCE;
+      }
+      return value;
+    })
+  );
+}
+
+function mixtureQuantile(components, prob) {
+  const cdf = x => components.reduce((sum, c) => sum + normCdf((x - c.mean) / c.sd), 0) / components.length;
+  let lo = Math.min(...components.map(c => c.mean - 8 * c.sd));
+  let hi = Math.max(...components.map(c => c.mean + 8 * c.sd));
+  for (let k = 0; k < 80; k++) {
+    const mid = (lo + hi) / 2;
+    if (cdf(mid) < prob) lo = mid; else hi = mid;
+  }
+  return (lo + hi) / 2;
+}
+
+function computeGEstimate(ids, z, nonneg, shrink) {
+  const err = reliabilityErrors(ids);
+  const point = pointParams(ids);
+  point.err = err;
+  const est = gEstimate(point.lam, buildPsi(point), z, nonneg, shrink);
+  const comps = [];
+  const reps = model.bootstrap_model && model.bootstrap_model.replicates;
+  if (Array.isArray(reps)) {
+    for (const draw of reps) {
+      const p = drawParams(draw, ids);
+      if (!p) continue;
+      p.err = err;
+      try {
+        const e = gEstimate(p.lam, buildPsi(p), z, nonneg, shrink);
+        if (Number.isFinite(e.mean) && Number.isFinite(e.sd)) comps.push({ mean: e.mean, sd: Math.max(e.sd, 1e-9) });
+      } catch (_) { /* skip unusable refit */ }
+    }
+  }
+  const enough = comps.length >= 50;
+  const lower = enough ? mixtureQuantile(comps, 0.025) : est.mean - 1.96 * est.sd;
+  const upper = enough ? mixtureQuantile(comps, 0.975) : est.mean + 1.96 * est.sd;
+  return { est, point, lower, upper, draws: comps.length, enough };
+}
+
+function renderGEstimate(selectedTests, z) {
+  const nonneg = true, shrink = true;
+  const ids = selectedTests.map(test => test.id);
+  const r = computeGEstimate(ids, z, nonneg, shrink);
+  const toIQ = x => 100 + 15 * x;
+  $("gIQ").textContent = toIQ(r.est.mean).toFixed(1);
+  $("gCI").textContent = toIQ(r.lower).toFixed(1) + " – " + toIQ(r.upper).toFixed(1);
+}
+
+function calculate() {
+  hideCalcStatus();
+
+  if (selected.length < 2) {
+    setCalcStatus("Select at least two tests.", "error");
+    return;
+  }
+
+  const scores = selected.map(entry => Number(entry.score));
+  if (scores.some((score, i) =>
+    entryMissing(selected[i].score) || !Number.isFinite(score)
+  )) {
+    setCalcStatus("Enter a valid I.Q.-scale score for every selected test.", "error");
+    return;
+  }
+
+  try {
+    const selectedTests = selected.map(entry => {
+      const test = tests.find(item => String(item.id) === String(entry.id));
+      if (!test) throw new Error("A selected test is missing from the model.");
+      return test;
+    });
+
+    const indices = selected.map(entry => model.ids.indexOf(String(entry.id)));
+    if (indices.some(index => index < 0)) {
+      throw new Error("A selected test is missing from the model covariance matrix.");
+    }
+
+    const z = scores.map(score => (score - 100) / 15);
+    renderGEstimate(selectedTests, z);
+    $("resultSection").classList.remove("hidden");
+    hideCalcStatus();
+
+    $("resultSection").scrollIntoView({ behavior: "smooth", block: "start" });
+  } catch (error) {
+    setCalcStatus(error.message || "The calculation could not be completed.", "error");
+  }
+}
+
+function entryMissing(value) {
+  return value === "" || value === null || value === undefined;
+}
+function exportScoresToExcel() {
+  if (!selected.length || !window.XLSX) {
+    setCalcStatus("There are no selected scores to export, or the Excel library could not be loaded.", "error");
+    return;
+  }
+  const rows = selected.map(entry => {
+    const test = tests.find(item => String(item.id) === String(entry.id));
+    return {
+      test_id: String(entry.id),
+      test_name: test ? test.name : "",
+      iq_score: entry.score === "" ? "" : Number(entry.score)
+    };
+  });
+  const worksheet = XLSX.utils.json_to_sheet(rows, {
+    header: ["test_id", "test_name", "iq_score"]
+  });
+  worksheet["!cols"] = [{ wch: 22 }, { wch: 42 }, { wch: 14 }];
+  const workbook = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(workbook, worksheet, "Scores");
+  XLSX.writeFile(workbook, "composite_calculator_scores.xlsx");
+  setCalcStatus("Excel file exported. You can upload it later to restore these test selections and scores.", "success");
+}
+async function importScoresFromExcel(file) {
+  if (!file) return;
+  if (!window.XLSX) {
+    setCalcStatus("The Excel library could not be loaded. Check your internet connection and reload the page.", "error");
+    return;
+  }
+  try {
+    const data = await file.arrayBuffer();
+    const workbook = XLSX.read(data, { type: "array" });
+    const sheetName = workbook.SheetNames[0];
+    if (!sheetName) throw new Error("The Excel file contains no worksheets.");
+    const rows = XLSX.utils.sheet_to_json(workbook.Sheets[sheetName], {
+      defval: "",
+      raw: false
+    });
+    if (!rows.length) throw new Error("The Excel worksheet contains no score rows.");
+    const headerMap = new Map();
+    for (const header of Object.keys(rows[0])) {
+      headerMap.set(String(header).trim().toLowerCase(), header);
+    }
+    const idHeader = headerMap.get("test_id");
+    const scoreHeader = headerMap.get("iq_score");
+    if (!idHeader || !scoreHeader) {
+      throw new Error("The worksheet must contain the columns 'test_id' and 'iq_score'.");
+    }
+    const eligibleById = new Map(tests.map(test => [String(test.id), test]));
+    const restored = [];
+    const seen = new Set();
+    let ignored = 0;
+    let invalid = 0;
+    for (const row of rows) {
+      const idValue = row[idHeader];
+      const id = String(idValue).trim();
+      if (!id) {
+        ignored++;
+        continue;
+      }
+      const test = eligibleById.get(id);
+      if (!test) {
+        ignored++;
+        continue;
+      }
+      if (seen.has(id)) {
+        ignored++;
+        continue;
+      }
+      const scoreText = String(row[scoreHeader]).trim();
+      const score = Number(scoreText);
+      if (!scoreText || !Number.isFinite(score)) {
+        invalid++;
+        continue;
+      }
+      seen.add(id);
+      restored.push({ id, score: scoreText });
+    }
+    if (!restored.length) {
+      throw new Error("No valid scores matched the tests currently eligible in the calculator. No selections were changed.");
+    }
+    const accepted = [];
+    const acceptedIds = new Set();
+    let conflictsSkipped = 0;
+    for (const entry of restored) {
+      const conflict = model.conflicts.find(pair =>
+        (pair.parent === entry.id && acceptedIds.has(pair.child)) ||
+        (pair.child === entry.id && acceptedIds.has(pair.parent))
+      );
+      if (conflict) {
+        conflictsSkipped++;
+        continue;
+      }
+      accepted.push(entry);
+      acceptedIds.add(entry.id);
+    }
+    if (!accepted.length) {
+      throw new Error("The imported tests conflict with the current model's selection rules. No selections were changed.");
+    }
+    selected = accepted;
+    latestResult = null;
+    $("resultSection").classList.add("hidden");
+    hideCalcStatus();
+    renderAll();
+    const details = [
+      accepted.length + " eligible test score" + (accepted.length === 1 ? "" : "s") + " loaded"
+    ];
+    if (ignored) details.push(ignored + " unlisted/duplicate/blank row(s) ignored");
+    if (invalid) details.push(invalid + " invalid score row(s) ignored");
+    if (conflictsSkipped) details.push(conflictsSkipped + " conflicting test(s) skipped");
+    setCalcStatus(details.join("; ") + ".", "success");
+    $("selectedTests").scrollIntoView({ behavior: "smooth", block: "start" });
+  } catch (error) {
+    setCalcStatus(error.message || "The Excel file could not be imported.", "error");
+  } finally {
+    $("importExcelInput").value = "";
+  }
+}
+async function loadModel() {
+  try {
+    const response = await fetch("./Individual_Test_Correlations/composite_model.json", {
+      cache: "no-store"
+    });
+    if (!response.ok) {
+      throw new Error(
+        "Could not load composite_model.json (HTTP " +
+        response.status + ")."
+      );
+    }
+    const raw = await response.json();
+    model = normalizeModel(raw);
+    validateModel(model);
+    tests = model.tests;
+    if (!tests.length) {
+      throw new Error("The model file contains no eligible tests.");
+    }
+    selected = [];
+    latestResult = null;
+    $("resultSection").classList.add("hidden");
+    renderAll();
+  } catch (error) {
+    model = null;
+    tests = [];
+    selected = [];
+    renderAll();
+  }
+}
+loadModel();
+$("calculateButton").addEventListener("click", calculate);
+$("clearButton").addEventListener("click", () => {
+  selected = [];
+  latestResult = null;
+  $("resultSection").classList.add("hidden");
+  hideCalcStatus();
+  renderAll();
+});
+$("excelButton").addEventListener("click", exportScoresToExcel);
+$("importExcelButton").addEventListener("click", () => $("importExcelInput").click());
+$("importExcelInput").addEventListener("change", event => {
+  const file = event.target.files && event.target.files[0];
+  importScoresFromExcel(file);
+});
+$("editButton").addEventListener("click", () => {
+  $("resultSection").classList.add("hidden");
+  $("selectedTests").scrollIntoView({ behavior: "smooth", block: "center" });
+});
+</script>
+</body>
+</html>
