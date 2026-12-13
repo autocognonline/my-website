@@ -14,6 +14,8 @@
     th { background: #0070ba; color: white; border-color: #00558e; }
     tr:hover { background: #f0f5f9; }
     a { color: #0070ba; text-decoration: none; }
+    .back-button { display: inline-block; padding: 10px 22px; border: 0; border-radius: 8px; background: #0070ba; color: #fff; font-size: 16px; cursor: pointer; }
+    .back-button:hover { background: #005c99; }
     </style>
     </head>
     <body>
@@ -22,8 +24,8 @@
         <strong>Author(s):</strong> P. Cooijmans<br>
         <strong>Candidates:</strong> 9<br>
         <strong>Test connections:</strong> 83<br>
-        <strong>Estimated g-loading:</strong> 0.883<br>
-        <strong>Bootstrap uncertainty:</strong> ± 0.118 (95% range: 0.616-0.962)
+        <strong>Estimated g-loading:</strong> 0.881<br>
+        <strong>Bootstrap uncertainty:</strong> ± 0.117 (95% range: 0.617-0.962)
     </div>
     <div class="table-container">
     <table>
@@ -782,7 +784,7 @@
     </table>
     </div>
     <p style="text-align:center;">
-        <a href="../external_test_g-loadings.html">Back to main report</a>
+        <button class="back-button" type="button" onclick="window.history.back()">Previous page</button>
     </p>
     </body>
     </html>

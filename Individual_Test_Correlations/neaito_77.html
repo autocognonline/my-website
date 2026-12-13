@@ -14,6 +14,8 @@
     th { background: #0070ba; color: white; border-color: #00558e; }
     tr:hover { background: #f0f5f9; }
     a { color: #0070ba; text-decoration: none; }
+    .back-button { display: inline-block; padding: 10px 22px; border: 0; border-radius: 8px; background: #0070ba; color: #fff; font-size: 16px; cursor: pointer; }
+    .back-button:hover { background: #005c99; }
     </style>
     </head>
     <body>
@@ -22,8 +24,8 @@
         <strong>Author(s):</strong> M.-A. Nydegger<br>
         <strong>Candidates:</strong> 8<br>
         <strong>Test connections:</strong> 81<br>
-        <strong>Estimated g-loading:</strong> 0.912<br>
-        <strong>Bootstrap uncertainty:</strong> ± 0.076 (95% range: 0.745-0.978)
+        <strong>Estimated g-loading:</strong> 0.910<br>
+        <strong>Bootstrap uncertainty:</strong> ± 0.080 (95% range: 0.740-0.978)
     </div>
     <div class="table-container">
     <table>
@@ -764,7 +766,7 @@
     </table>
     </div>
     <p style="text-align:center;">
-        <a href="../external_test_g-loadings.html">Back to main report</a>
+        <button class="back-button" type="button" onclick="window.history.back()">Previous page</button>
     </p>
     </body>
     </html>
