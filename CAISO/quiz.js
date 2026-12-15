@@ -30,6 +30,66 @@ const CELL_SIZE = 40;
 
 let spatialGrid = [];
 
+const DEVICE_SESSION_KEY = "caiso_device_session_v1";
+
+function getDeviceSessionId() {
+  let id = sessionStorage.getItem(DEVICE_SESSION_KEY);
+  if (!id) {
+    id = crypto.randomUUID ? crypto.randomUUID() : (Date.now().toString(36) + "-" + Math.random().toString(36).slice(2));
+    sessionStorage.setItem(DEVICE_SESSION_KEY, id);
+  }
+  return id;
+}
+
+function collectDeviceTelemetry() {
+  const n = navigator;
+  const s = window.screen;
+  let timezone = null;
+  try {
+    timezone =
+      Intl.DateTimeFormat().resolvedOptions().timeZone;
+  } catch {
+    // Timezone may not be available.
+  }
+
+  return {
+    session_id: getDeviceSessionId(),
+
+    platform:
+      n.userAgentData?.platform ||
+      n.platform ||
+      null,
+
+    language: n.language || null,
+    languages: Array.from(n.languages || []).slice(0, 5),
+
+    timezone,
+    timezone_offset_minutes:
+      new Date().getTimezoneOffset(),
+
+    screen: {
+      width: s.width,
+      height: s.height,
+      avail_width: s.availWidth,
+      avail_height: s.availHeight,
+      pixel_ratio: window.devicePixelRatio || 1,
+      color_depth: s.colorDepth
+    },
+
+    hardware: {
+      cores: n.hardwareConcurrency || null,
+      device_memory_gb: n.deviceMemory || null,
+      max_touch_points: n.maxTouchPoints || 0
+    },
+
+    browser: {
+      vendor: n.vendor || null,
+      cookie_enabled: n.cookieEnabled,
+      online: n.onLine
+    }
+  };
+}
+
 function initSpatialGrid(rows, cols) {
   spatialGrid = Array.from({ length: rows }, () =>
     Array.from({ length: cols }, () => 0)
@@ -422,7 +482,8 @@ async function loadUserProgress() {
         body: JSON.stringify({
           action: "progress",
           email,
-          password
+          password,
+          device: collectDeviceTelemetry()
         })
       }
     );
@@ -705,7 +766,8 @@ async function finishTestOnServer(force = false) {
         action: "finish",
         email,
         password,
-        force
+        force,
+        device: collectDeviceTelemetry()
       })
     }
   );
@@ -803,16 +865,13 @@ if (submitBtn) {
                 "Content-Type":
                   "application/json"
               },
-              body:
-                JSON.stringify({
-                  action:
-                    "answer",
+              body: JSON.stringify({
+                  action: "answer",
                   email,
                   password,
-                  question:
-                    currentIndex,
-                  answer:
-                    rawAns
+                  question:currentIndex,
+                  answer: rawAns,
+                  device: collectDeviceTelemetry()
                 })
             }
           );
