@@ -202,7 +202,7 @@
 
   <section class="section card">
     <h2>Instructions</h2>
-    <p>This calculator estimates general ability (g) from the scores of the tests you select, using a fitted factor model. Only tests that passed the model's data-quality and uncertainty criteria are available, see the "External tests g-loading estimates" page.</p>
+    <p>This calculator estimates general ability (g) from the scores of the tests you select, using a fitted factor model. Only tests listed in the "External tests g-loading estimates" page are available.</p>
     <p>Enter each test score on the Wechsler I.Q. scale (mean 100, standard deviation 15).</p>
   </section>
 
@@ -216,7 +216,7 @@
 
     <h3 style="margin-top:18px;">Available tests</h3>
     <div id="availableTests" class="test-list no-print">
-      <div class="empty">The available tests will appear here after you choose the JSON file.</div>
+      <div class="empty">The available tests will appear here after the JSON file has been loaded, please wait.</div>
     </div>
 
     <h3 style="margin-top:26px;">Selected tests</h3>
@@ -255,7 +255,7 @@
     <p>The 95% interval shows the range in which the general ability score is the most likely to be. It widens when you select fewer tests.</p>
 
     <h3>Model</h3>
-    <p>Each score is converted to a standard score, which the model describes as the sum of general ability, domain-specific abilities and error:</p>
+    <p>Each score is converted to a standard score, which is described as the sum of general ability, domain-specific abilities and error:</p>
     <div class="formula">
       \[
       z_i=\frac{IQ_i-100}{15},
