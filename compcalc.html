@@ -57,7 +57,7 @@
     .status.error { color: var(--danger); background: #fff3f3; border-color: #e6bcbc; }
     .status.success { color: #245b37; background: #eff8f1; border-color: #bfddc7; }
     .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    input[type="search"], input[type="number"], select {
+    input[type="search"], select {
       width: 100%;
       min-width: 0;
       border: 1px solid #b9c5cf;
@@ -108,22 +108,6 @@
     .button.secondary:hover, .test-option button.secondary:hover { background: #dcecf6; }
     .button.danger { color: #8a2020; background: #fff0f0; border: 1px solid #edcaca; }
     .button.danger:hover { background: #ffe2e2; }
-    .score-modes {
-      border: 0;
-      padding: 0;
-      margin: 0 0 16px;
-      min-width: 0;
-    }
-    .score-modes legend { font-weight: 600; margin-bottom: 8px; }
-    .mode-options { display: flex; flex-wrap: wrap; gap: 8px; }
-    .mode-options label {
-      display: flex; align-items: center; gap: 8px;
-      border: 1px solid #b9c5cf; border-radius: 8px;
-      padding: 8px 13px; cursor: pointer;
-    }
-    .mode-options label:has(input:checked) { background: var(--soft-blue); border-color: var(--blue); }
-    .mode-options label:has(input:disabled) { opacity: .5; cursor: not-allowed; }
-    .mode-options input { accent-color: var(--blue); }
     .score-entry { min-width: 0; display: grid; gap: 6px; }
     .selected-list { display: grid; gap: 12px; margin-top: 12px; }
     .selected-test {
@@ -220,12 +204,8 @@
 
   <section class="section card">
     <h2>Instructions</h2>
-    <p>This calculator estimates general ability (g) from the scores of the tests you select, using a fitted factor model. Only tests listed in the "External tests g-loading estimates" page are available.</p>
-    <p>Choose how to enter your scores. Both methods use the Wechsler I.Q. scale (mean 100, standard deviation 15) for the composite:</p>
-    <ul>
-      <li><strong>Published I.Q. scores:</strong> enter the standard scores according to the published tests norms.</li>
-      <li><strong>Raw scores:</strong> select the raw scores you obtained, the calculator will use calibrated norms to convert them to I.Q. scores.</li>
-    </ul>
+    <p>This calculator estimates general ability (g) from the scores of the tests you select, using a fitted factor model. Only tests listed in the "External tests g-loading estimates" page with available calibrated norms can be selected.</p>
+    <p>Select the raw scores you obtained. The calculator converts them to I.Q. scores using calibrated norms and estimates the composite on the Wechsler I.Q. scale (mean 100, standard deviation 15).</p>
     <p>Calibrated norms are computed from test data using a common statistical method and will be updated as more data becomes available.
        This aims to improve comparability across tests and reduce reliance on potentially inconsistent published norms. 
        It also allows the estimation of norm uncertainty.</p>
@@ -234,21 +214,10 @@
 
   <section class="section card">
     <h2>1. Select tests and enter scores</h2>
-    <fieldset class="score-modes">
-      <legend>Score entry mode</legend>
-      <div class="mode-options">
-        <label><input type="radio" name="scoreMode" id="modeIQ" value="iq" checked disabled> Published I.Q. scores</label>
-        <label><input type="radio" name="scoreMode" id="modeRaw" value="raw" disabled> Raw scores</label>
-      </div>
-      <p class="muted small" id="modeHelp">Only the selected score type is used in a calculation. Switching modes restores the scores entered in that mode.</p>
-      <p id="normStatus" class="muted small" role="status">Loading calibrated norms…</p>
-    </fieldset>
     <div class="actions no-print">
       <button id="importExcelButton" class="button secondary" type="button" disabled>Load scores from Excel</button>
       <input id="importExcelInput" type="file" accept=".xlsx,.xls" class="hidden">
     </div>
-    <p class="muted small">Excel files can contain both raw and published I.Q. scores for the same test. Only the column corresponding to the selected mode is used in the calculation. Raw scores use the latest available norms; entered I.Q. scores remain unchanged.</p>
-
     <h3 style="margin-top:18px;">Available tests</h3>
     <div id="availableTests" class="test-list no-print">
       <div class="empty">The available tests will appear here, please wait.</div>
@@ -300,7 +269,7 @@
       \]
     </div>
     <ul>
-      <li>\(IQ_i\) is the entered I.Q. score or the calibrated I.Q. associated with the selected raw score of test \(i\), and \(z_i\) is its standard score.</li>
+      <li>\(IQ_i\) is the calibrated I.Q. associated with the selected raw score of test \(i\), and \(z_i\) is its standard score.</li>
       <li>\(g\) is general ability, with mean 0 and standard deviation 1 in the population (I.Q. 100 and 15).</li>
       <li>\(\lambda_i\) is the g-loading of test \(i\).</li>
       <li>\(f_k\) are five group factors (numerical, verbal, spatial, logical, abstract) with loadings \(\gamma_{ik}\). They capture what tests of the same domain share beyond g.</li>
@@ -320,7 +289,7 @@
       <li>\(\Gamma\) is the matrix of group loadings \(\gamma_{ik}\) of the selected tests, and \(n\) is the number of selected tests.</li>
       <li>\(u_i\) is the unique variance of test \(i\) in the fitted model.</li>
       <li>\(r_i\) is the reliability of test \(i\) (measured, or estimated from its number of items), so \(1-r_i\) is its measurement-error variance.</li>
-      <li>For manually entered I.Q. scores, the norm allowance \(a_i\) is 0.05. For raw scores with a reported norm standard error \(SE_i\), it is \(a_i=\max(0.05,(SE_i/15)^2)\). When no standard error is available, the default allowance is used.</li>
+      <li>For raw scores with a reported norm standard error \(SE_i\), it is \(a_i=\max(0.05,(SE_i/15)^2)\). When no standard error is available, the default allowance of 0.05 is used.</li>
     </ul>
     <p>The test weights are those that give the most precise estimate of g:</p>
     <div class="formula">
@@ -362,7 +331,7 @@
     <p>It reflects uncertainty in the scores and factor loadings, with an additional allowance for uncertainty in the calibrated norms. Norm standard errors are treated as independent across tests; shared calibration errors and systematic biases are not captured by the interval. A single-model interval is used if too few usable bootstrap refits are available.</p>
 
     <h3>Caveat</h3>
-    <p>Neither published nor calibrated norms guarantee an accurate estimate of ability. Calibrated scores outside the observed range are extrapolated. A raw score at a floor or ceiling is a bound rather than an exact I.Q.; the calculator uses the numerical boundary value in its composite, not a censored-score model. Results are most meaningful when all eligible tests you have taken are included, not only the best ones.</p>
+    <p>Calibrated norms do not guarantee an accurate estimate of ability. Calibrated scores outside the observed range are extrapolated. A raw score at a floor or ceiling is a bound rather than an exact I.Q.; the calculator uses the numerical boundary value in its composite, not a censored-score model. Results are most meaningful when all eligible tests you have taken are included, not only the best ones.</p>
   </section>
 
   <hr>
@@ -378,10 +347,7 @@
 let model = null;
 let tests = [];
 let selected = [];
-let selectionsByMode = { iq: [], raw: [] };
-let latestResult = null;
 let normsById = new Map();
-let entryMode = "iq";
 const $ = (id) => document.getElementById(id);
 function setCalcStatus(message, type = "") {
   const el = $("calcStatus");
@@ -575,25 +541,11 @@ function lookupNorm(id, value) {
   return normsById.get(String(id))?.find(row => row.raw === Number(value)) || null;
 }
 function newEntry(id) {
-  return { id: String(id), iq: "", raw: "" };
+  return { id: String(id), raw: "" };
 }
 function invalidateResult() {
-  latestResult = null;
   $("resultSection").classList.add("hidden");
   hideCalcStatus();
-}
-function syncModeControls() {
-  $("modeIQ").checked = entryMode === "iq";
-  $("modeRaw").checked = entryMode === "raw";
-}
-function changeEntryMode(mode) {
-  if (!["iq", "raw"].includes(mode) || (mode === "raw" && !normsById.size)) return;
-  if (mode === entryMode) return;
-  selectionsByMode[entryMode] = selected;
-  entryMode = mode;
-  selected = selectionsByMode[mode];
-  invalidateResult();
-  renderAll();
 }
 function gLoadingLabel(test) {
   const g = Number(test.g_loading);
@@ -601,7 +553,7 @@ function gLoadingLabel(test) {
 }
 function renderAvailable() {
   const available = tests
-  .filter(test => (entryMode === "iq" || hasNorms(test.id)) && !selected.some(item => item.id === String(test.id)))
+  .filter(test => hasNorms(test.id) && !selected.some(item => item.id === String(test.id)))
   .sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: "base", numeric: true }));
   const container = $("availableTests");
   container.innerHTML = "";
@@ -642,8 +594,8 @@ function hasConflict(testId) {
 function addTest(testId) {
   const test = tests.find(t => String(t.id) === String(testId));
   if (!test || selected.some(t => String(t.id) === String(testId))) return;
-  if (entryMode === "raw" && !hasNorms(test.id)) {
-    setCalcStatus("This test has no calibrated norms and is not available in raw-score mode.", "error");
+  if (!hasNorms(test.id)) {
+    setCalcStatus("This test has no calibrated norms and is not available.", "error");
     return;
   }
   if (!test.domains || !test.domains.length) {
@@ -667,12 +619,10 @@ function addTest(testId) {
   selected.push(newEntry(test.id));
   hideCalcStatus();
   $("resultSection").classList.add("hidden");
-  latestResult = null;
   renderAll();
 }
 function removeTest(testId) {
   selected = selected.filter(t => t.id !== String(testId));
-  selectionsByMode[entryMode] = selected;
   invalidateResult();
   renderAll();
 }
@@ -696,33 +646,18 @@ function renderSelected() {
     label.append(meta);
     const scoreEntry = document.createElement("div");
     scoreEntry.className = "score-entry";
-    if (entryMode === "raw") {
-      const input = document.createElement("select");
-      input.setAttribute("aria-label", "Raw score for " + test.name);
-      input.add(new Option("Select raw score", ""));
-      for (const norm of normsById.get(entry.id) || []) {
-        input.add(new Option(String(norm.raw), String(norm.raw)));
-      }
-      input.value = entry.raw;
-      input.addEventListener("change", () => {
-        entry.raw = input.value;
-        invalidateResult();
-      });
-      scoreEntry.append(input);
-    } else {
-      const input = document.createElement("input");
-      input.type = "number";
-      input.step = "any";
-      input.inputMode = "decimal";
-      input.placeholder = "I.Q. score";
-      input.setAttribute("aria-label", "I.Q. score for " + test.name);
-      input.value = entry.iq;
-      input.addEventListener("input", () => {
-        entry.iq = input.value;
-        invalidateResult();
-      });
-      scoreEntry.append(input);
+    const input = document.createElement("select");
+    input.setAttribute("aria-label", "Raw score for " + test.name);
+    input.add(new Option("Select raw score", ""));
+    for (const norm of normsById.get(entry.id) || []) {
+      input.add(new Option(String(norm.raw), String(norm.raw)));
     }
+    input.value = entry.raw;
+    input.addEventListener("change", () => {
+      entry.raw = input.value;
+      invalidateResult();
+    });
+    scoreEntry.append(input);
     const remove = document.createElement("button");
     remove.type = "button";
     remove.className = "button danger";
@@ -733,7 +668,6 @@ function renderSelected() {
   }
 }
 function renderAll() {
-  syncModeControls();
   renderAvailable();
   renderSelected();
   $("calculateButton").disabled = selected.length < 2;
@@ -943,27 +877,16 @@ function calculate() {
 
   const scores = [];
   const normAllowance = [];
-  const usedNorms = [];
   try {
     for (const entry of selected) {
       const test = tests.find(item => item.id === entry.id);
       const name = test?.name || "selected test";
-      if (entryMode === "raw") {
-        const norm = lookupNorm(entry.id, entry.raw);
-        if (!norm) throw new Error("Select a valid raw score for " + name + ".");
-        scores.push(norm.iq);
-        normAllowance.push(Number.isFinite(norm.se)
-          ? Math.max(NORM_ALLOWANCE, (norm.se / 15) ** 2)
-          : NORM_ALLOWANCE);
-        usedNorms.push(norm);
-      } else {
-        const score = Number(entry.iq);
-        if (entryMissing(entry.iq) || !Number.isFinite(score)) {
-          throw new Error("Enter a valid I.Q. score for " + name + ".");
-        }
-        scores.push(score);
-        normAllowance.push(NORM_ALLOWANCE);
-      }
+      const norm = lookupNorm(entry.id, entry.raw);
+      if (!norm) throw new Error("Select a valid raw score for " + name + ".");
+      scores.push(norm.iq);
+      normAllowance.push(Number.isFinite(norm.se)
+        ? Math.max(NORM_ALLOWANCE, (norm.se / 15) ** 2)
+        : NORM_ALLOWANCE);
     }
 
     const selectedTests = selected.map(entry => {
@@ -996,34 +919,24 @@ function exportScoresToExcel() {
     setCalcStatus("There are no selected scores to export, or the Excel library could not be loaded.", "error");
     return;
   }
-  selectionsByMode[entryMode] = selected;
-  const rowsById = new Map();
-  for (const mode of ["iq", "raw"]) {
-    for (const entry of selectionsByMode[mode]) {
-      const score = entry[mode];
-      if (entryMissing(score) || !Number.isFinite(Number(score))) continue;
-      if (mode === "raw" && !lookupNorm(entry.id, score)) continue;
-      const test = tests.find(item => String(item.id) === String(entry.id));
-      if (!rowsById.has(entry.id)) {
-        rowsById.set(entry.id, {
-          test_id: String(entry.id),
-          test_name: test ? test.name : "",
-          iq_score: "",
-          raw_score: ""
-        });
-      }
-      rowsById.get(entry.id)[mode === "iq" ? "iq_score" : "raw_score"] = Number(score);
-    }
-  }
-  const rows = [...rowsById.values()];
+  const rows = selected.flatMap(entry => {
+    const norm = lookupNorm(entry.id, entry.raw);
+    if (!norm) return [];
+    const test = tests.find(item => String(item.id) === String(entry.id));
+    return [{
+      test_id: String(entry.id),
+      test_name: test ? test.name : "",
+      raw_score: norm.raw
+    }];
+  });
   if (!rows.length) {
     setCalcStatus("There are no valid scores to export.", "error");
     return;
   }
   const worksheet = XLSX.utils.json_to_sheet(rows, {
-    header: ["test_id", "test_name", "iq_score", "raw_score"]
+    header: ["test_id", "test_name", "raw_score"]
   });
-  worksheet["!cols"] = [{ wch: 22 }, { wch: 42 }, { wch: 14 }, { wch: 14 }];
+  worksheet["!cols"] = [{ wch: 22 }, { wch: 42 }, { wch: 14 }];
   const workbook = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(workbook, worksheet, "Scores");
   XLSX.writeFile(workbook, "composite_calculator_scores.xlsx");
@@ -1050,14 +963,13 @@ async function importScoresFromExcel(file) {
       headerMap.set(String(header).trim().toLowerCase(), header);
     }
     const idHeader = headerMap.get("test_id");
-    const scoreHeader = headerMap.get("iq_score");
     const rawHeader = headerMap.get("raw_score");
-    if (!idHeader || (!scoreHeader && !rawHeader)) {
-      throw new Error("The worksheet must contain 'test_id' and at least one of 'iq_score' or 'raw_score'.");
+    if (!idHeader || !rawHeader) {
+      throw new Error("The worksheet must contain 'test_id' and 'raw_score'.");
     }
     const eligibleById = new Map(tests.map(test => [String(test.id), test]));
-    const restored = { iq: [], raw: [] };
-    const seen = { iq: new Set(), raw: new Set() };
+    const restored = [];
+    const seen = new Set();
     let ignored = 0;
     let invalid = 0;
     let unavailable = 0;
@@ -1068,63 +980,47 @@ async function importScoresFromExcel(file) {
         ignored++;
         continue;
       }
-      const scoreValue = scoreHeader ? row[scoreHeader] : "";
-      const rawValue = rawHeader ? row[rawHeader] : "";
-      if (!entryMissing(scoreValue)) {
-        if (seen.iq.has(id)) ignored++;
-        else if (["number", "string"].includes(typeof scoreValue) && Number.isFinite(Number(scoreValue))) {
-          const entry = newEntry(id);
-          entry.iq = String(Number(scoreValue));
-          restored.iq.push(entry);
-          seen.iq.add(id);
-        } else invalid++;
-      }
+      const rawValue = row[rawHeader];
       if (!entryMissing(rawValue)) {
-        if (seen.raw.has(id)) ignored++;
+        if (seen.has(id)) ignored++;
         else if (!hasNorms(id)) unavailable++;
         else {
           const norm = lookupNorm(id, rawValue);
           if (norm) {
             const entry = newEntry(id);
             entry.raw = String(norm.raw);
-            restored.raw.push(entry);
-            seen.raw.add(id);
+            restored.push(entry);
+            seen.add(id);
           } else invalid++;
         }
       }
     }
-    if (!restored.iq.length && !restored.raw.length) {
+    if (!restored.length) {
       const reason = [
         unavailable ? unavailable + " raw score(s) have no available norms" : "",
         invalid ? invalid + " invalid score(s)" : ""
       ].filter(Boolean).join("; ");
       throw new Error("No valid scores matched the eligible tests. No selections were changed." + (reason ? " " + reason + "." : ""));
     }
-    const accepted = { iq: [], raw: [] };
+    const accepted = [];
+    const acceptedIds = new Set();
     let conflictsSkipped = 0;
-    for (const mode of ["iq", "raw"]) {
-      const acceptedIds = new Set();
-      for (const entry of restored[mode]) {
-        const conflict = model.conflicts.find(pair =>
-          (pair.parent === entry.id && acceptedIds.has(pair.child)) ||
-          (pair.child === entry.id && acceptedIds.has(pair.parent))
-        );
-        if (conflict) {
-          conflictsSkipped++;
-          continue;
-        }
-        accepted[mode].push(entry);
-        acceptedIds.add(entry.id);
+    for (const entry of restored) {
+      const conflict = model.conflicts.find(pair =>
+        (pair.parent === entry.id && acceptedIds.has(pair.child)) ||
+        (pair.child === entry.id && acceptedIds.has(pair.parent))
+      );
+      if (conflict) {
+        conflictsSkipped++;
+        continue;
       }
+      accepted.push(entry);
+      acceptedIds.add(entry.id);
     }
-    selectionsByMode = accepted;
-    selected = selectionsByMode[entryMode];
+    selected = accepted;
     invalidateResult();
     renderAll();
-    const details = [
-      accepted.iq.length + " published I.Q. score(s) and " + accepted.raw.length + " raw score(s) loaded"
-    ];
-    if (!selected.length) details.push("No scores for the current mode; switch modes to see the imported scores");
+    const details = [accepted.length + " raw score(s) loaded"];
     if (ignored) details.push(ignored + " unlisted or duplicate entries ignored");
     if (invalid) details.push(invalid + " invalid score(s) ignored");
     if (unavailable) details.push(unavailable + " raw score(s) without available norms ignored");
@@ -1156,17 +1052,14 @@ async function loadModel() {
       throw new Error("The model file contains no eligible tests.");
     }
     selected = [];
-    latestResult = null;
     $("resultSection").classList.add("hidden");
     await loadNorms();
-    $("modeIQ").disabled = false;
-    $("importExcelButton").disabled = false;
+    $("importExcelButton").disabled = !normsById.size;
   } catch (error) {
     model = null;
     tests = [];
     selected = [];
     renderAll();
-    $("normStatus").textContent = "The composite model could not be loaded.";
     setCalcStatus(error.message || "The composite model could not be loaded.", "error");
   }
 }
@@ -1176,33 +1069,20 @@ async function loadNorms() {
       cache: "no-store"
     });
     if (!response.ok) throw new Error("Could not load calibrated norms (HTTP " + response.status + ").");
-    const { tables, invalid } = normalizeNorms(await response.json());
+    const { tables } = normalizeNorms(await response.json());
     normsById = new Map(tests.filter(test => tables.has(test.id)).map(test => [test.id, tables.get(test.id)]));
-    $("modeRaw").disabled = !normsById.size;
     if (!normsById.size) throw new Error("No calibrated norm tables match the eligible tests.");
-    const missing = tests.length - normsById.size;
-    $("normStatus").textContent = missing
-      ? "Calibrated norms available for " + normsById.size + " of " + tests.length + " eligible tests. Only tests with calibrated norms are available in raw-score mode."
-      : "";
-    if (invalid) $("normStatus").textContent += " " + invalid + " invalid norm table(s) skipped.";
-    $("normStatus").classList.toggle("hidden", !$("normStatus").textContent.trim());
     renderAll();
   } catch (error) {
     normsById = new Map();
-    $("modeRaw").disabled = true;
-    $("normStatus").textContent = (error.message || "Calibrated norms could not be loaded.") + " Published I.Q. entry is still available.";
-    $("normStatus").classList.remove("hidden");
+    setCalcStatus(error.message || "Calibrated norms could not be loaded.", "error");
     renderAll();
   }
 }
 loadModel();
-$("modeIQ").addEventListener("click", () => { if ($("modeIQ").checked) changeEntryMode("iq"); });
-$("modeRaw").addEventListener("click", () => { if ($("modeRaw").checked) changeEntryMode("raw"); });
 $("calculateButton").addEventListener("click", calculate);
 $("clearButton").addEventListener("click", () => {
   selected = [];
-  selectionsByMode[entryMode] = selected;
-  latestResult = null;
   $("resultSection").classList.add("hidden");
   hideCalcStatus();
   renderAll();
