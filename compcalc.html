@@ -183,6 +183,7 @@
     }
     footer a:hover { background-color: #005c99; }
     .hidden { display: none !important; }
+    .subtitle { text-align: left; font-size: 13px;  color: #666; }
     @media (max-width: 650px) {
       body { padding: 18px 12px; }
       .card { padding: 17px; }
@@ -228,6 +229,7 @@
     <p>Calibrated norms are computed from test data using a common statistical method and will be updated as more data becomes available.
        This aims to improve comparability across tests and reduce reliance on potentially inconsistent published norms. 
        It also allows the estimation of norm uncertainty.</p>
+      <p class="subtitle">Last calibrated norm update 20dec2026; internal tests use the standard norming method, external tests use a slightly different method as item-level data is not available.</p>
   </section>
 
   <section class="section card">
@@ -977,18 +979,6 @@ function calculate() {
 
     const z = scores.map(score => (score - 100) / 15);
     renderGEstimate(selectedTests, z, normAllowance);
-    const notes = entryMode === "iq" ? ["All scores use published I.Q. values."] : [];
-    if (usedNorms.length) {
-      notes.push("All scores use calibrated norms.");
-      if (usedNorms.some(row => row.bound)) {
-        notes.push("Floor or ceiling scores were represented by their numerical boundary values.");
-      }
-      if (usedNorms.some(row => row.extrapolated)) {
-        notes.push("Includes extrapolated norms; interpret the result cautiously.");
-      }
-    }
-    $("resultNote").textContent = notes.join(" ");
-    $("resultNote").classList.toggle("hidden", !notes.length);
     $("resultSection").classList.remove("hidden");
     hideCalcStatus();
 
