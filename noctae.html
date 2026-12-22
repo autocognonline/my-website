@@ -108,6 +108,15 @@
         box-sizing: border-box;
       }
     }
+    .form-card { max-width: 600px; margin: 24px auto; padding: 24px; background: white; border: 1px solid #ddd; border-radius: 8px; }
+    .form-grid { display: grid; gap: 16px; }
+    .field { text-align: left; min-width: 0; }
+    .field label { display: block; margin-bottom: 6px; }
+    .field input { box-sizing: border-box; max-width: 100%; width: 100%; padding: 10px; }
+    .submit-button { background: #0070ba; color: white; border: 0; border-radius: 8px; padding: 12px 20px; cursor: pointer; }
+    .submit-button:disabled { opacity: .6; cursor: wait; }
+    .status.error { color: #a32121; }
+    .status.success { color: #176b35; }
   </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-3XHMB3NM73"></script>
@@ -166,10 +175,170 @@
 
   <hr>
 
+  <div class="section" style="max-width: 1000px;">
+    <h2>Fee reimbursement and bonus</h2>
+
+    <p>If your NOCTÆ score falls within the 95% confidence interval of your estimated general ability, you are eligible for a full reimbursement of the participation fee, along with an additional bonus.</p>
+
+    <h3>Participation and reimbursement procedure</h3>
+
+    <ol style="max-width: 1000px; margin: 20px auto; text-align: left; font-size: 18px; line-height: 1.8;">
+
+      <li>Log in to the NOCTÆ test application above.</li>
+      <li>Pay the participation fee.</li>
+      <li>Estimate your general ability using the <a href="compcalc.html">general ability calculator</a> and submit either the exported Excel file or a screenshot of the results, including the 95% confidence interval, using the form below.</li>
+      <li>Wait for the author to unlock the test. This will be done within 3 days of submission.</li>
+      <li>Complete NOCTÆ.</li>
+      <li>If your NOCTÆ score meets the eligibility criterion, the participation fee will be reimbursed and the additional bonus will be issued within 3 days.</li>
+    </ol>
+
+    <div class="highlight-box center">
+      To be eligible for reimbursement and the bonus, your general ability estimate must be submitted before taking NOCTÆ.
+    </div>
+    <section class="form-card">
+      <h3>Eligibility form</h3>
+
+      <form id="verification-form">
+        <div class="form-grid">
+
+          <div class="field">
+            <label for="contact-email">Email address</label>
+            <input
+              id="contact-email"
+              type="email"
+              name="email"
+              required
+              autocomplete="email"
+              maxlength="254"
+            />
+          </div>
+          
+          <div class="field">
+            <label for="contact-image">Calculator results (Excel .xlsx, PNG, JPEG or WebP; max. 5 MB)</label>
+            <input id="contact-image" name="image" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,image/png,image/jpeg,image/webp" required />
+          </div>
+
+          <div class="field" style="position:absolute;left:-9999px;" aria-hidden="true">
+            <label for="website">Website</label>
+            <input id="website" type="text" name="website"  tabindex="-1"  autocomplete="off"/>
+          </div>
+
+          <div class="field full actions">
+            <button class="submit-button" id="contact-submit" type="submit" > Submit verification </button>
+            <p
+              id="form-status"
+              class="status"
+              role="status"
+              aria-live="polite"
+            ></p>
+          </div>
+
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <hr>
+
   <div class="section">
     <a class="button" href="stats.html">Statistics</a>
     <a class="button" href="index.html" >Back to main page</a><br><br>
   </div>
+<script>
+  const contactForm = document.getElementById("verification-form");
+      const contactSubmit = document.getElementById("contact-submit");
+      const contactStatus = document.getElementById("form-status");
 
+      const CONTACT_URL = "https://qlmlvtohtkiycwtohqwk.supabase.co/functions/v1/contact";
+
+      if (contactForm) {
+        contactForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          contactStatus.textContent = "";
+          contactStatus.className = "status";
+
+          const emailInput = document.getElementById("contact-email");
+
+          const image = document.getElementById("contact-image").files[0];
+
+          const honeypotInput = document.getElementById("website");
+
+          const email = emailInput.value.trim();
+
+          if (!email) {
+            contactStatus.textContent =
+              "Please enter your email address.";
+            return;
+          }
+
+          if (!image || !(/\.(xlsx|png|jpe?g|webp)$/i.test(image.name)) || image.size === 0 || image.size > 5 * 1024 * 1024) {
+            contactStatus.textContent = "Select an Excel (.xlsx), PNG, JPEG or WebP file of up to 5 MB.";
+            return;
+          }
+
+          contactSubmit.disabled = true;
+          contactSubmit.textContent = "Sending...";
+
+          try {
+            const payload = new FormData();
+            payload.append("email", email);
+            payload.append("message_type", "noctae");
+            payload.append("website", honeypotInput.value);
+            payload.append("image", image);
+            const response = await fetch(CONTACT_URL, {
+              method: "POST",
+              body: payload
+            });
+
+            const data = await response.json().catch(() => null);
+
+            if (!response.ok) {
+              if (response.status === 429) {
+                let cooldownMessage = data?.error ||
+                  "You have already submitted a message recently.";
+            
+                if (data?.nextAllowedAt) {
+                  const nextAllowed = new Date(data.nextAllowedAt);
+            
+                  const dateString = nextAllowed.toLocaleString(undefined, {
+                    dateStyle: "long",
+                    timeStyle: "short"
+                  });
+            
+                  cooldownMessage += ` You can submit another message after ${dateString}.`;
+                }
+            
+                throw new Error(cooldownMessage);
+              }
+            
+              throw new Error(
+                data?.error || "Could not send your message."
+              );
+            }
+
+            contactStatus.textContent =
+              data.message || "Your message has been sent.";
+
+            contactStatus.classList.add("success");
+
+            contactForm.reset();
+
+          } catch (error) {
+            console.error("Contact form error:", error);
+
+            contactStatus.textContent =
+              error.message ||
+              "Could not send your message. Please try again later.";
+
+            contactStatus.classList.add("error");
+
+          } finally {
+            contactSubmit.disabled = false;
+            contactSubmit.textContent = "Submit verification";
+          }
+        });
+      }
+</script>
 </body>
 </html>
