@@ -494,13 +494,14 @@ function syncUserFromResponse(payload) {
   if (!user || typeof user.paid !== "boolean") throw new Error();
   if (user.solved_ids != null && !Array.isArray(user.solved_ids)) throw new Error();
   const nextSolved = normalizeSolved(user.solved_ids);
-  let nextAttempts;
-  if (user.attempts == null && !progressReady) {
-    nextAttempts = Array(TOTAL_ITEMS).fill(TOTAL_ATTEMPTS);
-  } else {
-    if (!Array.isArray(user.attempts) || user.attempts.length !== TOTAL_ITEMS) throw new Error();
-    if (user.attempts.some(n => n == null || !Number.isInteger(Number(n)) || Number(n) < 0)) throw new Error();
-    nextAttempts = user.attempts.map(Number);
+  let nextAttempts = [...attempts];
+  if (Array.isArray(user.attempts) && user.attempts.length === TOTAL_ITEMS) {
+    nextAttempts = user.attempts.map((n,i) => {
+      if (n == null || !Number.isFinite(Number(n))) return attempts[i];
+      return Math.max(0,Math.min(TOTAL_ATTEMPTS,Math.trunc(Number(n))));
+    });
+  } else if (user.attempts != null) {
+    throw new Error();
   }
   if (progressReady && solved.some(id => !nextSolved.includes(id))) throw new Error();
   if (progressReady && nextAttempts.some((n,i) => n > attempts[i])) throw new Error();
@@ -536,13 +537,7 @@ async function updateDB({
   if (extraUpdate.finished === true) throw new Error();
   return payload;
 }
-async function startTestIfNeeded(user) {
-  if (user.start) return user;
-  const payload = await requestUser({update:{started:true}});
-  syncUserFromResponse(payload);
-  if (payload.user.finished !== true && !Number.isFinite(Date.parse(payload.user.start))) throw new Error();
-  return payload.user;
-}
+
 async function releaseBusy() {
   setBusy(false);
   if (testFinished || reloadRequired) return;
@@ -560,17 +555,14 @@ async function loadUserProgress() {
     const payload = await requestUser();
     syncUserFromResponse(payload);
     progressReady = true;
-    if (payload.user.finished === true) {
-      await showFinalResults();
-      return;
-    }
-    if (!paid) {
-      alert("Payment is required to start the test.");
-      return;
-    }
-    const user = await startTestIfNeeded(payload.user);
+    const user = payload.user;
     if (user.finished === true) {
       await showFinalResults();
+      return;
+    }
+    if (!paid || !user.start || !Number.isFinite(Date.parse(user.start))) {
+      reloadRequired = true;
+      location.replace("login.html");
       return;
     }
     startTimerFromStartIso(user.start);
@@ -581,13 +573,8 @@ async function loadUserProgress() {
     } else {
       loadQuestionByIndex(firstAvailable);
     }
-  } catch (error) {
-    if (error.paymentRequired) {
-      paid = false;
-      alert("Payment is required to start the test.");
-    } else {
-      requireReload();
-    }
+  } catch {
+    requireReload();
   } finally {
     await releaseBusy();
   }
@@ -720,7 +707,7 @@ async function endGameBecauseTimeExpired() {
   markTimeExpired();
   setBusy(true);
   try {
-    const payload = await requestUser({update:{finished:true}});
+    const payload = await requestUser();
     syncUserFromResponse(payload);
     if (payload.user.finished !== true) throw new Error();
     await showFinalResults();
@@ -755,6 +742,7 @@ async function showFinalResults() {
   updateControls();
   const toggleVideoLink = document.getElementById("toggleVideoLink");
   toggleVideoLink?.parentElement?.remove();
+  await normPromise;
   const rawScore = solved.length;
   let iq = normoCache?.[rawScore] ?? "N/A";
   if (iq !== "N/A") {
@@ -802,8 +790,5 @@ async function generateCertificate(e) {
 }
 applyDarkMode();
 updateControls();
-(async function init() {
-  if (!email || !password) return;
-  await loadNorm();
-  await loadUserProgress();
-})();
+const normPromise = email && password ? loadNorm() : Promise.resolve();
+if (email && password) void loadUserProgress();
