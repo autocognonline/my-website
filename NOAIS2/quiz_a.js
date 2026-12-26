@@ -263,25 +263,23 @@ submitBtn.onclick = () => runTask(async () => {
     return;
   }
   let result;
+  let user;
   try {
-    result = await api("get_answer", {question: index, answer});
-  } catch (error) {
-    if (error.status === 403) {
-      try {
-        await loadUserProgress();
-      } catch {
-        requireReload();
-      }
-    } else showStatusPopup("Unable to check the answer. Please try again.", false);
+    result = await api("get_answer", {
+      question: index,
+      answer,
+      expected_attempts: previousAttempts
+    });
+    if (typeof result?.correct !== "boolean") throw new Error("Invalid response");
+    user = applyProgress(result);
+    const confirmed = result.correct
+      ? solved.includes(index) && attempts[index - 1] === previousAttempts
+      : !solved.includes(index) && attempts[index - 1] === previousAttempts - 1;
+    if (!confirmed) throw new Error("Unconfirmed progress");
+  } catch {
+    requireReload();
     return;
   }
-  if (typeof result?.correct !== "boolean") {
-    showStatusPopup("Unable to check the answer. Please try again.", false);
-    return;
-  }
-  const user = result.correct
-    ? await updateDB({mark_solved_question: index}, () => solved.includes(index))
-    : await updateDB({decrement_attempt: true, question_index: index - 1}, () => attempts[index - 1] === previousAttempts - 1 && !solved.includes(index));
   showStatusPopup(result.correct ? "Correct." : "Incorrect.", result.correct);
   await wait(1200);
   if (user[finishedKey] === true) return showFinalResults();
