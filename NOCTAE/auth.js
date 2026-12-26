@@ -94,51 +94,46 @@ async function login() {
   }
 }
 
-startTestBtn?.addEventListener("click", async () => {
-  if (!paid) return;
-
+startTestBtn?.addEventListener("click",async () => {
+  if (!paid || startTestBtn.disabled) return;
+  const startMsg = document.getElementById("startMsg");
   startTestBtn.disabled = true;
   startTestBtn.innerText = "Starting…";
-
+  startMsg.textContent = "";
+  let redirecting = false;
   try {
     const pw = sessionStorage.getItem("password") || password || "";
-
     if (!email || !pw) {
-      loginMsg.innerText = "Email and password required.";
-      startTestBtn.disabled = false;
-      startTestBtn.innerText = "Start Test";
+      location.replace("login.html");
+      redirecting = true;
       return;
     }
-
-    const res = await fetch(UPDATE_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
+    const res = await fetch(UPDATE_URL,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
         email,
-        password: pw,
-        update: { started: true }
+        password:pw,
+        update:{started:true}
       })
     });
-
-    const payload = await res.json().catch(() => ({}));
-
-    if (!res.ok || payload?.error) {
-      loginMsg.innerText = payload?.error || "Failed to start test.";
-      startTestBtn.disabled = false;
-      startTestBtn.innerText = "Start Test";
+    const payload = await res.json();
+    if (payload.user?.finished === true || (res.ok && payload.ok === true && Number.isFinite(Date.parse(payload.user?.start)))) {
+      localStorage.setItem("email",email);
+      sessionStorage.setItem("password",pw);
+      redirecting = true;
+      location.replace("quiz.html");
       return;
     }
-
-    password = pw;
-    sessionStorage.setItem("password", pw);
-
-    location.replace("quiz.html");
-
-  } catch (err) {
-    console.error("Start Test error:", err);
-    loginMsg.innerText = "Network error.";
-    startTestBtn.disabled = false;
-    startTestBtn.innerText = "Start Test";
+    startMsg.textContent = "Unable to start the test. Please try again.";
+  } catch {
+    startMsg.textContent = "Unable to confirm the test status. Please log in again.";
+    redirecting = true;
+  } finally {
+    if (!redirecting) {
+      startTestBtn.disabled = !paid;
+      startTestBtn.innerText = "Start Test";
+    }
   }
 });
 
