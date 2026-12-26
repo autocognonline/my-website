@@ -707,10 +707,24 @@ async function endGameBecauseTimeExpired() {
   markTimeExpired();
   setBusy(true);
   try {
-    const payload = await requestUser();
-    syncUserFromResponse(payload);
-    if (payload.user.finished !== true) throw new Error();
-    await showFinalResults();
+    for (let retry = 0; retry < 10; retry++) {
+      const res = await fetch(UPDATE_USER_URL,{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({email,password})
+      });
+      const payload = await res.json();
+      if (payload?.user?.finished === true) {
+        syncUserFromResponse(payload);
+        await showFinalResults();
+        return;
+      }
+      if (!res.ok && !isTimeExpiredResponse(payload)) {
+        throw new Error();
+      }
+      await delay(1000);
+    }
+    requireReload();
   } catch {
     requireReload();
   } finally {
