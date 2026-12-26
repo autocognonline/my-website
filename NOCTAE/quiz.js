@@ -477,10 +477,13 @@ async function requestUser(extra = {}) {
     })
   });
   const payload = await res.json();
+  
   if (isTimeExpiredResponse(payload)) {
     markTimeExpired();
     if (payload.user?.finished === true) return payload;
-    throw new Error();
+    const error = new Error();
+    error.expired = true;
+    throw error;
   }
   if (!res.ok || payload?.error || payload?.ok !== true || !payload?.user) {
     const error = new Error();
@@ -686,8 +689,12 @@ if (submitBtn) {
           loadQuestionByIndex(next);
         }
       }
-    } catch {
-      requireReload();
+    } catch (error) {
+      if (error.expired) {
+        markTimeExpired();
+      } else {
+        requireReload();
+      }
     } finally {
       await releaseBusy();
     }
