@@ -579,9 +579,7 @@ async function updateDB({
     ...(proposedSolved.length > 0
       ? { solved_ids: proposedSolved }
       : {}),
-
     score: proposedSolved.length,
-
     ...extraUpdate
   };
 
@@ -601,8 +599,6 @@ async function updateDB({
     }
 
     payload.decrement_attempt = true;
-
-    // The backend uses zero-based indices for attempts.
     payload.question_index = questionIndex - 1;
   }
 
@@ -628,44 +624,71 @@ async function updateDB({
 
   const u = body.user;
 
-  if (
-    !Array.isArray(u.solved_ids) ||
-    !Array.isArray(u.attempts) ||
-    u.attempts.length !== TOTAL_ITEMS
-  ) {
-    throw new Error("Invalid progress returned by server");
-  }
+  let savedSolved;
 
-  const savedSolved = [
-    ...new Set(u.solved_ids.map(Number))
-  ];
+  if (Array.isArray(u.solved_ids)) {
+    savedSolved = [
+      ...new Set(u.solved_ids.map(Number))
+    ];
+  } else if (
+    u.solved_ids == null &&
+    proposedSolved.length === 0
+  ) {
+    savedSolved = [];
+  } else {
+    throw new Error("Invalid returned by server");
+  }
 
   if (
     solvedItem !== null &&
     !savedSolved.includes(solvedItem)
   ) {
     throw new Error(
-      "Server did not persist the solved question"
+      "Server did not persist"
     );
   }
 
+  // Confirm test completion.
   if (
     extraUpdate.finished === true &&
     u.finished !== true
   ) {
     throw new Error(
-      "Server did not confirm test completion"
+      "Server did not confirm "
     );
+  }
+
+  let savedAttempts = [...attempts];
+
+  if (
+    Array.isArray(u.attempts) &&
+    u.attempts.length === TOTAL_ITEMS
+  ) {
+    savedAttempts = u.attempts.map((n, i) =>
+      n != null && Number.isFinite(Number(n))
+        ? Math.max(0, Number(n))
+        : attempts[i]
+    );
+  } else if (decrementAttempt) {
+    throw new Error(
+      "Server did not return"
+    );
+  }
+
+  if (decrementAttempt) {
+    const i = questionIndex - 1;
+    const expected = Math.max(0, attempts[i] - 1);
+
+    if (savedAttempts[i] !== expected) {
+      throw new Error(
+        "Server did not confirm "
+      );
+    }
   }
 
   paid = u.paid === true;
   solved = savedSolved;
-
-  attempts = u.attempts.map(n =>
-    Number.isFinite(Number(n))
-      ? Math.max(0, Number(n))
-      : 0
-  );
+  attempts = savedAttempts;
 
   updateTopBar();
   applyPaidState();
@@ -707,7 +730,6 @@ if (submitBtn) {
 
       const input2El = document.getElementById("answerInput2");
 
-      // Reject empty or effectively empty answers.
       if (!normalizeClient(input1)) return;
 
       if (TWO_ANSWERS.includes(submittedIndex)) {
@@ -766,7 +788,6 @@ if (submitBtn) {
 
       if (payload.correct) {
 
-        // Never use currentIndex here.
         await updateDB({
           solvedItem: submittedIndex
         });
@@ -811,13 +832,7 @@ if (submitBtn) {
 
       if (saving) {
 
-        // The database may have received the update even
-        // if its response did not reach the client.
-        //
-        // Require a reload before allowing another write.
-        // This prevents duplicated or conflicting updates.
         reloadRequired = true;
-
         showStatusPopup(
           "Could not confirm saved progress. Please reload.",
           false
@@ -832,9 +847,6 @@ if (submitBtn) {
       }
 
     } finally {
-
-      // Release the submission lock only after everything
-      // has finished, including any automatic navigation.
       setBusy(false);
     }
   };
@@ -859,7 +871,6 @@ function updateTopBar() {
 function showFinalResults() {
   testFinished = true;
 
-  // Invalidate any outstanding question-image requests.
   ++imageGeneration;
 
   applyPaidState();
