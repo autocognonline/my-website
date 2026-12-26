@@ -194,7 +194,7 @@ async function submitAll() {
     if (attempts === TOTAL_ATTEMPTS && !await showFirstSubmitConfirm()) return;
     showBigPopup("Scoring…");
     sent = true;
-    const payload = await request("submit_form",{answers});
+    const payload = await request("submit_form",{answers,expected_attempts:attempts});
     syncProgress(payload,true);
     showBigPopup("Submitted.");
     await new Promise(resolve => setTimeout(resolve,900));
