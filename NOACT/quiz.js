@@ -1,37 +1,34 @@
 const UPDATE_USER_URL = "https://qlmlvtohtkiycwtohqwk.supabase.co/functions/v1/update_user";
-const GET_ANSWER_URL  = "https://qlmlvtohtkiycwtohqwk.supabase.co/functions/v1/get_answer";
-const GET_QUIZ_IMAGE_URL =  "https://qlmlvtohtkiycwtohqwk.supabase.co/functions/v1/get_quiz_image";
+const GET_ANSWER_URL = "https://qlmlvtohtkiycwtohqwk.supabase.co/functions/v1/get_answer";
+const GET_QUIZ_IMAGE_URL = "https://qlmlvtohtkiycwtohqwk.supabase.co/functions/v1/get_quiz_image";
+const CERT_URL = "https://qlmlvtohtkiycwtohqwk.supabase.co/functions/v1/generate_certificate";
 const TOTAL_ITEMS = 50;
 const TOTAL_ATTEMPTS = 30;
-
-const scoreEl       = document.getElementById("scoreEl");
-const attemptsEl    = document.getElementById("attemptsEl");
-const questionImg   = document.getElementById("questionImg");
-const statusEl      = document.getElementById("status");
-const answerInput   = document.getElementById("answerInput");
-const submitBtn     = document.getElementById("submitBtn");
-const prevBtn       = document.getElementById("prevBtn");
-const nextBtn       = document.getElementById("nextBtn");
-const darkModeBtn   = document.getElementById("darkModeBtn");
+const scoreEl = document.getElementById("scoreEl");
+const attemptsEl = document.getElementById("attemptsEl");
+const questionImg = document.getElementById("questionImg");
+const statusEl = document.getElementById("status");
+const answerInput = document.getElementById("answerInput");
+const submitBtn = document.getElementById("submitBtn");
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+const darkModeBtn = document.getElementById("darkModeBtn");
 const finishBtn = document.getElementById("finishBtn");
-
 let email = localStorage.getItem("email");
-
-if (!email) {
-  window.location.href = "login.html";
-}
-
 let password = sessionStorage.getItem("password");
-if (!password) {
-  window.location.href = "login.html";
-}
-
+if (!email || !password) window.location.href = "login.html";
 let solved = [];
 let attempts = TOTAL_ATTEMPTS;
 let currentIndex = 0;
 let normoCache = null;
 let paid = false;
-
+let busy = true;
+let progressReady = false;
+let imageReady = false;
+let imageGeneration = 0;
+let testFinished = false;
+let reloadRequired = false;
+let statusTimer = null;
 const savedTheme = localStorage.getItem("darkMode");
 if (savedTheme === "enabled") {
   document.body.classList.add("dark-mode");
@@ -39,25 +36,64 @@ if (savedTheme === "enabled") {
 } else if (darkModeBtn) {
   darkModeBtn.textContent = "Dark Mode";
 }
-
-async function loadNormo() {
-  try {
-    const r = await fetch('https://qlmlvtohtkiycwtohqwk.supabase.co/storage/v1/object/public/questions/normo.json');
-    if (r.ok) normoCache = await r.json();
-  } catch (e) {
-    console.error("Could not load norm", e);
+function canNavigate() {
+  return progressReady && !busy && !testFinished && !reloadRequired;
+}
+function canSubmit() {
+  return canNavigate() && paid && imageReady && attempts > 0 && currentIndex >= 1 && currentIndex <= TOTAL_ITEMS && !solved.includes(currentIndex);
+}
+function updateControls() {
+  if (submitBtn) submitBtn.disabled = !canSubmit();
+  if (answerInput) answerInput.disabled = !canSubmit();
+  if (prevBtn) prevBtn.disabled = !canNavigate();
+  if (nextBtn) nextBtn.disabled = !canNavigate();
+  if (finishBtn) finishBtn.disabled = !canNavigate() || !paid;
+}
+function setBusy(value) {
+  busy = value;
+  updateControls();
+}
+function delay(ms) {
+  return new Promise(resolve => setTimeout(resolve,ms));
+}
+function clearStatus() {
+  clearTimeout(statusTimer);
+  if (statusEl) statusEl.innerText = "";
+}
+function showStatus(message,color = "",duration = 0) {
+  clearTimeout(statusTimer);
+  if (!statusEl || testFinished) return;
+  statusEl.style.color = color;
+  statusEl.innerText = message;
+  if (duration > 0) {
+    statusTimer = setTimeout(() => {
+      statusEl.innerText = "";
+    },duration);
   }
 }
-loadNormo();
-
-function normalizeClient(s) {
-  if (s === undefined || s === null) return "";
-  let t = String(s);
-  t = t.replace(/[\u200B-\u200D\uFEFF]/g, "");
-  t = t.replace(/^[\s"']+|[\s"']+$/g, "");
-  return t.toLowerCase().replace(/\s+/g, "");
+function requireReload() {
+  if (reloadRequired) return;
+  reloadRequired = true;
+  ++imageGeneration;
+  updateControls();
+  showStatus("Unable to confirm your progress. Please reload the page.","crimson");
+  alert("Unable to confirm your progress. Please reload the page.");
 }
-function findNextUnsolved(start, forward = true) {
+async function loadNormo() {
+  try {
+    const r = await fetch("https://qlmlvtohtkiycwtohqwk.supabase.co/storage/v1/object/public/questions/normo.json");
+    if (r.ok) normoCache = await r.json();
+  } catch {}
+}
+const normPromise = loadNormo();
+function normalizeClient(s) {
+  return String(s ?? "").replace(/[\u200B-\u200D\uFEFF]/g,"").replace(/^[\s"']+|[\s"']+$/g,"").toLowerCase().replace(/\s+/g,"");
+}
+function normalizeSolved(values) {
+  if (!Array.isArray(values)) return [];
+  return [...new Set(values.map(Number).filter(n => Number.isInteger(n) && n >= 1 && n <= TOTAL_ITEMS))].sort((a,b) => a - b);
+}
+function findNextUnsolved(start,forward = true) {
   let i = start;
   for (let step = 0; step < TOTAL_ITEMS; step++) {
     i = forward ? (i % TOTAL_ITEMS) + 1 : (i - 2 + TOTAL_ITEMS) % TOTAL_ITEMS + 1;
@@ -65,264 +101,271 @@ function findNextUnsolved(start, forward = true) {
   }
   return null;
 }
-
+async function requestUser(extra = {}) {
+  if (!email || !password) throw new Error();
+  const res = await fetch(UPDATE_USER_URL,{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({
+      email:String(email).trim(),
+      password,
+      ...extra
+    })
+  });
+  const payload = await res.json();
+  if (payload?.need_password === true) {
+    sessionStorage.removeItem("password");
+    reloadRequired = true;
+    updateControls();
+    window.location.href = "login.html";
+    return null;
+  }
+  if (!res.ok || payload?.error || payload?.ok !== true || !payload?.user) {
+    throw new Error();
+  }
+  return payload;
+}
+function syncUserFromResponse(payload) {
+  const user = payload?.user;
+  if (!user || typeof user.paid !== "boolean") throw new Error();
+  if (user.solved_ids != null && !Array.isArray(user.solved_ids)) throw new Error();
+  if (progressReady && user.solved_ids == null && solved.length > 0) throw new Error();
+  const nextSolved = normalizeSolved(user.solved_ids);
+  const nextAttempts = user.attempts == null && !progressReady ? TOTAL_ATTEMPTS : Number(user.attempts);
+  if (progressReady && user.attempts == null) throw new Error();
+  if (!Number.isInteger(nextAttempts) || nextAttempts < 0 || nextAttempts > TOTAL_ATTEMPTS) throw new Error();
+  if (progressReady && solved.some(id => !nextSolved.includes(id))) throw new Error();
+  if (progressReady && nextAttempts > attempts) throw new Error();
+  solved = nextSolved;
+  attempts = nextAttempts;
+  paid = user.paid === true;
+  updateTopBar();
+}
 async function loadUserProgress() {
+  if (!email || !password) return;
+  setBusy(true);
   try {
-    const res = await fetch(UPDATE_USER_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, password })
-    });
-
-    if (!res.ok) {
-      console.error("loadUserProgress: failed", await res.text().catch(()=>""));
-      statusEl.innerText = "Failed to load user data.";
+    const payload = await requestUser();
+    if (!payload) return;
+    syncUserFromResponse(payload);
+    progressReady = true;
+    updateControls();
+    if (payload.user.finished === true) {
+      await showFinalResults();
       return;
     }
-
-    const payload = await res.json().catch(()=>({}));
-    const user = payload.user ?? payload;
-
-    paid = user?.paid === true;
-    if (submitBtn) submitBtn.disabled = !paid;
-    if (finishBtn) finishBtn.disabled = !paid;
-
-    if (user?.finished === true) {
-      solved = Array.isArray(user.solved_ids) ? user.solved_ids : [];
-      attempts = user.attempts ?? attempts;
-      updateTopBar();
-      return showFinalResults();
-    }
-
-    solved = Array.isArray(user?.solved_ids) ? user.solved_ids : [];
-    attempts = (user?.attempts ?? TOTAL_ATTEMPTS);
-    updateTopBar();
-
     if (solved.length >= TOTAL_ITEMS || attempts <= 0) {
-      await updateDB({ extraUpdate: { finished: true } });
-      return showFinalResults();
+      if (paid) {
+        await endGame();
+      } else {
+        showStatus("The test is unavailable.","crimson");
+      }
+      return;
     }
-
-    loadNextQuestion();
-  } catch (err) {
-    console.error("loadUserProgress error:", err);
-    statusEl.innerText = "Network error loading user.";
+    const first = findNextUnsolved(0,true);
+    if (first !== null) loadQuestionByIndex(first);
+  } catch {
+    progressReady = false;
+    showStatus("Unable to load your progress. Please reload the page.","crimson");
+  } finally {
+    setBusy(false);
+    if (canSubmit()) answerInput.focus();
   }
 }
-
 function loadQuestionByIndex(index) {
-  statusEl.innerText = "";
+  if (!Number.isInteger(index) || index < 1 || index > TOTAL_ITEMS || testFinished || reloadRequired) return;
+  clearStatus();
+  answerInput.value = "";
   currentIndex = index;
-
-  const email = encodeURIComponent(localStorage.getItem("email") || "");
-  const password = encodeURIComponent(sessionStorage.getItem("password") || "");
-
-  questionImg.src =  `${GET_QUIZ_IMAGE_URL}?bucket=questions_items&index=${index}&email=${email}&password=${password}`;
-
-  answerInput.focus();
+  imageReady = false;
+  const generation = ++imageGeneration;
+  questionImg.style.visibility = "hidden";
+  updateControls();
+  const storedEmail = encodeURIComponent(email || "");
+  const storedPassword = encodeURIComponent(password || "");
+  questionImg.src = `${GET_QUIZ_IMAGE_URL}?bucket=questions_items&index=${index}&email=${storedEmail}&password=${storedPassword}`;
+  questionImg.decode().then(() => {
+    if (generation !== imageGeneration || testFinished || reloadRequired) return;
+    imageReady = true;
+    questionImg.style.visibility = "";
+    updateControls();
+    if (canSubmit()) answerInput.focus();
+  }).catch(() => {
+    if (generation !== imageGeneration || testFinished || reloadRequired) return;
+    imageReady = false;
+    updateControls();
+    showStatus("Unable to load the question. Please navigate again.","crimson");
+  });
+  updateTopBar();
 }
-function loadNextQuestion() {
-  const next = findNextUnsolved(currentIndex, true);
-  if (!next) return endGame();
+async function navigate(forward) {
+  if (!canNavigate()) return;
+  const next = findNextUnsolved(currentIndex,forward);
+  if (next === null) {
+    if (paid) await endGame();
+    return;
+  }
   loadQuestionByIndex(next);
 }
-
-if (prevBtn) prevBtn.onclick = () => {
-  const prev = findNextUnsolved(currentIndex, false);
-  if (!prev) return endGame();
-  loadQuestionByIndex(prev);
-};
-if (nextBtn) nextBtn.onclick = () => {
-  const next = findNextUnsolved(currentIndex, true);
-  if (!next) return endGame();
-  loadQuestionByIndex(next);
-};
-
-async function updateDB({ extraUpdate = {}, decrementAttempt = false } = {}) {
-  let iq = null;
-  if (normoCache && solved.length > 0) {
-    const maybe = normoCache[solved.length];
-    if (!isNaN(maybe)) iq = Number(maybe);
+if (prevBtn) prevBtn.onclick = () => navigate(false);
+if (nextBtn) nextBtn.onclick = () => navigate(true);
+async function updateDB({extraUpdate = {},decrementAttempt = false} = {}) {
+  const previousAttempts = attempts;
+  const extra = {};
+  if (Object.keys(extraUpdate).length > 0) {
+    extra.update = extraUpdate;
   }
-
-  const cleanEmail = String(email || "").trim();
-  if (!cleanEmail) return;
-
-  const solvedNums = Array.isArray(solved)
-    ? solved.map(x => Number.isFinite(Number(x)) ? Math.trunc(Number(x)) : x)
-    : [];
-
-  const base = {
-    score: solvedNums.length,
-    iq: iq !== null ? Number(iq) : null,
-    ...extraUpdate
-  };
-
-  const updateObj = {
-    ...(solvedNums.length > 0 ? { solved_ids: solvedNums } : {}),
-    ...base
-  };
-
-  const payload = { email: cleanEmail, password, update: updateObj };
-  if (decrementAttempt) payload.decrement_attempt = true;
-
-  try {
-    const res = await fetch(UPDATE_USER_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
-    });
-
-    const body = await res.json().catch(() => ({}));
-
-    if (!res.ok) {
-      console.error("update_user failed:", res.status, body);
-      statusEl && (statusEl.innerText = "Could not save progress (server).");
-      return;
-    }
-
-    if (body?.user) {
-      const u = body.user;
-      solved = Array.isArray(u.solved_ids)
-        ? u.solved_ids.map(x => Number.isFinite(Number(x)) ? Number(x) : x)
-        : solved;
-      attempts = u.attempts ?? attempts;
-      updateTopBar();
-    }
-  } catch (err) {
-    console.error("updateDB network error:", err);
-    statusEl && (statusEl.innerText = "Network error saving progress.");
-  }
+  if (decrementAttempt) extra.decrement_attempt = true;
+  const payload = await requestUser(extra);
+  if (!payload) return null;
+  syncUserFromResponse(payload);
+  if (decrementAttempt && attempts !== Math.max(0,previousAttempts - 1)) throw new Error();
+  if (extraUpdate.finished === true && payload.user.finished !== true) throw new Error();
+  return payload;
 }
-
-if (submitBtn) submitBtn.onclick = async () => {
-  if (!paid) return;
-  const rawAns = answerInput.value;
-  if (!rawAns || !rawAns.trim()) return;
-
-  try {
-    const res = await fetch(GET_ANSWER_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, password, question: currentIndex, answer: rawAns })
-    });
-
-    if (!res.ok) {
-      const txt = await res.text().catch(()=>"");
-      console.error("get_answer failed:", txt);
-      statusEl.innerText = "Error checking answer";
-      return;
-    }
-
-    const payload = await res.json().catch(()=>({}));
-    const correct = payload?.correct === true;
-
-    if (correct) {
-      if (!solved.includes(currentIndex)) solved.push(currentIndex);
-      await updateDB({ extraUpdate: {} });
-      updateTopBar();
-      statusEl.style.color = "#2a7a2a";
-      statusEl.innerText = "Correct";
-      answerInput.value = "";
-      setTimeout(() => {
-        statusEl.innerText = "";
-        loadNextQuestion();
-      }, 1000);
-      return;
-    }
-
-    statusEl.style.color = "crimson";
-    statusEl.innerText = "Incorrect";
-    setTimeout(() => statusEl.innerText = "", 2000);
-
-    await updateDB({ extraUpdate: {}, decrementAttempt: true });
-
-    if (attempts <= 0) return endGame();
-
-    answerInput.value = "";
-  } catch (err) {
-    console.error("Submit error:", err);
-    statusEl.innerText = "Network/server error";
-  }
-};
-
-function updateTopBar() {
-  scoreEl.innerText = `Score: ${solved.length}`;
-  attemptsEl.innerText = `Attempts left: ${attempts}`;
-}
-
-function showFinalResults() {
-  const iq = normoCache?.[solved.length] ?? "N/A";
-  document.querySelector(".container").innerHTML = `
-    <h2>Test Completed</h2>
-    <p><strong>Raw score:</strong> ${solved.length} / ${TOTAL_ITEMS}</p>
-    <p><strong>Estimated IQ (Wechsler Scale):</strong> ${iq}</p>
-   
-    <form id="certForm" style="margin-top: 20px;">
-      <button type="submit" class="button">Show Certificate</button>
-    </form>
-
-    <div id="result" style="margin-top: 20px;"></div>
-
-  `;
-
-  document.getElementById("certForm").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const container = document.getElementById("result");
-
-    container.innerHTML = `<p style="font-weight:bold;">Certificate is being generated…</p>`;
-
+if (submitBtn) {
+  submitBtn.onclick = async () => {
+    if (!canSubmit()) return;
+    const submittedIndex = currentIndex;
+    const rawAns = answerInput.value;
+    if (!normalizeClient(rawAns)) return;
+    setBusy(true);
+    clearStatus();
     try {
-      const res = await fetch(
-        "https://qlmlvtohtkiycwtohqwk.supabase.co/functions/v1/generate_certificate",
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email }),
+      const res = await fetch(GET_ANSWER_URL,{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({
+          email,
+          password,
+          question:submittedIndex,
+          answer:rawAns
+        })
+      });
+      const payload = await res.json();
+      if (!res.ok || payload?.error || typeof payload?.correct !== "boolean") throw new Error();
+      if (payload.correct) {
+        const result = await updateDB();
+        if (!result) return;
+        if (!solved.includes(submittedIndex)) throw new Error();
+        answerInput.value = "";
+        showStatus("Correct","#2a7a2a");
+        await delay(1000);
+        if (testFinished || reloadRequired) return;
+        if (result.user.finished === true) {
+          await showFinalResults();
+          return;
         }
-      );
-
-      if (!res.ok) {
-        container.innerHTML = `<p style="color:red;">Certificate not available.</p>`;
+        if (solved.length >= TOTAL_ITEMS || attempts <= 0) {
+          await endGame();
+          return;
+        }
+        const next = findNextUnsolved(submittedIndex,true);
+        if (next === null) {
+          await endGame();
+        } else {
+          loadQuestionByIndex(next);
+        }
         return;
       }
-
-      const { url } = await res.json();
-      container.innerHTML = `
-        <iframe src="${url}" style="width:100%;height:600px;border:1px solid #ccc;margin-top:10px;" allowfullscreen></iframe>
-      `;
-    } catch (err) {
-      container.innerHTML = `<p style="color:red;">An error occurred. Please try again later.</p>`;
-      console.error(err);
+      const result = await updateDB({decrementAttempt:true});
+      if (!result) return;
+      answerInput.value = "";
+      showStatus("Incorrect","crimson",2000);
+      if (result.user.finished === true) {
+        await delay(1000);
+        await showFinalResults();
+        return;
+      }
+      if (attempts <= 0) {
+        await delay(1000);
+        await endGame();
+        return;
+      }
+    } catch {
+      requireReload();
+    } finally {
+      setBusy(false);
+      if (canSubmit()) answerInput.focus();
     }
-  });
-
+  };
 }
-
+function updateTopBar() {
+  if (scoreEl) scoreEl.innerText = `Score: ${solved.length}`;
+  if (attemptsEl) attemptsEl.innerText = `Attempts left: ${attempts}`;
+  updateControls();
+}
+async function showFinalResults() {
+  if (testFinished || reloadRequired) return;
+  testFinished = true;
+  ++imageGeneration;
+  clearStatus();
+  updateControls();
+  await normPromise;
+  const iq = normoCache?.[solved.length] ?? "N/A";
+  document.querySelector(".container").innerHTML = `<h2>Test Completed</h2><p><strong>Raw score:</strong> ${solved.length} / ${TOTAL_ITEMS}</p><p><strong>Estimated IQ (Wechsler Scale):</strong> <span id="finalIQ"></span></p><form id="certForm" style="margin-top:20px;"><button type="submit" class="button">Show Certificate</button></form><div id="result" style="margin-top:20px;"></div>`;
+  document.getElementById("finalIQ").textContent = String(iq);
+  document.getElementById("certForm").addEventListener("submit",generateCertificate);
+}
+async function generateCertificate(e) {
+  e.preventDefault();
+  const button = e.currentTarget.querySelector("button");
+  const container = document.getElementById("result");
+  if (!button || !container || button.disabled) return;
+  button.disabled = true;
+  container.innerHTML = `<p style="font-weight:bold;">Certificate is being generated…</p>`;
+  try {
+    const res = await fetch(CERT_URL,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({email})
+    });
+    if (!res.ok) {
+      container.innerHTML = `<p style="color:red;">Certificate not available.</p>`;
+      return;
+    }
+    const body = await res.json();
+    if (body.error || typeof body.url !== "string" || !body.url) throw new Error();
+    const url = new URL(body.url);
+    if (url.protocol !== "https:") throw new Error();
+    const frame = document.createElement("iframe");
+    frame.src = url.href;
+    frame.style.cssText = "width:100%;height:600px;border:1px solid #ccc;margin-top:10px;";
+    frame.allowFullscreen = true;
+    container.replaceChildren(frame);
+  } catch {
+    container.innerHTML = `<p style="color:red;">An error occurred. Please try again later.</p>`;
+  } finally {
+    button.disabled = false;
+  }
+}
 async function endGame() {
-  attempts = 0;
-  await updateDB({ extraUpdate: { finished: true } });
-  showFinalResults();
+  if (!paid || testFinished || reloadRequired) return;
+  const previousBusy = busy;
+  setBusy(true);
+  try {
+    const result = await updateDB({
+      extraUpdate:{finished:true}
+    });
+    if (!result) return;
+    await showFinalResults();
+  } catch {
+    requireReload();
+  } finally {
+    setBusy(previousBusy);
+  }
 }
-
-finishBtn?.addEventListener("click", async () => {
-  if (!paid) return;
-  const ok = window.confirm(
-    "Are you sure you want to finish the test?\nOnce submitted, you won't be able to continue working on it."
-  );
+finishBtn?.addEventListener("click",async () => {
+  if (!canNavigate() || !paid) return;
+  const ok = window.confirm("Are you sure you want to finish the test?\nOnce submitted, you won't be able to continue working on it.");
   if (!ok) return;
-  await updateDB({
-    extraUpdate: { finished: true }
-  });
-
-  showFinalResults();
+  await endGame();
 });
-
-darkModeBtn?.addEventListener("click", () => {
+darkModeBtn?.addEventListener("click",() => {
   document.body.classList.toggle("dark-mode");
   const isDark = document.body.classList.contains("dark-mode");
-  localStorage.setItem("darkMode", isDark ? "enabled" : "disabled");
+  localStorage.setItem("darkMode",isDark ? "enabled" : "disabled");
   darkModeBtn.textContent = isDark ? "Light Mode" : "Dark Mode";
 });
-
+updateControls();
 loadUserProgress();
