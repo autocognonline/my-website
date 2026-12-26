@@ -88,7 +88,6 @@ async function login() {
     finishLogin(payload.user);
 
   } catch (err) {
-    console.error(err);
     loginMsg.innerText = "Network error.";
     loginBtn.disabled = false;
   }
