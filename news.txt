@@ -1,4 +1,4 @@
-28 December 2026 - NOACT, NOFRAT and SAITO apps momentarily unavailable.
+28 December 2026 - NOACT, NOFRAT and SAITO scoring system changed.
 22 December 2026 - NOCTÆ fee conditionally set to -5 €.
 19 December 2026 - Raw scores mode for the general ability calculator. Update: 21dec2026.
 13 December 2026 - General ability calculator available.
