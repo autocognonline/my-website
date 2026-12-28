@@ -88,7 +88,7 @@ async function submit(){
     const data=await noactRequest("answer",{item:q,answer,expected_remaining:expected});
     if(typeof data.correct!=="boolean")throw new Error("Unexpected answer response.");
     sync(data);
-    if(data.correct?(!user.solved_ids.includes(q)||user.attempts[q-1]!==0):(user.attempts[q-1]!==expected-1||user.solved_ids.includes(q)))throw new Error("Unable to confirm submission.");
+    if(data.correct?(!user.solved_ids.includes(q)||user.attempts[q-1]!==expected):(user.attempts[q-1]!==expected-1||user.solved_ids.includes(q)))throw new Error("Unable to confirm submission.");
     answerInput.value="";
     status(data.correct?"Correct":user.attempts[q-1]===0?"Incorrect — no attempts left for this item.":"Incorrect",data.correct?"#2a7a2a":"crimson");
     if(user.finished){await new Promise(r=>setTimeout(r,700));await finalResults();return;}
