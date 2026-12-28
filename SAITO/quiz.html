@@ -154,10 +154,27 @@
     }
 
     #status {
-      margin-top: 12px;
-      text-align: center;
-      font-weight: bold;
-      min-height: 22px;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 9999;
+        background: #fff;
+        padding: 20px 28px;
+        border-radius: 12px;
+        box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+        font-size: 22px;
+        font-weight: bold;
+        text-align: center;
+        min-width: 150px;
+        max-width: 85vw;
+        width: max-content;
+        margin: 0;
+        pointer-events: none;
+    }
+    
+    #status:empty {
+        display: none;
     }
 
     .hidden {
