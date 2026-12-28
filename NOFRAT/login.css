@@ -15,8 +15,7 @@ body, html {
 }
 
 .login-box {
-  width: 100%;
-  max-width: 800px;
+  max-width: 400px;
   padding: 40px 30px;
   background: #fff;
   border-radius: 12px;
@@ -149,4 +148,17 @@ body.dark-mode button:hover {
   justify-content: center;
   gap: 12px;
   margin-top: 20px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+.login-wrapper { min-height: 100%; height: auto; padding: 12px; }
+.login-box, #loginSection, #instructionsSection { min-width: 0; max-width: 100%; }
+#loginSection { width: 100%; }
+#startMsg { color: crimson; }
+@media (max-width: 768px) {
+  .login-wrapper { align-items: flex-start; padding: 8px; }
+  .login-box { padding: 20px 14px; }
+  .login-box h1 { font-size: 22px; overflow-wrap: anywhere; }
+  .instructions p { font-size: 16px; }
+  .login-input { font-size: 16px; }
+  button { min-height: 44px; max-width: 100%; }
 }

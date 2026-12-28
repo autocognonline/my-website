@@ -267,3 +267,22 @@ body.dark-mode .modal-box input {
 .hidden {
   display: none !important;
 }
+
+/* Responsive controls and matrix; retain pinch-to-zoom. */
+*, *::before, *::after { box-sizing: border-box; }
+.container, .question-container, .spatial-container, .spatial-canvas-wrapper { min-width: 0; }
+#questionImg { max-width: 100%; height: auto; }
+#answerInput { max-width: 100%; }
+.spatial-controls input[type="number"] { width: 100px; max-width: 100%; }
+#spatialCanvas { max-width: 100%; height: auto; border: 0; outline: 1px solid #888; touch-action: manipulation; cursor: pointer; }
+.controls, .question-navigation, .top-bar { flex-wrap: wrap; }
+iframe { max-width: 100%; }
+@media (max-width: 768px) {
+  body { padding: 8px; }
+  .container { margin: 0 auto; padding: 12px; }
+  h1.title { font-size: 22px; overflow-wrap: anywhere; margin-bottom: 20px !important; }
+  .question-navigation { gap: 8px; }
+  .question-navigation button { flex: 0 1 auto; max-width: 100%; }
+  button { min-height: 44px; padding: 8px 16px; max-width: 100%; }
+  .spatial-controls { gap: 8px; }
+}

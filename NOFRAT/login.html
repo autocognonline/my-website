@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>NOFRAT – Login</title>
   <link rel="stylesheet" href="login.css">
 </head>
@@ -14,30 +15,32 @@
 
     <div id="loginSection">
       <input id="email" class="login-input" type="email" placeholder="Email" required>
-      <input  id="password"  class="login-input hidden"  type="password"  placeholder="Password"  autocomplete="new-password"  readonly  inputmode="text"  onfocus="this.removeAttribute('readonly')">
+      <input  id="password"  class="login-input hidden"  type="password"  placeholder="Password"  autocomplete="current-password">
       <button id="loginBtn">Login</button>
-      <p id="loginMsg"></p>
+      <button id="resendBtn" class="hidden" type="button">Resend password</button>
+      <p id="loginMsg" role="status"></p>
     </div>
 
     <section id="instructionsSection" class="hidden instructions">
         <p><strong>Instructions:</strong><br>
             NOFRAT is an untimed, high-range cognitive test.<br>
             Items are presented in roughly increasing order of difficulty, but you may answer them in any order you choose.<br>
-            Throughout the test, you have 35 attempts. Each incorrect answer costs one attempt.<br>
-            The test ends when either your remaining attempts reach 0, all items have been solved or you click the "End Test" button.<br>
+            You have three attempts per item. Each incorrect answer costs one attempt for that item.<br>
+            The test ends when every item is solved or has no attempts remaining, or when you click the "End Test" button.<br>
             Answers are not case-sensitive.<br>
             For spatial items, you will be provided with a canvas on which you must draw your answer.<br>
             All spatial answers are matrices composed of black and white cells. When drawing, you must choose the matrix dimensions and set the color of each cell.<br>
-            Place your mouse cursor on the cell and right click to change the color of the cell.<br>
+            Click, right-click or tap a cell to change its color.<br>
             You will answer each item as it appears, there is no option to submit all answers at once.
         </p>
       <button id="startTestBtn">Start Test</button>
+      <p id="startMsg" role="status"></p>
     </section>
 
   </div>
 </div>
 
-<!--<script src="auth.js?v=9"></script>-->
+<script src="auth.js?v=10"></script>
 
 </body>
 

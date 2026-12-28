@@ -1,185 +1,52 @@
-const LOGIN_URL = "https://qlmlvtohtkiycwtohqwk.supabase.co/functions/v1/login2";
-const UPDATE_URL = "https://qlmlvtohtkiycwtohqwk.supabase.co/functions/v1/update_user2";
-
-const loginSection = document.getElementById("loginSection");
-const instructionsSection = document.getElementById("instructionsSection");
-const loginMsg = document.getElementById("loginMsg");
-
-const emailInput = document.getElementById("email");
-const passwordInput = document.getElementById("password");
-
-const loginBtn = document.getElementById("loginBtn");
-const startTestBtn = document.getElementById("startTestBtn");
-
-let email = "";
-let password = sessionStorage.getItem("password") || "";
-
-function showInstructions() {
-  loginSection.classList.add("hidden");
-  instructionsSection.classList.remove("hidden");
+"use strict";
+const NOFRAT_API="https://qlmlvtohtkiycwtohqwk.supabase.co/functions/v1/nofrat_api";
+function nofratCredentials(){
+  const email=localStorage.getItem("nofrat_email"),password=sessionStorage.getItem("nofrat_password");
+  return email&&password?{email,password}:null;
 }
-
-function finishLogin(user) {
-  if (!user) {
-    loginMsg.innerText =
-      "Login succeeded but user data missing. Try again.";
-
-    loginBtn.disabled = false;
-    return;
+async function nofratRequest(action,extra={},binary=false){
+  const credentials=nofratCredentials();
+  const response=await fetch(NOFRAT_API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...credentials,...extra,action})});
+  if(binary&&response.ok)return response.blob();
+  const data=await response.json().catch(()=>null);
+  if(!response.ok||!data||data.error){
+    const error=new Error(data?.error||"Unable to process request.");
+    error.status=response.status;throw error;
   }
-  localStorage.setItem("email", email);
-  sessionStorage.setItem("password", password);
-  if (user.started) {
-    location.replace("quiz.html");
-  } else {
-    showInstructions();
-  }
+  return data;
 }
-
-async function login() {
-  email = emailInput.value.trim();
-  password = passwordInput.value;
-
-  if (!email) {
-    loginMsg.innerText = "Enter email.";
-    return;
-  }
-
-  loginBtn.disabled = true;
-  loginMsg.innerText = "Checking…";
-
-  try {
-    const res = await fetch(LOGIN_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, password })
-    });
-
-    const payload = await res.json();
-
-    if (!res.ok || payload?.error) {
-      loginMsg.innerText = payload?.error || "Login failed.";
-      loginBtn.disabled = false;
-      return;
-    }
-
-    if (payload.user === null) {
-      await register();
-      return;
-    }
-
-    if (payload.need_password) {
-      passwordInput.type = "password"; // keep the password masked
-      passwordInput.classList.remove("hidden");
-      passwordInput.value = "";
-    
-      if (payload.emailed) {
-        loginMsg.innerText =
-          "A password has been sent to your email. Check your spam folder if necessary.";
-      } else {
-        loginMsg.innerText = "Enter your password.";
+if(document.getElementById("loginSection")){
+  const emailInput=document.getElementById("email"),passwordInput=document.getElementById("password");
+  const loginBtn=document.getElementById("loginBtn"),startBtn=document.getElementById("startTestBtn");
+  const msg=document.getElementById("loginMsg"),startMsg=document.getElementById("startMsg");
+  const resend=document.getElementById("resendBtn");
+  emailInput.value=localStorage.getItem("nofrat_email")||"";
+  if(localStorage.getItem("darkMode")==="enabled")document.body.classList.add("dark-mode");
+  async function login(resendPassword=false){
+    const email=emailInput.value.trim(),password=resendPassword?"":passwordInput.value;
+    if(!email||!emailInput.checkValidity()){msg.textContent="Enter a valid email.";return;}
+    loginBtn.disabled=true;resend.disabled=true;msg.textContent="Checking…";
+    try{
+      const payload=await nofratRequest("login",{email,password,resend:resendPassword});
+      if(payload.need_password){
+        passwordInput.classList.remove("hidden");passwordInput.value="";resend.classList.remove("hidden");
+        msg.textContent=payload.emailed?"A password has been sent to your email. Check your spam folder.":"Enter your password, or request a password email.";
+        passwordInput.focus();return;
       }
-    
-      loginBtn.disabled = false;
-      loginBtn.onclick = login; // ensure handler is correct
-      return;
-    }
-
-    sessionStorage.setItem("password", password);
-
-    finishLogin(payload.user);
-
-  } catch (err) {
-    console.error(err);
-    loginMsg.innerText = "Network error.";
-    loginBtn.disabled = false;
+      if(!payload.user)throw new Error("Login response incomplete.");
+      localStorage.setItem("nofrat_email",email);sessionStorage.setItem("nofrat_password",password);
+      if(payload.user.started||payload.user.finished){location.replace("quiz.html");return;}
+      document.getElementById("loginSection").classList.add("hidden");
+      document.getElementById("instructionsSection").classList.remove("hidden");
+    }catch(e){msg.textContent=e.message;}
+    finally{loginBtn.disabled=false;resend.disabled=false;}
   }
+  loginBtn.onclick=()=>login();
+  resend.onclick=()=>login(true);
+  for(const input of [emailInput,passwordInput])input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!loginBtn.disabled)login();});
+  startBtn.onclick=async()=>{
+    startBtn.disabled=true;startBtn.textContent="Starting…";startMsg.textContent="";
+    try{const data=await nofratRequest("start");if(!data.user?.started&&!data.user?.finished)throw new Error("Unable to start test.");location.replace("quiz.html");}
+    catch(e){startMsg.textContent=e.message;startBtn.disabled=false;startBtn.textContent="Start Test";}
+  };
 }
-
-async function register() {
-  loginBtn.disabled = true;
-  loginMsg.innerText = "Creating account…";
-
-  try {
-    const res = await fetch(UPDATE_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        email,
-        update: {}
-      })
-    });
-
-    const payload = await res.json();
-
-    if (!res.ok || payload?.error) {
-      loginMsg.innerText = payload?.error || "Failed to register.";
-      loginBtn.disabled = false;
-      return;
-    }
-
-    try {
-      localStorage.setItem("pwd_ack_" + email, "true");
-    } catch (e) {
-    }
-
-    if (payload?.password_sent) {
-      loginMsg.innerText =
-        "A password has been sent to your email. Check your spam folder if necessary.";
-    } else {
-      loginMsg.innerText =
-        "Account created. Enter your password if you have one, otherwise check your email.";
-    }
-    
-    localStorage.setItem("email", email);
-    
-    passwordInput.type = "password";
-    passwordInput.classList.remove("hidden");
-    passwordInput.value = "";
-    passwordInput.focus();
-    
-    loginBtn.innerText = "Login";
-    loginBtn.onclick = login;
-    loginBtn.disabled = false;
-  } catch (err) {
-    console.error(err);
-    loginMsg.innerText = "Network error.";
-    loginBtn.disabled = false;
-  }
-}
-
-startTestBtn?.addEventListener("click", async () => {
-  startTestBtn.disabled = true;
-  startTestBtn.innerText = "Starting…";
-
-  try {
-    const res = await fetch(UPDATE_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        email,
-        password,
-        update: { started: true }
-      })
-    });
-
-    const payload = await res.json();
-
-    if (!res.ok || payload?.error) {
-      loginMsg.innerText = payload?.error || "Failed to start test.";
-      startTestBtn.disabled = false;
-      startTestBtn.innerText = "Start Test";
-      return;
-    }
-
-    location.replace("quiz.html");
-  } catch (err) {
-    console.error(err);
-    loginMsg.innerText = "Network error.";
-    startTestBtn.disabled = false;
-    startTestBtn.innerText = "Start Test";
-  }
-});
-
-
-loginBtn.onclick = login;
