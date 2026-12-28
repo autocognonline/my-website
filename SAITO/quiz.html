@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <title>SAITO</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <style>
     html, body {
@@ -228,6 +228,12 @@
         justify-content: center;
       }
     }
+      .container, #gameSection, .question-container, .answer-container {min-width:0;}
+    .spatial-controls label {width:80px;min-width:0;}
+    .spatial-controls input {padding:10px;}
+    #spatialCanvas {max-width:100%;height:auto;touch-action:manipulation;}
+    iframe {max-width:100%;}
+    @media(max-width:700px){.container{width:calc(100% - 16px);padding:12px;} .question-container img{max-height:none;} .spatial-controls button{width:auto;min-width:80px;}}
   </style>
 </head>
 
@@ -238,7 +244,7 @@
     <section id="gameSection" aria-live="polite">
       <div class="top-bar">
         <span id="scoreEl">Score: 0</span>
-        <span id="attemptsEl">Attempts left: 0</span>
+        <span id="attemptsEl">Attempts left:</span>
       </div>
 
       <div class="question-container">
@@ -276,13 +282,12 @@
         <button id="finishBtn" type="button">End Test</button>
       </div>
 
-      <div id="statusModal" class="status-modal hidden">
-        <div class="status-content" id="statusModalText"></div>
-      </div>
+      <p id="status" role="status"></p>
 
     </section>
   </div>
-  <script src="quiz.js?v=14"></script>
+  <script src="auth.js?v=2"></script>
+  <script src="quiz.js?v=2"></script>
 </body>
 </html>
 
