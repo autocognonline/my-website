@@ -25,7 +25,20 @@ function controls(){
   scoreEl.textContent="Score: "+(user?.score??0);
   attemptsEl.textContent="Attempts left: "+(user?.attempts[current-1]??"");
 }
-function status(message,color=""){statusEl.textContent=message;statusEl.style.color=color;}
+let statusTimer = null;
+
+function status(message, color = "") {
+    clearTimeout(statusTimer);
+
+    statusEl.textContent = message;
+    statusEl.style.color = color;
+
+    if (message && !blocked) {
+        statusTimer = setTimeout(() => {
+            statusEl.textContent = "";
+        }, 1500);
+    }
+}
 function sync(data){
   const u=data?.user;
   if(!u||!Array.isArray(u.attempts)||u.attempts.length!==TOTAL_ITEMS||!u.attempts.every(n=>Number.isInteger(n)&&n>=0&&n<=3)||!Array.isArray(u.solved_ids)||!u.solved_ids.every(n=>Number.isInteger(n)&&n>=1&&n<=TOTAL_ITEMS)||!Number.isInteger(u.score)||typeof u.finished!=="boolean")throw new Error("Invalid progress response.");
@@ -95,9 +108,9 @@ async function submit(){
     if(data.correct?(!user.solved_ids.includes(q)||user.attempts[q-1]!==expected):(user.solved_ids.includes(q)||user.attempts[q-1]!==expected-1))throw new Error("Unable to confirm submission.");
     answerInput.value="";
     status(data.correct?"Correct":user.attempts[q-1]===0?"Incorrect — no attempts left for this item.":"Incorrect",data.correct?"#2a7a2a":"crimson");
-    if(user.finished){await delay(700);await finalResults();return;}
+    if(user.finished){await delay(1500);await finalResults();return;}
     if(!available(q)){
-      await delay(700);const next=nextItem(q);
+      await delay(1500);const next=nextItem(q);
       if(next===null){await finish();return;}
       status("");await loadImage(next);
     }
