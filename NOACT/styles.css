@@ -229,3 +229,73 @@ body.dark-mode .modal-box input {
 .hidden {
   display: none !important;
 }
+
+@media (max-width: 768px) {
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        padding: 8px;
+        min-width: 0;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        margin: 0 auto;
+        padding: 12px;
+    }
+
+    h1 {
+        font-size: 22px;
+        overflow-wrap: break-word;
+    }
+
+    .top-bar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .question-container {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        height: auto;
+    }
+
+    #questionImg {
+        max-width: 100%;
+        height: auto;
+        object-fit: contain;
+    }
+
+    .question-navigation,
+    .answer-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    #answerInput {
+        flex: 1 1 150px;
+        min-width: 0;
+        max-width: 100%;
+        font-size: 16px;
+    }
+
+    button {
+        min-height: 44px;
+        max-width: 100%;
+    }
+
+    iframe {
+        max-width: 100%;
+    }
+}
