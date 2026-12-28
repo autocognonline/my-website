@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scoring Change</title>
+  <style>
+    body {
+      margin: 0;
+      background: #f9f9f9;
+      color: #222;
+      font: 1.125rem/1.65 Arial, sans-serif;
+    }
+    main {
+      max-width: 72ch;
+      margin: auto;
+      padding: clamp(1.25rem, 5vw, 4rem) 1.25rem;
+    }
+    h1, h2 { line-height: 1.2; text-wrap: balance; }
+    h1 { margin: .35em 0 .6em; font-size: clamp(1.8rem, 5vw, 2.4rem); }
+    h2 { margin: 1.6em 0 .5em; font-size: 1.4rem; }
+    p { margin: .75em 0; }
+    ul { padding-left: 1.25em; }
+    li + li { margin-top: .85em; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Scoring change</h1>
+    <p>On 28 December 2026, NOACT, NOFRAT and SAITO switched from a shared pool of attempts to three attempts per item, as in CAISO and NOCTAE. An incorrect answer now reduces only the number of attempts remaining on that item.</p>
+
+    <h2>Reasons for the change</h2>
+    <p>The shared system was originally introduced for NOACT, which was intended to be a timed test. The aim was to encourage candidates to finish sooner than they did on NAIT. In practice, there was no clear reduction in completion times, and the system had several drawbacks.</p>
+    <ul>
+      <li><strong>Test strategy:</strong> Scores depended in part on how candidates distributed their attempts. 
+        Persisting with a difficult item could leave too few attempts for items that the candidate might otherwise have solved.</li>
+      <li><strong>Test revisions:</strong> Removing an item from the scoring could not restore the attempts spent on it. 
+        The records showed only the remaining balance, so there was no reliable way to determine how many attempts each candidate had spent on the removed item.</li>
+      <li><strong>Statistical analysis:</strong> An incorrect answer on one item could prevent a candidate from attempting another.
+         This dependence complicates the use of standard item response theory models, which generally assume that responses to different items are independent once ability is taken into account.</li>
+      <li><strong>Measurement precision:</strong> Simulations indicated that shared attempts increased measurement error across much of the ability range targeted by these tests. 
+        Assigning attempts independently to each item generally improved measurement precision and reduced the influence of individual differences in test-taking strategy.
+      </li>
+    </ul>
+
+    <h2>Existing submissions</h2>
+    <p>Completed submissions remain closed and their raw scores are unchanged.</p>
+    <p>For unfinished submissions, all previously solved items were retained. Each unsolved item received the number of attempts remaining in the shared pool, up to a maximum of three. For example, a candidate with two attempts left received two attempts on each unsolved item.</p>
+    <p>For each test, scores obtained under both systems will be combined when updating the norms.</p>
+  </main>
+</body>
+</html>
