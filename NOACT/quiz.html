@@ -15,7 +15,7 @@
 
     <div class="top-bar">
       <span id="scoreEl">Score: 0</span>
-      <span id="attemptsEl">Attempts left: 0</span>
+      <span id="attemptsEl">Item attempts left: —</span>
     </div>
 
     <div class="question-container">
@@ -37,12 +37,13 @@
       <button id="finishBtn" type="button" disabled>End Test</button>
     </div>
 
-    <p id="status"></p>
+    <p id="status" role="status" aria-live="polite"></p>
     <a href="2voazrmfc093nsd7vl.pdf">Items pdf</a>
   </section>
 </div>
 
-<script src="quiz.js?v=10.1"></script>
+<script src="noact-api.js?v=16"></script>
+<script src="quiz.js?v=16"></script>
 </body>
 </html>
 

@@ -23,18 +23,20 @@
         <p><strong>Instructions:</strong><br>
             NOACT is an untimed, high-range cognitive test.<br>
             Items are presented in roughly increasing order of difficulty, but you may answer them in any order you choose.<br>
-            Throughout the test, you have 30 attempts. Each incorrect answer costs one attempt.<br>
-            The test ends when your remaining attempts reach 0, all items have been solved or you click the "End Test" button.<br>
+            Each item has up to 3 attempts. An incorrect answer consumes one attempt.<br>
+            An item becomes unavailable when solved or when its attempts reach 0. The test ends when no answerable items remain or you click the "End Test" button.<br>
             Answers are not case-sensitive, and spaces between words are optional.<br>
             Synonyms are accepted, and some items have multiple correct answers.<br>
             You will answer each item as it appears, there is no option to submit all answers at once.
         </p>
       <button id="startTestBtn">Start Test</button>
+      <p id="startMsg" role="status"></p>
     </section>
 
   </div>
 </div>
 
-<!--<script src="auth.js?v=14"></script>-->
+<script src="noact-api.js?v=16"></script>
+<script src="auth.js?v=16"></script>
 </body>
 </html>
