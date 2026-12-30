@@ -1,0 +1,1642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Score Submission</title>
+
+  <style>
+    :root {
+      --bg: #f7f7f5;
+      --card: #ffffff;
+      --text: #171717;
+      --muted: #5f5f5f;
+      --line: #d9d9d4;
+      --accent: #0070ba;
+      --accent-hover: #005c99;
+      --shadow: 0 12px 34px rgba(0, 0, 0, 0.08);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      margin: 0;
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .page {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 40px 20px 70px;
+    }
+
+    h1 {
+      font-size: 42px;
+      margin: 10px 0 24px;
+      text-align: center;
+      letter-spacing: 0.2px;
+    }
+
+    h2 {
+      margin: 0 0 20px;
+      text-align: center;
+      font-size: 28px;
+    }
+
+    h3 {
+      margin: 0 0 18px;
+      font-size: 22px;
+    }
+
+    p {
+      margin: 10px 0;
+      font-size: 18px;
+      text-align: justify;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .form-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 32px;
+      margin-bottom: 30px;
+    }
+
+    .form-intro {
+      margin-bottom: 24px;
+      color: var(--muted);
+      font-size: 17px;
+      text-align: left;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    label {
+      display: block;
+      font-size: 16px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="number"],
+    select,
+    textarea,
+    input[type="file"] {
+      width: 100%;
+      font-size: 16px;
+      padding: 12px 14px;
+      border: 1px solid #cfcfc9;
+      border-radius: 10px;
+      background: #fff;
+      color: var(--text);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input[type="file"] {
+      padding: 10px 12px;
+      background: #fcfcfb;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(0, 112, 186, 0.12);
+    }
+
+    .hint {
+      margin-top: 8px;
+      font-size: 14px;
+      color: var(--muted);
+      text-align: left;
+    }
+
+    .status {
+      margin-top: 18px;
+      font-size: 16px;
+      text-align: center;
+      min-height: 24px;
+      font-weight: bold;
+    }
+
+    .status.success {
+      color: #147a38;
+    }
+
+    .status.error {
+      color: #b42318;
+    }
+
+    .status.loading {
+      color: #444;
+    }
+
+    .actions {
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .button,
+    button {
+      display: inline-block;
+      padding: 12px 24px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .button:hover,
+    button:hover {
+      background: var(--accent-hover);
+    }
+
+    .inline-form {
+      display: flex;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .inline-form input {
+      flex: 1;
+      height: 48px;
+    }
+
+    .inline-form button {
+      height: 48px;
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+    }
+
+    .scores-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .score-item {
+      padding: 14px 18px;
+      background: #fafafa;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-size: 16px;
+    }
+
+    .footer-actions {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .checkbox-label {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      font-weight: bold;
+    }
+
+    .checkbox-label input {
+      width: 18px;
+      height: 18px;
+    }
+
+    .leaderboard-box {
+      margin-top: 10px;
+      padding: 18px 20px;
+      border: 1px solid #d8e4ef;
+      background: #f7fbff;
+      border-radius: 14px;
+    }
+
+    .leaderboard-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .leaderboard-title {
+      margin: 0 0 4px;
+      font-size: 20px;
+    }
+
+    .leaderboard-text {
+      margin: 0;
+      font-size: 16px;
+      color: var(--muted);
+      text-align: left;
+    }
+
+    .toggle {
+      position: relative;
+      width: 58px;
+      height: 32px;
+      flex-shrink: 0;
+    }
+
+    .toggle input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .toggle-slider {
+      position: absolute;
+      inset: 0;
+      background: #c8ccd1;
+      border-radius: 999px;
+      transition: 0.2s ease;
+      cursor: pointer;
+    }
+
+    .toggle-slider::before {
+      content: "";
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      left: 4px;
+      top: 4px;
+      background: white;
+      border-radius: 50%;
+      transition: 0.2s ease;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+    }
+
+    .tabs {
+      display: none;
+      gap: 10px;
+      flex-wrap: inline;
+      justify-content: center;
+      margin: 0 0 24px;
+    }
+
+    .tabs.visible {
+      display: flex;
+    }
+    .tab-panel,
+    #login-section {
+      width: 100%;
+      max-width: 1000px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .tab-button {
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid var(--line);
+      box-shadow: none;
+    }
+
+    .tab-button.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .tab-button.locked {
+      display: none;
+    }
+
+    .tab-panel.hidden {
+      display: none;
+    }
+
+    .toggle input:checked + .toggle-slider {
+      background: var(--accent);
+    }
+
+    .toggle input:checked + .toggle-slider::before {
+      transform: translateX(26px);
+    }
+
+
+    .ocs-message {
+      margin-top: 1.5rem;
+      padding: 1rem;
+      border-radius: 10px;
+      background: #f5f5f5;
+    }
+
+    .ocs-overall {
+      margin-top: 1.5rem;
+    }
+
+    .ocs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .ocs-card {
+      padding: 1.25rem;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .ocs-main-card {
+      text-align: center;
+      padding: 1.75rem;
+    }
+
+    .ocs-label {
+      font-size: 0.9rem;
+      opacity: 0.7;
+    }
+
+    .ocs-card strong {
+      font-size: 2rem;
+      line-height: 1.1;
+    }
+
+    .ocs-secondary {
+      font-size: 0.85rem;
+      opacity: 0.65;
+    }
+
+    .ocs-full-tests {
+      margin-top: 1.5rem;
+    }
+
+    .ocs-details {
+      margin-top: 1.5rem;
+    }
+
+    .ocs-detail-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .contribution-message {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 20px;
+      padding: 20px;
+      border: 1px solid #a7d7b5;
+      border-radius: 12px;
+      background: #f0faf3;
+      color: #1d492c;
+    }
+    .contribution-message.hidden {
+        display: none;
+    }
+
+    .contribution-message h4 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      color: #246b3b;
+    }
+
+    .contribution-message p {
+      margin: 0 0 10px;
+      line-height: 1.6;
+    }
+
+    .contribution-message p:last-child {
+      margin-bottom: 0;
+    }
+
+
+    @media (max-width: 780px) {
+      .ocs-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .page {
+        padding: 24px 12px 44px;
+      }
+
+      h1 {
+        font-size: 30px;
+        line-height: 1.2;
+      }
+
+      h3 {
+        font-size: 21px;
+      }
+
+      p,
+      .form-intro {
+        font-size: 16px;
+        text-align: left;
+      }
+
+      .form-card {
+        padding: 20px 16px;
+        border-radius: 12px;
+      }
+
+      .tabs {
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .tab-button {
+        width: 100%;
+        padding: 12px 14px;
+        font-size: 15px;
+        line-height: 1.25;
+      }
+
+      .button,
+      button {
+        width: 100%;
+        max-width: 360px;
+        min-height: 46px;
+      }
+
+      .inline-form {
+        flex-direction: column;
+      }
+
+      .inline-form button {
+        width: 100%;
+      }
+
+      input[type="text"],
+      input[type="email"],
+      input[type="number"],
+      textarea,
+      input[type="file"] {
+        font-size: 16px;
+      }
+
+      .leaderboard-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+
+  <link rel="icon" href="favicon.png" />
+</head>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3XHMB3NM73"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-3XHMB3NM73');
+</script>
+
+<body>
+  <div class="page">
+    <a id="top"></a>
+    <h1>Score submission</h1>
+
+    <nav class="tabs" id="tabs">
+      <button type="button" class="tab-button active" data-tab="submission-section">
+        Submit Score
+      </button>
+      <button type="button" class="tab-button" data-tab="scores-section">
+        List of scores on other author's tests
+      </button>
+      <button type="button" class="tab-button" data-tab="message-section">
+        Comment
+      </button>
+      <button type="button" class="tab-button" data-tab="leaderboard-section">
+        Leaderboard & Contribution
+      </button>
+      <button type="button" class="tab-button" data-tab="ocs-section">
+        OCS
+      </button>
+    </nav>
+
+    <section class="form-card" id="login-section">
+      <h3>Login</h3>
+      <p class="form-intro">
+        Enter your authenticated email address. If this is your
+        first login, a code will be sent to you by email.
+      </p>
+
+      <div id="email-step">
+        <div class="field full">
+          <label for="login-email">Email address</label>
+          <div class="inline-form">
+            <input
+              id="login-email"
+              type="email"
+              placeholder="you@example.com"
+              autocomplete="email"
+            />
+            <button type="button" id="send-code">Login</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="code-step" class="hidden">
+        <div class="field full">
+          <label for="login-code">Login code</label>
+          <div class="inline-form">
+            <input
+              id="login-code"
+              type="text"
+              placeholder="10-character code"
+              maxlength="10"
+              autocomplete="one-time-code"
+            />
+            <button type="button" id="verify-code">Login</button>
+            <button type="button" id="resend-code" class="secondary-button">
+              I lost my code, send it again
+            </button>
+          </div>
+        </div>
+      </div>
+        <p id="login-status" class="status"></p>
+    </section>
+
+    
+    <section class="form-card hidden tab-panel" id="submission-section">
+      <h3>Submit a new score</h3>
+      <p class="form-intro">
+        Upload a clear image showing your score. Only scores that are not already
+        registered in the database can be submitted. All submissions are reviewed
+        manually so please be patient.
+      </p>
+
+      <p class="hint">
+        There are currently <strong id="test-count">0</strong> external tests in the database.
+      </p>
+
+      <form id="score-form" enctype="multipart/form-data">
+        <div class="form-grid">
+          <div class="field full">
+            <label for="test-search">Test Name</label>
+            <input
+              id="test-search"
+              type="text"
+              list="tests-list"
+              placeholder="Start typing a test name..."
+              autocomplete="off"
+              required
+            />
+            <datalist id="tests-list"></datalist>
+            <input id="test-id" name="test_id" type="hidden" required />
+            <div class="hint">
+              Start typing the name of a test and select it from the list.
+            </div>
+          </div>
+
+          <div class="field full">
+            <label for="raw-score">Raw Score</label>
+            <input
+              id="raw-score"
+              name="raw_score"
+              type="number"
+              step="any"
+              required
+            />
+          </div>
+
+          <div class="field full">
+            <label for="proof">Score Proof</label>
+            <input
+              id="proof"
+              name="proof"
+              type="file"
+              accept=".jpg,.jpeg,.png,.pdf"
+              required
+            />
+            <div class="hint">
+              Upload a clear and readable document.
+            </div>
+          </div>
+
+          <div class="field full actions">
+            <button type="submit">Submit Score</button>
+            <p id="form-status" class="status"></p>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section class="form-card hidden tab-panel" id="leaderboard-section">
+      <h3>Leaderboard & Contribution</h3>
+      <div class="ocs-overall">
+        <div class="ocs-card ocs-main-card">
+          <span class="ocs-label">Your Contribution Score</span>
+          <strong id="contribution-score">-</strong>
+        </div>
+      </div>
+      <div id="contribution-message" class="contribution-message hidden">
+        <p>Your Contribution Score is at least 30.0.</p>
+        <p>
+          You can now submit answers in the test apps and
+          access certificates without paying the usual fee.
+        </p>
+        <p>Thank you for your contribution.</p>
+        <p>If a test is still locked, please log in again or reload this page.</p>
+      </div>
+
+      <p id="contribution-status" class="status"></p>
+
+      <hr style="margin: 30px 0; border: 0; border-top: 1px solid var(--line);">
+
+      <h3>Public Leaderboard</h3>
+
+      <div class="leaderboard-row">
+        <div>
+          <p class="leaderboard-text">
+            Be listed publicly among the contributors.
+          </p>
+          <p class="hint">
+            Note: the leaderboard uses your real name.
+          </p>
+        </div>
+
+        <label class="toggle">
+          <input type="checkbox" id="leaderboard-checkbox" />
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <p id="leaderboard-status" class="status"></p>
+
+    </section>
+
+    <section class="form-card hidden tab-panel" id="message-section">
+      <h3>Report an issue or send a comment</h3>
+
+      <div class="form-intro">
+        <p>Use this form to report an error, a bug, or send a comment about your score(s).</p>
+        <p>You can also mention a missing test in the database, but tests with ceilings below 150 and/or without raw scores reported are not accepted.</p>
+        <p>Discontinued tests are accepted if they have been taken by at least 30 candidates.</p>
+      </div>
+
+      <form id="message-form" enctype="multipart/form-data">
+        <div class="form-grid">
+
+          <div class="field full">
+            <label for="user-message">Message</label>
+            <textarea
+              id="user-message"
+              name="message"
+              rows="3"
+              required
+              placeholder="Write your message here..."
+            ></textarea>
+          </div>
+
+          <div class="field full">
+            <label for="message-image">Image (optional)</label>
+            <input
+              id="message-image"
+              name="image"
+              type="file"
+              accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+            />
+            <div class="hint">
+              Optional. JPG or PNG only, maximum 2 MB.
+            </div>
+          </div>
+
+          <div class="field full actions">
+            <button type="submit">Send Message</button>
+            <p id="message-status" class="status"></p>
+          </div>
+
+        </div>
+      </form>
+    </section>
+
+    <section class="form-card hidden tab-panel" id="scores-section">
+      <h3>Your existing scores (only tests from other authors are listed here)</h3>
+      <p id="submitted-count" class="form-intro"></p>
+      <div id="existing-scores" class="scores-list"></div>
+
+      <div class="footer-actions">
+        <a class="button" href="#top">Back to top</a>
+      </div>
+    </section>
+
+    <section class="form-card hidden tab-panel" id="ocs-section">
+      <h3>Overall Cognitive Score</h3>
+
+      <div class="form-intro">
+        <p>
+          After taking enough subtests of each type you can see your average performance for each type and your average I.Q. from full tests.
+        </p>
+        <p>Discontinued tests are not used.</p>
+        <p>SAITO is not used, please take CAISO.</p>
+      </div>
+
+      <div id="ocs-loading" class="ocs-message hidden">
+        Loading your scores...
+      </div>
+
+      <div id="ocs-not-eligible" class="ocs-message hidden">
+        <strong>OCS not yet available</strong>
+        <p id="ocs-eligibility-message">
+          You need at least 2 subtests in each category.
+        </p>
+
+        <div id="ocs-requirements"></div>
+      </div>
+
+      <div id="ocs-content" class="hidden">
+
+        <div class="ocs-overall">
+          <div class="ocs-card ocs-main-card">
+            <span class="ocs-label">Average I.Q.</span>
+            <strong id="ocs-overall-score">-</strong>
+            <span id="ocs-full-test-count" class="ocs-secondary"></span>
+          </div>
+        </div>
+
+        <div class="ocs-grid">
+
+          <div class="ocs-card">
+            <span class="ocs-label">Verbal</span>
+            <strong id="ocs-verbal-score">-</strong>
+            <span id="ocs-verbal-count" class="ocs-secondary"></span>
+          </div>
+
+          <div class="ocs-card">
+            <span class="ocs-label">Numerical</span>
+            <strong id="ocs-numerical-score">-</strong>
+            <span id="ocs-numerical-count" class="ocs-secondary"></span>
+          </div>
+
+          <div class="ocs-card">
+            <span class="ocs-label">Spatial</span>
+            <strong id="ocs-spatial-score">-</strong>
+            <span id="ocs-spatial-count" class="ocs-secondary"></span>
+          </div>
+
+          <div class="ocs-card">
+            <span class="ocs-label">Abstract</span>
+            <strong id="ocs-abstract-score">-</strong>
+            <span id="ocs-abstract-count" class="ocs-secondary"></span>
+          </div>
+
+          <div class="ocs-card">
+            <span class="ocs-label">Logical</span>
+            <strong id="ocs-logical-score">-</strong>
+            <span id="ocs-logical-count" class="ocs-secondary"></span>
+          </div>
+
+        </div>
+
+        <div class="ocs-details">
+          <h4>Scores included</h4>
+          <div id="ocs-details-list"></div>
+        </div>
+
+      </div>
+
+      <p id="ocs-status" class="status"></p>
+    </section>
+
+    <div class="footer-actions">
+      <a class="button" href="index.html">Back to Main Page</a>
+    </div>
+    
+  </div>
+
+  <script>
+    const BASE = "https://rvlubjoeicvrsozjaffd.supabase.co/functions/v1/score-login";
+
+    let loggedEmail = "";
+    let loginCode = "";
+    let availableTests = [];
+    let testNumber = 10;
+
+    const loginSection = document.getElementById("login-section");
+    const emailStep = document.getElementById("email-step");
+    const codeStep = document.getElementById("code-step");
+    const submittedCount = document.getElementById("submitted-count");
+    const loginStatus = document.getElementById("login-status");
+    const scoresSection = document.getElementById("scores-section");
+    const submissionSection = document.getElementById("submission-section");
+    const existingScores = document.getElementById("existing-scores");
+
+    const testCountElement = document.getElementById("test-count");
+
+    const testSearch = document.getElementById("test-search");
+    const testsList = document.getElementById("tests-list");
+    const testIdInput = document.getElementById("test-id");
+
+    const messageSection = document.getElementById("message-section");
+    const messageForm = document.getElementById("message-form");
+
+    const leaderboardSection = document.getElementById("leaderboard-section");
+    const leaderboardCheckbox = document.getElementById("leaderboard-checkbox");
+    const leaderboardStatus = document.getElementById("leaderboard-status");
+
+    const tabs = document.getElementById("tabs");
+
+    const ocsSection = document.getElementById("ocs-section");
+    const ocsLoading = document.getElementById("ocs-loading");
+    const ocsNotEligible = document.getElementById("ocs-not-eligible");
+    const ocsContent = document.getElementById("ocs-content");
+
+    function renderContributionScore(contribution) {
+      const scoreElement =        document.getElementById("contribution-score");
+      const messageElement =        document.getElementById("contribution-message");
+      const statusElement =        document.getElementById("contribution-status");
+      messageElement.classList.add("hidden");
+      statusElement.textContent = "";
+      if (
+        !contribution ||
+        contribution.score === null ||
+        contribution.score === undefined ||
+        !Number.isFinite(Number(contribution.score))
+      ) {
+        scoreElement.textContent = "-";
+        setStatus(
+          statusElement,
+          "Contribution score is currently unavailable.",
+          "error"
+        );
+        return;
+      }
+
+      const score = Number(contribution.score).toLocaleString("en-US", {
+        minimumFractionDigits: 1, maximumFractionDigits: 1, useGrouping: false
+      });
+      scoreElement.textContent = score;
+      if (Number(score) >= 30) {
+        messageElement.classList.remove("hidden");
+      }
+    }
+
+    function showTab(sectionId) {
+      document.querySelectorAll(".tab-panel").forEach(panel => {
+        panel.classList.add("hidden");
+      });
+
+      document.querySelectorAll(".tab-button").forEach(button => {
+        button.classList.remove("active");
+      });
+
+      const panel = document.getElementById(sectionId);
+      const button = document.querySelector(`[data-tab="${sectionId}"]`);
+
+      if (panel) panel.classList.remove("hidden");
+      if (button) button.classList.add("active");
+    }
+
+    document.querySelectorAll(".tab-button").forEach(button => {
+      button.addEventListener("click", () => {
+        showTab(button.dataset.tab);
+      });
+    });
+
+    function formatOCSScore(value) {
+      if (
+        value === null ||
+        value === undefined ||
+        !Number.isFinite(Number(value))
+      ) {
+        return "-";
+      }
+      return Number(value).toFixed(1);
+    }
+
+    function renderOCS(ocs) {
+      ocsLoading.classList.add("hidden");
+      ocsNotEligible.classList.add("hidden");
+      ocsContent.classList.add("hidden");
+
+      if (!ocs) {
+        ocsNotEligible.classList.remove("hidden");
+        return;
+      }
+
+      if (!ocs.eligible) {
+        const messageElement =
+          document.getElementById("ocs-eligibility-message");
+
+        const requirementsElement =
+          document.getElementById("ocs-requirements");
+
+        messageElement.textContent =
+          "You need at least 2 subtests in each category.";
+
+        const categoryOrder = [
+          ["verbal", "Verbal"],
+          ["numerical", "Numerical"],
+          ["spatial", "Spatial"],
+          ["abstract", "Abstract"],
+          ["logical", "Logical"],
+        ];
+
+        requirementsElement.innerHTML = categoryOrder
+          .map(([key, label]) => {
+            const category = ocs.categories?.[key];
+            const count = category?.count ?? 0;
+            const remaining = Math.max(0, 2 - count);
+
+            return `
+              <div class="ocs-detail-row">
+                <span>${escapeHtml(label)}</span>
+                <span>
+                  ${count} subtest${count === 1 ? "" : "s"}
+                  ${
+                    remaining > 0
+                      ? ` - ${remaining} more needed`
+                      : " - complete"
+                  }
+                </span>
+              </div>
+            `;
+          })
+          .join("");
+
+        ocsNotEligible.classList.remove("hidden");
+        return;
+      }
+
+      ocsContent.classList.remove("hidden");
+
+      document.getElementById("ocs-overall-score").textContent =
+        formatOCSScore(ocs.full_test_average);
+
+      document.getElementById("ocs-full-test-count").textContent =
+        `Based on ${ocs.full_test_count} full test${
+          ocs.full_test_count === 1 ? "" : "s"
+        }`;
+
+      const categories = [
+        "verbal",
+        "numerical",
+        "spatial",
+        "abstract",
+        "logical",
+      ];
+
+      categories.forEach(category => {
+        const result = ocs.categories?.[category];
+
+        document.getElementById(
+          `ocs-${category}-score`
+        ).textContent = formatOCSScore(result?.average);
+
+        document.getElementById(
+          `ocs-${category}-count`
+        ).textContent =
+          `${result?.count || 0} subtest${
+            result?.count === 1 ? "" : "s"
+          }`;
+      });
+
+      const details =
+        document.getElementById("ocs-details-list");
+
+      details.innerHTML = (ocs.details || [])
+        .map(item => `
+          <div class="ocs-detail-row">
+            <span>
+              ${escapeHtml(item.test_name)}
+            </span>
+          </div>
+        `)
+        .join("");
+    }
+
+    function escapeHtml(text) {
+      return String(text ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function setStatus(element, message, className) {
+      element.textContent = message;
+      element.className = "status " + className;
+    }
+
+    function saveLogin() {
+      sessionStorage.setItem("score_email", loggedEmail);
+      sessionStorage.setItem("score_code", loginCode);
+    }
+
+    function clearLogin() {
+      sessionStorage.removeItem("score_email");
+      sessionStorage.removeItem("score_code");
+    }
+
+    function normalizeTestName(name) {
+      return String(name ?? "")
+        .normalize("NFKD")
+        .replace(/[\u0300-\u036f]/g, "") 
+        .replace(/\u00A0/g, " ")
+        .toLowerCase()
+        .replace(/[^\p{L}\p{N}]+/gu, " ") 
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function compactTestName(name) {
+      return normalizeTestName(name).replace(/\s+/g, "");
+    }
+
+    function levenshteinDistance(a, b) {
+      if (a === b) return 0;
+      if (!a.length) return b.length;
+      if (!b.length) return a.length;
+
+      if (a.length < b.length) {
+        [a, b] = [b, a];
+      }
+
+      let previous = Array.from(
+        { length: b.length + 1 },
+        (_, i) => i
+      );
+
+      for (let i = 1; i <= a.length; i++) {
+        const current = [i];
+
+        for (let j = 1; j <= b.length; j++) {
+          const insertCost = current[j - 1] + 1;
+          const deleteCost = previous[j] + 1;
+          const replaceCost =
+            previous[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1);
+
+          current[j] = Math.min(
+            insertCost,
+            deleteCost,
+            replaceCost
+          );
+        }
+
+        previous = current;
+      }
+
+      return previous[b.length];
+    }
+
+    function fuzzyMatch(query, word) {
+      if (!query || !word) return false;
+
+      if (word.includes(query) || query.includes(word)) {
+        return true;
+      }
+
+      const length = Math.max(query.length, word.length);
+
+      let maxDistance = 0;
+
+      if (length >= 7) {
+        maxDistance = 2;
+      } else if (length >= 4) {
+        maxDistance = 1;
+      }
+
+      if (maxDistance === 0) {
+        return false;
+      }
+
+      return levenshteinDistance(query, word) <= maxDistance;
+    }
+
+    function testMatchesSearch(test, searchText) {
+      const cleanName = String(test.test_name || "").trim();
+      const author = String(test.author || "").trim();
+      const display =
+        author
+          ? `${cleanName} (${author})`
+          : cleanName;
+      const normalizedQuery = normalizeTestName(searchText);
+      if (!normalizedQuery) {
+        return false;
+      }
+      const normalizedDisplay = normalizeTestName(display);
+      const compactDisplay = compactTestName(display);
+
+      if (normalizedDisplay.includes(normalizedQuery)) {
+        return true;
+      }
+
+      const compactQuery = compactTestName(searchText);
+
+      if (
+        compactQuery &&
+        compactDisplay.includes(compactQuery)
+      ) {
+        return true;
+      }
+
+      const queryWords = normalizedQuery.split(" ");
+      const displayWords = normalizedDisplay.split(" ");
+
+      const allWordsMatch = queryWords.every(queryWord => {
+        return displayWords.some(displayWord =>
+          fuzzyMatch(queryWord, displayWord)
+        );
+      });
+
+      if (allWordsMatch) {
+        return true;
+      }
+
+      const compactWords = normalizedDisplay
+        .split(" ")
+        .map(word => word.replace(/\s+/g, ""));
+
+      if (
+        compactQuery &&
+        compactWords.some(word =>
+          fuzzyMatch(compactQuery, word)
+        )
+      ) {
+        return true;
+      }
+
+      if (
+        compactQuery.length >= 4 &&
+        compactDisplay.length >= 4 &&
+        fuzzyMatch(compactQuery, compactDisplay)
+      ) {
+        return true;
+      }
+      return false;
+    }
+        
+    function updateSelectedTest() {
+      const entered = testSearch.value.trim();
+
+      const match = availableTests.find(test => {
+        const cleanName = String(test.test_name || "").trim();
+        const author = String(test.author || "").trim();
+
+        const display =
+          author
+            ? `${cleanName} (${author})`
+            : cleanName;
+        return normalizeTestName(display) === normalizeTestName(entered);
+      });
+
+      testIdInput.value = match ? match.test_id : "";
+    }
+
+
+    function populateTests(tests) {
+      availableTests = tests || [];
+      testsList.innerHTML = "";
+      function refreshSuggestions() {
+        const query = testSearch.value.trim();
+        if (!query) {
+          testsList.innerHTML = "";
+          testIdInput.value = "";
+          return;
+        }
+        const matches = availableTests.filter(test =>
+          testMatchesSearch(test, query)
+        );
+        testsList.innerHTML = matches
+          .map(test => {
+            const cleanName = String(test.test_name || "").trim();
+            const author = String(test.author || "").trim();
+
+            const display =
+              author
+                ? `${cleanName} (${author})`
+                : cleanName;
+
+            return `<option value="${escapeHtml(display)}"></option>`;
+          })
+          .join("");
+
+        updateSelectedTest();
+      }
+
+      testSearch.oninput = refreshSuggestions;
+      testSearch.onchange = updateSelectedTest;
+    }
+
+    function renderLoggedInView(data) {
+      renderOCS(data.ocs);
+      renderContributionScore(data.contribution_score);
+      const visibleScores = (data.scores || []).filter(score => {
+        const author = (score.tests?.author || "").toLowerCase();
+        return !author.includes("nydegger");
+      });
+      messageSection.classList.remove("hidden");
+      leaderboardCheckbox.checked = Boolean(data.leaderboard);
+      if (visibleScores.length > 0) {
+        existingScores.innerHTML = visibleScores.map(score => {
+          const testName = score.tests?.test_name || "Unknown test";
+
+          let displayedScore = "-";
+          if (score.raw_score !== null && score.raw_score !== undefined) {
+            displayedScore = `Raw score: ${score.raw_score}`;
+          } else if (
+            score.standard_score !== null &&
+            score.standard_score !== undefined
+          ) {
+            displayedScore = `Standard score: ${score.standard_score}`;
+          }
+
+          return `
+            <div class="score-item">
+              <strong>${escapeHtml(testName)}</strong><br>
+              ${displayedScore}<br>
+              Date: ${escapeHtml(score.test_date || "-")}
+            </div>
+          `;
+        }).join("");
+      } else {
+        existingScores.innerHTML =
+          '<div class="score-item">No scores found.</div>';
+      }
+
+      populateTests(data.tests || []);
+
+      testCountElement.textContent = data.tests.length;
+
+      const submitted = data.submitted_count ?? 0;
+      const validated = data.validated_count ?? 0;
+      const totalDatabaseScores = (data.scores || []).length;
+
+      submittedCount.textContent =
+      `Score(s) in the database: ${totalDatabaseScores}. ` +
+        `You have submitted ${submitted} score(s), ` +
+        `${validated} are validated. ` ;
+
+      loginSection.classList.add("hidden");
+
+      tabs.classList.add("visible");
+
+      submissionSection.classList.remove("hidden");
+      scoresSection.classList.add("hidden");
+      messageSection.classList.add("hidden");
+      leaderboardSection.classList.add("hidden");
+      
+      showTab("submission-section");
+    }
+
+    async function verifyAndLoad(email, code, silent = false) {
+      if (!silent) {
+        setStatus(loginStatus, "Logging in...", "loading");
+      }
+
+      const res = await fetch(BASE, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          action: "verify_code",
+          email,
+          code
+        })
+      });
+
+      const data = await res.json();
+
+      if (!res.ok || data.success === false) {
+        throw new Error(data.error || "Invalid login code.");
+      }
+
+      loggedEmail = email;
+      loginCode = code;
+      saveLogin();
+      renderLoggedInView(data);
+    }
+
+    async function autoLoginIfPossible() {
+      const savedEmail = sessionStorage.getItem("score_email");
+      const savedCode = sessionStorage.getItem("score_code");
+
+      if (!savedEmail || !savedCode) return;
+
+      loginSection.classList.add("hidden");
+
+      try {
+        await verifyAndLoad(savedEmail, savedCode, true);
+      } catch {
+        clearLogin();
+        loginSection.classList.remove("hidden");
+      }
+    }
+
+    leaderboardCheckbox.addEventListener("change", async () => {
+      setStatus(leaderboardStatus, "Updating preference...", "loading");
+
+      try {
+        const res = await fetch(BASE, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            action: "update_leaderboard",
+            email: loggedEmail,
+            code: loginCode,
+            leaderboard: leaderboardCheckbox.checked
+          })
+        });
+
+        const data = await res.json();
+
+        if (!res.ok || data.success === false) {
+          throw new Error(data.error || "Could not update preference.");
+        }
+
+        setStatus(
+          leaderboardStatus,
+          data.message || "Preference updated.",
+          "success"
+        );
+      } catch (err) {
+        leaderboardCheckbox.checked = !leaderboardCheckbox.checked;
+
+        setStatus(
+          leaderboardStatus,
+          err.message || "An unexpected error occurred.",
+          "error"
+        );
+      }
+    });
+
+    messageForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const status = document.getElementById("message-status");
+      const messageInput = document.getElementById("user-message");
+      const imageInput = document.getElementById("message-image");
+
+      const message = messageInput.value.trim();
+      const image = imageInput.files[0] || null;
+
+      if (!message) {
+        setStatus(status, "Please enter a message.", "error");
+        return;
+      }
+
+      // Client-side validation
+      if (image) {
+        const maxSize = 2 * 1024 * 1024; // 2 MB
+
+        if (image.size > maxSize) {
+          setStatus(status, "The image must be smaller than 2 MB.", "error");
+          return;
+        }
+
+        const allowedTypes = ["image/jpeg", "image/png"];
+
+        if (!allowedTypes.includes(image.type)) {
+          setStatus(status, "Only JPG and PNG images are accepted.", "error");
+          return;
+        }
+      }
+
+      setStatus(status, "Sending message...", "loading");
+
+      try {
+        const formData = new FormData();
+
+        formData.append("action", "submit_user_message");
+        formData.append("email", loggedEmail);
+        formData.append("code", loginCode);
+        formData.append("message", message);
+
+        if (image) {
+          formData.append("image", image);
+        }
+
+        const res = await fetch(BASE, {
+          method: "POST",
+          body: formData,
+        });
+
+        const data = await res.json();
+
+        if (!res.ok || data.success === false) {
+          throw new Error(
+            data.error || "Message could not be sent."
+          );
+        }
+
+        setStatus(
+          status,
+          data.message || "Message sent successfully.",
+          "success"
+        );
+
+        e.target.reset();
+
+      } catch (err) {
+        setStatus(
+          status,
+          err.message || "An unexpected error occurred.",
+          "error"
+        );
+      }
+    });
+
+    document.getElementById("send-code").addEventListener("click", async () => {
+      loggedEmail = document.getElementById("login-email").value.trim();
+
+      if (!loggedEmail) {
+        setStatus(loginStatus, "Please enter your email address.", "error");
+        return;
+      }
+
+      setStatus(loginStatus, "Checking account...", "loading");
+
+      try {
+        const res = await fetch(BASE, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            action: "request_code",
+            email: loggedEmail
+          })
+        });
+
+        const data = await res.json();
+
+        if (!res.ok || data.success === false) {
+          throw new Error(data.error || "Login failed.");
+        }
+
+        emailStep.classList.add("hidden");
+        codeStep.classList.remove("hidden");
+        document.getElementById("login-code").focus();
+
+        setStatus(
+          loginStatus,
+          data.message || "Please enter your login code.",
+          "success"
+        );
+      } catch (err) {
+        setStatus(
+          loginStatus,
+          err.message || "An unexpected error occurred.",
+          "error"
+        );
+      }
+    });
+
+    document.getElementById("resend-code").addEventListener("click", async () => {
+      if (!loggedEmail) {
+        setStatus(loginStatus, "Please enter your email address first.", "error");
+        return;
+      }
+
+      setStatus(loginStatus, "Sending code again...", "loading");
+
+      try {
+        const res = await fetch(BASE, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            action: "resend_code",
+            email: loggedEmail
+          })
+        });
+
+        const data = await res.json();
+
+        if (!res.ok || data.success === false) {
+          throw new Error(data.error || "Could not resend code.");
+        }
+
+        setStatus(
+          loginStatus,
+          data.message || "Your code has been sent again.",
+          "success"
+        );
+      } catch (err) {
+        setStatus(
+          loginStatus,
+          err.message || "An unexpected error occurred.",
+          "error"
+        );
+      }
+    });
+
+    document.getElementById("verify-code").addEventListener("click", async () => {
+      const email = loggedEmail;
+      const code = document.getElementById("login-code").value.trim();
+
+      if (!code) {
+        setStatus(loginStatus, "Please enter your login code.", "error");
+        return;
+      }
+
+      try {
+        await verifyAndLoad(email, code);
+      } catch (err) {
+        setStatus(
+          loginStatus,
+          err.message || "An unexpected error occurred.",
+          "error"
+        );
+      }
+    });
+
+    document.getElementById("score-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const formStatus = document.getElementById("form-status");
+
+      updateSelectedTest();
+
+      if (!testIdInput.value) {
+        setStatus(
+          formStatus,
+          "Please select a test from the autocomplete list.",
+          "error"
+        );
+        return;
+      }
+
+      setStatus(formStatus, "Submitting...", "loading");
+
+      try {
+        const formData = new FormData(e.target);
+
+        formData.append("action", "submit_score");
+        formData.append("email", loggedEmail);
+        formData.append("code", loginCode);
+
+        const res = await fetch(BASE, {
+          method: "POST",
+          body: formData
+        });
+
+        const data = await res.json();
+
+        if (!res.ok || data.success === false) {
+          throw new Error(data.error || "Submission failed.");
+        }
+
+        setStatus(
+          formStatus,
+          data.message || "Score submitted successfully for manual review.",
+          "success"
+        );
+
+        e.target.reset();
+        testIdInput.value = "";
+
+      } catch (err) {
+        setStatus(
+          formStatus,
+          err.message || "An unexpected error occurred.",
+          "error"
+        );
+      }
+    });
+
+    autoLoginIfPossible();
+    </script>
+</body>
+</html>
