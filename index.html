@@ -1213,7 +1213,7 @@
     </div>
     <div class="test-row">
           <a class="button" href="favTests.html">Favorite High Range Tests</a>
-          <p>A list of popular high range tests and a table of all the tests in the database.</p>
+          <p>A list of popular high range tests.</p>
     </div>
     <div class="test-row">
           <a class="button" href="verify.html">Verify Certificate</a>
@@ -1229,7 +1229,7 @@
     </div>
     <div class="test-row">
           <a class="button" href="compcalc.html">General ability calculator</a>
-          <p>An interface to estimate the general cognitive ability from high range test scores.</p>
+          <p>An interface to estimate the general ability from high range test scores.</p>
     </div>
   </div>
 
@@ -1264,6 +1264,11 @@
     <div class="creator-row">
       <a class="creator-link" href="https://hriqtests.com/tests/" target="_blank">HRIQtests</a>
       <p>Tests by Theodosios Prousalis.</p>
+    </div>
+
+    <div class="creator-row">
+      <a class="creator-link" href="https://alextoliousa.wixsite.com/puzzles/" target="_blank">High Range IQ Tests</a>
+      <p>Tests by Alexandros Toliopoulos.</p>
     </div>
 
     <div class="creator-row">
@@ -1347,7 +1352,7 @@
     </section>
   </div>
 
-  <p style="text-align: left; font-size:0.9em; font-style:italic;">Project by M.-A. Nydegger 2025-2027</p>
+  <p style="text-align: left; font-size:0.9em; font-style:italic;">Project by M.-A. Nydegger 2025-2026</p>
 
   <hr>
 
@@ -1583,6 +1588,67 @@
   document.getElementById("find-tests").addEventListener("click",updateResults);
 
     document.addEventListener("DOMContentLoaded", () => {
+
+      const CHECK_RANK_URL =
+        "https://qlmlvtohtkiycwtohqwk.supabase.co/functions/v1/check_naitor_rank";
+
+      const rankBtn = document.getElementById("checkRankBtn");
+      const accordionButtons = document.querySelectorAll(".accordion-toggle");
+
+      accordionButtons.forEach(button => {
+        button.setAttribute("aria-expanded", "false");
+
+        button.addEventListener("click", () => {
+          const content = button.nextElementSibling;
+          const isOpen = content.classList.toggle("open");
+
+          button.classList.toggle("active", isOpen);
+          button.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        });
+      });
+
+      if (rankBtn) {
+        rankBtn.addEventListener("click", async () => {
+          const email = document.getElementById("rankEmail").value.trim();
+          const resultBox = document.getElementById("rankResult");
+
+          resultBox.textContent = "";
+
+          if (!email) {
+            resultBox.textContent = "Please enter your email address.";
+            return;
+          }
+
+          rankBtn.disabled = true;
+          rankBtn.textContent = "Checking...";
+
+          try {
+            const res = await fetch(CHECK_RANK_URL, {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json"
+              },
+              body: JSON.stringify({ email })
+            });
+
+            const data = await res.json();
+
+            if (!res.ok) {
+              throw new Error(data.error || "Rank check failed.");
+            }
+
+            resultBox.textContent = data.message;
+
+          } catch {
+            resultBox.textContent =
+              "Could not check rank. Please try again later.";
+          } finally {
+            rankBtn.disabled = false;
+            rankBtn.textContent = "Check Rank";
+          }
+        });
+      }
+
       const tabButtons = document.querySelectorAll(".tab-button");
       const panels = document.querySelectorAll(".content-panel");
 
