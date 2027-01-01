@@ -597,13 +597,13 @@
     <section class="form-card hidden tab-panel" id="submission-section">
       <h3>Submit a new score</h3>
       <p class="form-intro">
-        Upload a clear image showing your score. Only scores that are not already
+        Upload a clear image or PDF showing the test version and score. Only scores that are not already
         registered in the database can be submitted. All submissions are reviewed
         manually so please be patient.
       </p>
 
       <p class="hint">
-        There are currently <strong id="test-count">0</strong> external tests in the database.
+        There are currently <strong id="test-count">0</strong> external tests available to you. Recorded, pending and approved versions are excluded.
       </p>
 
       <form id="score-form" enctype="multipart/form-data">
@@ -621,19 +621,15 @@
             <datalist id="tests-list"></datalist>
             <input id="test-id" name="test_id" type="hidden" required />
             <div class="hint">
-              Start typing the name of a test and select it from the list.
+              Select the exact test version on your report. If it is missing, use the message form.
             </div>
           </div>
 
           <div class="field full">
-            <label for="raw-score">Raw Score</label>
-            <input
-              id="raw-score"
-              name="raw_score"
-              type="number"
-              step="any"
-              required
-            />
+            <label id="score-label" for="score-value">Score</label>
+            <input id="score-value" type="number" step="any" required disabled
+                   aria-describedby="score-help" />
+            <div class="hint" id="score-help" aria-live="polite">Select a test first.</div>
           </div>
 
           <div class="field full">
@@ -667,7 +663,7 @@
         </div>
       </div>
       <div id="contribution-message" class="contribution-message hidden">
-        <p>Your Contribution Score is above 30.</p>
+        <p>Your Contribution Score is above 30.0.</p>
         <p>
           You can now submit answers in the test apps and
           access certificates without paying the usual fee.
@@ -707,7 +703,7 @@
 
       <div class="form-intro">
         <p>Use this form to report an error, a bug, or send a comment about your score(s).</p>
-        <p>You can also mention a missing test in the database, but tests with ceilings below 150 and/or without raw scores reported are not accepted.</p>
+        <p>For a missing proctored test, include the exact version and score type. Other external tests must report raw scores and have a ceiling of at least 150.</p>
         <p>Discontinued tests are accepted if they have been taken by at least 30 candidates.</p>
       </div>
 
@@ -842,7 +838,7 @@
   </div>
 
   <script>
-    const BASE = "https://rvlubjoeicvrsozjaffd.supabase.co/functions/v1/score-login";
+    const BASE = "https://rvlubjoeicvrsozjaffd.supabase.co/functions/v1/score-login2";
 
     let loggedEmail = "";
     let loginCode = "";
@@ -899,11 +895,11 @@
         return;
       }
 
-      const score = Number(contribution.score);
+      const score = Number(contribution.score).toLocaleString("en-US", {
+        minimumFractionDigits: 1, maximumFractionDigits: 1, useGrouping: false
+      });
       scoreElement.textContent = score;
-      if (score > 30) {
-        messageElement.classList.remove("hidden");
-      }
+      messageElement.classList.toggle("hidden", Number(score) < 30);
     }
 
     function showTab(sectionId) {
@@ -1201,10 +1197,12 @@
       return false;
     }
         
+    const aggregateName = /\([^()]*\baggregate\b[^()]*\)\s*$/i;
+    const scoreInput = document.getElementById("score-value");
     function updateSelectedTest() {
       const entered = testSearch.value.trim();
 
-      const match = availableTests.find(test => {
+      const candidates = availableTests.filter(test => {
         const cleanName = String(test.test_name || "").trim();
         const author = String(test.author || "").trim();
 
@@ -1212,21 +1210,44 @@
           author
             ? `${cleanName} (${author})`
             : cleanName;
-        return normalizeTestName(display) === normalizeTestName(entered);
+        return display.toLowerCase() === entered.toLowerCase();
       });
 
-      testIdInput.value = match ? match.test_id : "";
+      // Also accept an exact, unambiguous version name without the author.
+      const exact = candidates.length ? candidates : availableTests.filter(t =>
+        t.test_name.trim().toLowerCase() === entered.toLowerCase());
+      const match = exact.length === 1 ? exact[0] : null;
+      const id = match ? String(match.test_id) : "";
+      const standard = match?.score_type === "standard";
+      const field = match ? match.score_type + "_score" : "";
+      if (testIdInput.value !== id || scoreInput.name !== field) {
+        scoreInput.value = "";
+        document.getElementById("proof").value = "";
+      }
+      testIdInput.value = id;
+      scoreInput.disabled = !match;
+      scoreInput.name = field;
+      scoreInput.min = standard ? "0" : "";
+      document.getElementById("score-label").textContent =
+        !match ? "Score" : standard ? "Standard Score" : "Raw Score";
+      document.getElementById("score-help").textContent = !match
+        ? "Select an exact version from the list."
+        : standard
+          ? "Enter the standard score printed on the certificate. For a threshold such as >130, use the message form."
+          : "Enter the original raw score, including any decimal places.";
     }
 
 
     function populateTests(tests) {
-      availableTests = tests || [];
+      availableTests = (tests || []).filter(t =>
+        !aggregateName.test(t.test_name) && ["raw", "standard"].includes(t.score_type));
+      testCountElement.textContent = availableTests.length;
       testsList.innerHTML = "";
       function refreshSuggestions() {
         const query = testSearch.value.trim();
         if (!query) {
           testsList.innerHTML = "";
-          testIdInput.value = "";
+          updateSelectedTest();
           return;
         }
         const matches = availableTests.filter(test =>
@@ -1251,6 +1272,7 @@
 
       testSearch.oninput = refreshSuggestions;
       testSearch.onchange = updateSelectedTest;
+      refreshSuggestions();
     }
 
     function renderLoggedInView(data) {
@@ -1258,7 +1280,7 @@
       renderContributionScore(data.contribution_score);
       const visibleScores = (data.scores || []).filter(score => {
         const author = (score.tests?.author || "").toLowerCase();
-        return !author.includes("nydegger");
+        return !author.includes("nydegger") && !aggregateName.test(score.tests?.test_name);
       });
       messageSection.classList.remove("hidden");
       leaderboardCheckbox.checked = Boolean(data.leaderboard);
@@ -1289,9 +1311,8 @@
           '<div class="score-item">No scores found.</div>';
       }
 
-      populateTests(data.tests || []);
-
-      testCountElement.textContent = data.tests.length;
+      const recorded = new Set((data.scores || []).map(s => String(s.test_id ?? s.tests?.test_id)));
+      populateTests((data.tests || []).filter(t => !recorded.has(String(t.test_id))));
 
       const submitted = data.submitted_count ?? 0;
       const validated = data.validated_count ?? 0;
@@ -1596,41 +1617,33 @@
         return;
       }
 
+      const form = e.currentTarget;
+      const button = form.querySelector('button[type="submit"]');
+      if (button.disabled) return;
+      const sentId = testIdInput.value;
+      const formData = new FormData(form);
+      const proof = document.getElementById("proof");
+      button.disabled = testSearch.disabled = scoreInput.disabled = proof.disabled = true;
       setStatus(formStatus, "Submitting...", "loading");
-
       try {
-        const formData = new FormData(e.target);
-
         formData.append("action", "submit_score");
         formData.append("email", loggedEmail);
         formData.append("code", loginCode);
-
-        const res = await fetch(BASE, {
-          method: "POST",
-          body: formData
-        });
-
+        const res = await fetch(BASE, {method: "POST", body: formData});
         const data = await res.json();
-
-        if (!res.ok || data.success === false) {
-          throw new Error(data.error || "Submission failed.");
+        if (res.status === 409 || (res.ok && data.success === true)) {
+          form.reset();
+          populateTests(availableTests.filter(t => String(t.test_id) !== sentId));
         }
-
-        setStatus(
-          formStatus,
-          data.message || "Score submitted successfully for manual review.",
-          "success"
-        );
-
-        e.target.reset();
-        testIdInput.value = "";
-
+        if (!res.ok || data.success !== true) {
+          throw new Error(data.error || data.message || "Submission failed.");
+        }
+        setStatus(formStatus, data.message || "Score submitted for manual review.", "success");
       } catch (err) {
-        setStatus(
-          formStatus,
-          err.message || "An unexpected error occurred.",
-          "error"
-        );
+        setStatus(formStatus, err.message || "An unexpected error occurred.", "error");
+      } finally {
+        button.disabled = testSearch.disabled = proof.disabled = false;
+        updateSelectedTest();
       }
     });
 
