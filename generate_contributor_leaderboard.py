@@ -142,7 +142,7 @@ def render(rows):
     <p><strong>Contribution score = √(I × (3E + T + 1)) + 10√P</strong></p>
     <p>The table headings identify each variable. Scores are rounded to one decimal place.</p>
     <p>Internal tests and their subtests count separately. Completing a test with five subtests counts as six tests. Combined tests count once.</p>
-    <p>Only approved submissions count toward E. All recorded external results count toward T. Each recognized proctored test version with a recorded standard score also counts once toward P.</p>
+    <p>Only approved submissions count toward E. All recorded external results count toward T. Each recognized proctored test version also counts once toward P.</p>
   </div>
   <div class="leaderboard-container">
     <h2>Leaderboard</h2>
