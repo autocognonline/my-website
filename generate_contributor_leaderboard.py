@@ -124,7 +124,7 @@ def render(rows):
     .button {{ display: inline-block; padding: 12px 28px; font-size: 20px; border-radius: 8px;
       color: white; background-color: #0070ba; transition: background-color .3s ease; margin: 5px; text-decoration: none; }}
     .button:hover {{ background-color: #005c99; }}
-    .leaderboard-container {{ max-width: 1200px; margin: 0 auto; padding: 20px; border: 2px solid #000;
+    .leaderboard-container {{ max-width: 1300px; margin: 0 auto; padding: 20px; border: 2px solid #000;
       border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,.1); overflow-x: auto; }}
     table {{ border-collapse: collapse; width: 100%; }}
     th, td {{ border: 1px solid #ddd; padding: 10px 16px; text-align: center; }}
