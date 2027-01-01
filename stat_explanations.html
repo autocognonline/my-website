@@ -159,7 +159,7 @@
         <a class="toc-button" href="index.html">Back to main page</a>
       </div>
       <h2>Table of Contents</h2>
-      <small>Last update 12 December 2026</small>
+      <small>Last update 1 January 2027</small>
       <ul style="list-style-type: none; padding-left: 0;">
         <li><a href="#ivec-qual">Ivec Item Quality</a></li>
         <li><a href="#item-qual">Item Discrimination</a></li>
@@ -197,16 +197,12 @@
       <h1 id="ivec-qual">Ivec item quality</h1>
       <h2>Description</h2>
       <div class="section">
-        <p>The Ivec item quality metric measures how well an item discriminates between lower and higher ability testees.</p>
+        <p>The Ivec item quality metric aims to measure how well an item discriminates between lower and higher ability testees.</p>
         <p>It evaluates whether correct responses to an item are concentrated among testees with higher overall test performance.</p>
-        <p>The metric takes values in the closed interval \([0,1]\). Values closer to 1 indicates higher discrimination, where correct
-          responses are more concentrated among higher-performing testees.
+        <p>The metric takes values in the closed interval \([0,1]\).
         </p>
-        <p>
-          This metric has some significant flaws and was replaced by the <a href="#item-qual">Item Discrimination</a> in the statistics on this website.
-        </p>
-        <p>
-          You can find an analysis explaining the flaws here: <a href="itemqualityanalysis.html">Item quality analysis and proposed improved metric</a>
+        <p>This metric has some significant flaws and was replaced by the <a href="#item-qual">Item Discrimination</a> in the statistics on this website.</p>
+        <p>You can find an analysis explaining the flaws here: <a href="itemqualityanalysis.html">Item quality analysis and proposed improved metric</a>
         </p>
       </div>
       <h2>Definition</h2>
@@ -252,22 +248,6 @@
           \[
           Q_i = \frac{R_i}{S_i}
           \]
-        </div>
-        <div style="display: flex; justify-content: center;">
-          <table>
-            <thead>
-              <tr style="background-color: #0070ba; color: white; font-size: 21px;">
-                <th>\(Q_i\) range</th>
-                <th>Ivec Item Quality Interpretation</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>\(Q_i < 0.30\)</td><td>Bad</td></tr>
-              <tr><td>\(0.30 \le Q_i < 0.50\)</td><td>Suspicious</td></tr>
-              <tr><td>\(0.50 \le Q_i < 0.70\)</td><td>Average</td></tr>
-              <tr><td>\(Q_i \ge 0.70\)</td><td>Good</td></tr>
-            </tbody>
-          </table>
         </div>
         <a href="https://ivec.ultimaiq.net/quality.htm" target="_blank">More Information about Ivec's quality</a>
       </div>
