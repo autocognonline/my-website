@@ -255,13 +255,15 @@
 
     .tab-button {
         flex: 1 1 0;
+        min-width: 0;
+        overflow-wrap: anywhere;
 
         display: flex;
         align-items: center;
         justify-content: center;
 
         min-height: 58px;
-        padding: 12px 14px;
+        padding: 12px 6px;
 
         border: none;
         border-right: 1px solid rgba(255,255,255,.25);
@@ -321,7 +323,8 @@
       margin-top: 5px;
     }
 
-     .test-list {
+    .test-list {
+      padding-bottom: 10px;
       display: flex;
       flex-direction: column;
       gap: 22px;
@@ -337,7 +340,8 @@
       box-shadow: 0 2px 6px rgba(0,0,0,0.08);
 
       display: grid;
-      grid-template-rows: auto auto auto;
+      grid-template-columns: minmax(0, 1fr);
+      overflow-wrap: anywhere;
       gap: 14px;
 
       box-sizing: border-box;
@@ -361,42 +365,6 @@
       font-size: 17px;
       font-style: italic;
       color: #444;
-    }
-
-    .accordion-section {
-      margin: 18px 0;
-    }
-
-    .accordion-toggle {
-      width: 100%;
-      padding: 14px 18px;
-      font-size: 22px;
-      font-weight: bold;
-      text-align: left;
-      border: 1px solid #dbe3ef;
-      border-radius: 10px;
-      background: #eef5fc;
-      color: #222;
-      cursor: pointer;
-    }
-
-    .accordion-toggle::after {
-      content: "+";
-      float: right;
-      font-size: 26px;
-    }
-
-    .accordion-toggle.active::after {
-      content: "−";
-    }
-
-    .accordion-content {
-      display: none;
-      margin-top: 18px;
-    }
-
-    .accordion-content.open {
-      display: block;
     }
 
     .details-grid {
@@ -755,7 +723,7 @@
       }
 
       .details-grid {
-          grid-template-columns: 150px 1fr;
+          grid-template-columns: 42% minmax(0, 1fr);
           font-size: 15px;
       }
 
@@ -830,337 +798,236 @@
     </div>
 
   <nav class="top-nav" aria-label="Page sections">
-    <button class="tab-button active" type="button" data-target="intro-panel">Introduction</button>
-    <button class="tab-button" type="button" data-target="tests-panel">Tests</button>
+    <button class="tab-button" type="button" data-target="tests-panel1">Tests</button>
+    <button class="tab-button" type="button" data-target="tests-panel2">Subtests</button>
+    <button class="tab-button" type="button" data-target="tests-panel3">Test Batteries</button>
     <button class="tab-button" type="button" data-target="statistics-panel">Statistics</button>
+    <button class="tab-button" type="button" data-target="calculators-panel">Calculators</button>
     <button class="tab-button" type="button" data-target="misc-panel">Miscellaneous</button>
     <button class="tab-button" type="button" data-target="policies-panel">Policies & Procedures</button>
-    <button class="tab-button" type="button" data-target="creators-panel">Other creators</button>
     <button class="tab-button" type="button" data-target="msg-panel">Report issue</button>
   </nav>
 
-  <div class="content-panel active" id="intro-panel">
-    <h2>Introduction</h2>
+  <div class="content-panel" id="tests-panel1">
+    <h2>Standalone tests</h2>
+    <div class="test-list">
+      <div class="test-card">
+        <a class="button" href="saito.html">SAITO</a>
+        <div class="test-info">
+          <p class="test-note">Recommended as a starting point for those new to high range tests.</p>
 
-    <div class="section" style="max-width: 1000px;">
-      <p>On this website, you will find experimental intelligence tests that I have created or co-authored.</p>
-      <p>The project originally ran from 2009 to 2015 and was revived in 2025 in a new format, featuring improved test items, automated scoring and more detailed statistics.</p>
-      <p>All tests on this website use automated scoring, allowing immediate results while ensuring consistent and objective evaluation. This contrasts with many high range tests that are manually graded, where receiving feedback may take days or even weeks.</p>
-      <p>Compared to conventional I.Q. tests, the tests found on this website are intentionally more challenging and are designed to provide a higher measurement ceiling.</p>
-      <p>As a result, most tests require several hours to complete and are intended for motivated individuals who enjoy working on difficult problems.</p>
-      <p>However, these tests are not a substitute for professionally administered psychological assessments, as they do not assess all of the constructs evaluated by such assessments. Consequently, they are not intended for use in psychological or medical diagnosis.</p>
-      <p>Furthermore, because data collection and validation are ongoing, the standard scores provided should be interpreted as provisional estimates that might vary by a significant amount rather than accurate measures of cognitive ability.</p>
-      <p>The tests on this website are intended for individuals aged 16 or older.</p>
+          <div class="details-grid">
+            <div>Items</div><div>30</div>
+            <div>Timing</div><div>Untimed</div>
+            <div>Recommended time</div><div>At least 1.5 hours</div>
+            <div>Overall Test Complexity</div><div>Medium</div>
+            <div>Domains</div><div>Numerical, Verbal, Logical, Abstract, Spatial</div>
+            <div>Pros</div><div>Brief, broad, beginner-friendly</div>
+            <div>Cons</div><div>Lower ceiling than other tests, ceiling effects starting at around 150.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="test-card">
+        <a class="button" href="noact.html">NOACT</a>
+        <div class="test-info">
+          <p class="test-note">Same format as SAITO but without a spatial component</p>
+          <div class="details-grid">
+            <div>Items</div><div>50</div>
+            <div>Timing</div><div>Untimed</div>
+            <div>Recommended time</div><div>At least 4 hours</div>
+            <div>Overall Test Complexity</div><div>Medium</div>
+            <div>Domains</div><div>Numerical, Verbal, Logical, Abstract</div>
+            <div>Pros</div><div>Progressive difficulty, can be completed quickly</div>
+            <div>Cons</div><div>Not culture fair</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="test-card">
+        <a class="button" href="naitor.html">NAITOR</a>
+        <div class="test-info">
+          <p class="test-note">Recommended option if you are unsure which test to take.</p>
+
+          <div class="details-grid">
+            <div>Items</div><div>80</div>
+            <div>Timing</div><div>Untimed</div>
+            <div>Recommended time</div><div>At least 12 hours</div>
+            <div>Overall Test Complexity</div><div>Medium</div>
+            <div>Domains</div><div>Numerical, Verbal, Logical, Abstract, Spatial</div>
+            <div>Pros</div><div>Broad coverage, revised version of NAIT</div>
+            <div>Cons</div><div>Very long test</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="test-card">
+        <a class="button" href="nofrat.html">NOFRAT</a>
+        <div class="test-info">
+          <p class="test-note">Same format as SAITO but entirely nonverbal</p>
+          <div class="details-grid">
+            <div>Items</div><div>55</div>
+            <div>Timing</div><div>Untimed</div>
+            <div>Recommended time</div><div>At least 9 hours</div>
+            <div>Overall Test Complexity</div><div>Very high</div>
+            <div>Domains</div><div>Numerical, Abstract, Spatial</div>
+            <div>Pros</div><div>Culture fair, high ceiling</div>
+            <div>Cons</div><div>Very demanding, not recommended as a first test</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="test-card">
+        <a class="button" href="noctae.html">NOCTÆ</a>
+        <div class="test-info">
+          <p class="test-note">For those that are more interested in timed and nonverbal tests.</p>
+          <div class="details-grid">
+            <div>Items</div><div>48</div>
+            <div>Timing</div><div>Timed</div>
+            <div>Recommended time</div><div>At least 2 hours</div>
+            <div>Overall Test Complexity</div><div>High</div>
+            <div>Domains</div><div>Numerical, Abstract, Spatial</div>
+            <div>Pros</div><div>Culture fair, progressive difficulty</div>
+            <div>Cons</div><div>Time pressure, challenging for individuals who take longer to solve spatial items</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="test-card">
+        <a class="button" href="neaito.html">NEAITO</a>
+        <div class="test-info">
+          <p class="test-note">Shorter and harder than NAITOR, with an increased ceiling.</p>
+
+          <div class="details-grid">
+            <div>Items</div><div>60</div>
+            <div>Timing</div><div>Untimed</div>
+            <div>Recommended time</div><div>At least 15 hours</div>
+            <div>Overall Test Complexity</div><div>Very high</div>
+            <div>Domains</div><div>Numerical, Verbal, Logical, Abstract, Spatial</div>
+            <div>Pros</div><div>Very high ceiling, more efficient than NAITOR for extreme cognitive abilities</div>
+            <div>Cons</div><div>Strenuous, not suitable as a first test</div>
+          </div>
+        </div>
+      </div>
     </div>
-
-    <div class="test-filter">
-      <h2>Use this form to find a suitable test for you on this website</h2>
-      <div class="filter-group">
-        <h3>Are you Authenticated ?</h3>
-        <div class="filter-options">
-          <label><input type="radio" name="auth" value="yes"> Yes</label>
-          <label><input type="radio" name="auth" value="no" checked> No</label>
-        </div>
-      </div>
-      <div class="filter-group">
-        <h3>Do you view this website without a translator ?</h3>
-        <div class="filter-options">
-          <label><input type="radio" name="english" value="yes"> Yes</label>
-          <label><input type="radio" name="english" value="no" checked> No</label>
-        </div>
-      </div>
-      <div class="filter-group">
-        <h3>Are you knowledgeable and/or inclined to do research ?</h3>
-        <div class="filter-options">
-          <label><input type="radio" name="knowledge" value="yes"> Yes</label>
-          <label><input type="radio" name="knowledge" value="no" checked> No</label>
-        </div>
-      </div>
-      <div class="filter-group">
-        <h3>Do you have a lot of time ?</h3>
-        <div class="filter-options">
-          <label><input type="radio" name="fast" value="yes"> Yes</label>
-          <label><input type="radio" name="fast" value="no" checked> No</label>
-        </div>
-      </div>
-      <div class="filter-group">
-        <h3>Are you willing to pay a fee ?</h3>
-        <div class="filter-options">
-          <label><input type="radio" name="fee" value="yes"> Yes</label>
-          <label><input type="radio" name="fee" value="no" checked> No</label>
-        </div>
-      </div>
-      <div class="filter-group">
-        <h3>Have you previously attempted high range tests ?</h3>
-        <div class="filter-options">
-          <label><input type="radio" name="difficulty" value="yes"> Yes</label>
-          <label><input type="radio" name="difficulty" value="no" checked> No</label>
-        </div>
-      </div>
-      <div class="filter-group">
-        <h3>Is time pressure ok for you ?</h3>
-        <div class="filter-options">
-          <label><input type="radio" name="pressure" value="yes"> Yes</label>
-          <label><input type="radio" name="pressure" value="no" checked> No</label>
-        </div>
-      </div>
-      <button id="find-tests" class="button" type="button">
-        Find matching tests
-      </button>
-      <h2 class="results-title">Matching tests list:</h2>
-      <div id="filter-results" class="filter-results"></div>
-    </div>
-
   </div>
 
-  <div class="content-panel" id="tests-panel">
-    <div class="accordion-section">
-      <button class="accordion-toggle" type="button">
-        Standalone tests
-      </button>
+  <div class="content-panel" id="tests-panel2">
+    <h2>Standalone subtests</h2>
+    <div class="test-list">
+      <div class="test-card">
+        <a class="button" href="ovat.html">OVAT 33</a>
 
-      <div class="accordion-content">
+        <div class="test-info">
+          <p class="test-note">A high range verbal subtest testing verbal reasoning and pattern recognition.</p>
 
-        <div class="section test-list">
-
-          <div class="test-card">
-            <a class="button" href="saito.html">SAITO</a>
-            <div class="test-info">
-              <p class="test-note">Recommended as a starting point for those new to high range tests.</p>
-
-              <div class="details-grid">
-                <div>Items</div><div>30</div>
-                <div>Timing</div><div>Untimed</div>
-                <div>Recommended time</div><div>At least 1.5 hours</div>
-                <div>Overall Test Complexity</div><div>Medium</div>
-                <div>Domains</div><div>Numerical, Verbal, Logical, Abstract, Spatial</div>
-                <div>Pros</div><div>Brief, broad, beginner-friendly</div>
-                <div>Cons</div><div>Lower ceiling than other tests, ceiling effects starting at around 150.</div>
-              </div>
-            </div>
+          <div class="details-grid">
+            <div>Items</div><div>33</div>
+            <div>Timing</div><div>Untimed</div>
+            <div>Recommended time</div><div>At least 4 hours</div>
+            <div>Overall Test Complexity</div><div>Medium</div>
+            <div>Domains</div><div>Verbal</div>
+            <div>Pros</div><div>Not too difficult, can be completed quickly</div>
+            <div>Cons</div><div>Not culture fair</div>
           </div>
-
-          <div class="test-card">
-            <a class="button" href="noact.html">NOACT</a>
-            <div class="test-info">
-              <p class="test-note">Same format as SAITO but without a spatial component</p>
-              <div class="details-grid">
-                <div>Items</div><div>50</div>
-                <div>Timing</div><div>Untimed</div>
-                <div>Recommended time</div><div>At least 4 hours</div>
-                <div>Overall Test Complexity</div><div>Medium</div>
-                <div>Domains</div><div>Numerical, Verbal, Logical, Abstract</div>
-                <div>Pros</div><div>Progressive difficulty, can be completed quickly</div>
-                <div>Cons</div><div>Not culture fair</div>
-              </div>
-            </div>
-          </div>
-          
-          <div class="test-card">
-            <a class="button" href="naitor.html">NAITOR</a>
-            <div class="test-info">
-              <p class="test-note">Recommended option if you are unsure which test to take.</p>
-
-              <div class="details-grid">
-                <div>Items</div><div>80</div>
-                <div>Timing</div><div>Untimed</div>
-                <div>Recommended time</div><div>At least 12 hours</div>
-                <div>Overall Test Complexity</div><div>Medium</div>
-                <div>Domains</div><div>Numerical, Verbal, Logical, Abstract, Spatial</div>
-                <div>Pros</div><div>Broad coverage, revised version of NAIT</div>
-                <div>Cons</div><div>Very long test</div>
-              </div>
-            </div>
-          </div>
-          
-          <div class="test-card">
-            <a class="button" href="nofrat.html">NOFRAT</a>
-            <div class="test-info">
-              <p class="test-note">Same format as SAITO but entirely nonverbal</p>
-              <div class="details-grid">
-                <div>Items</div><div>55</div>
-                <div>Timing</div><div>Untimed</div>
-                <div>Recommended time</div><div>At least 9 hours</div>
-                <div>Overall Test Complexity</div><div>Very high</div>
-                <div>Domains</div><div>Numerical, Abstract, Spatial</div>
-                <div>Pros</div><div>Culture fair, high ceiling</div>
-                <div>Cons</div><div>Very demanding, not recommended as a first test</div>
-              </div>
-            </div>
-          </div>
-          
-          <div class="test-card">
-            <a class="button" href="noctae.html">NOCTÆ</a>
-            <div class="test-info">
-              <p class="test-note">For those that are more interested in timed and nonverbal tests.</p>
-              <div class="details-grid">
-                <div>Items</div><div>48</div>
-                <div>Timing</div><div>Timed</div>
-                <div>Recommended time</div><div>At least 2 hours</div>
-                <div>Overall Test Complexity</div><div>High</div>
-                <div>Domains</div><div>Numerical, Abstract, Spatial</div>
-                <div>Pros</div><div>Culture fair, progressive difficulty</div>
-                <div>Cons</div><div>Time pressure, challenging for individuals who take longer to solve spatial items</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="test-card">
-            <a class="button" href="neaito.html">NEAITO</a>
-            <div class="test-info">
-              <p class="test-note">Shorter and harder than NAITOR, with an increased ceiling.</p>
-
-              <div class="details-grid">
-                <div>Items</div><div>60</div>
-                <div>Timing</div><div>Untimed</div>
-                <div>Recommended time</div><div>At least 15 hours</div>
-                <div>Overall Test Complexity</div><div>Very high</div>
-                <div>Domains</div><div>Numerical, Verbal, Logical, Abstract, Spatial</div>
-                <div>Pros</div><div>Very high ceiling, more efficient than NAITOR for extreme cognitive abilities</div>
-                <div>Cons</div><div>Strenuous, not suitable as a first test</div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-    </div>   
-
-    <div class="accordion-section">
-      <button class="accordion-toggle" type="button">
-        Standalone subtests
-      </button>
-
-      <div class="accordion-content">
-
-        <div class="section test-list">
-
-          <div class="test-card">
-            <a class="button" href="ovat.html">OVAT 33</a>
-
-            <div class="test-info">
-              <p class="test-note">A high range verbal subtest testing verbal reasoning and pattern recognition.</p>
-
-              <div class="details-grid">
-                <div>Items</div><div>33</div>
-                <div>Timing</div><div>Untimed</div>
-                <div>Recommended time</div><div>At least 4 hours</div>
-                <div>Overall Test Complexity</div><div>Medium</div>
-                <div>Domains</div><div>Verbal</div>
-                <div>Pros</div><div>Not too difficult, can be completed quickly</div>
-                <div>Cons</div><div>Not culture fair</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="test-card">
-            <a class="button" href="https://nsl36.netlify.app/sequels/sat">SAT</a>
-
-            <div class="test-info">
-              <p class="test-note">A high range spatial test co-created with Andrei Udriște.</p>
-
-              <div class="details-grid">
-                <div>Items</div><div>36</div>
-                <div>Timing</div><div>Untimed</div>
-                <div>Recommended time</div><div>At least 6 hours</div>
-                <div>Overall Test Complexity</div><div>High</div>
-                <div>Domains</div><div>Spatial</div>
-                <div>Pros</div><div>High difficulty, culture fair</div>
-                <div>Cons</div><div>Can take a long time to solve</div>
-              </div>
-            </div>
-          </div>
-
         </div>
       </div>
-    </div>
 
+      <div class="test-card">
+        <a class="button" href="https://nsl36.netlify.app/sequels/sat">SAT</a>
 
-    <div class="accordion-section">
-      <button class="accordion-toggle" type="button">
-        Combined tests / batteries
-      </button>
+        <div class="test-info">
+          <p class="test-note">A high range spatial test co-created with Andrei Udriște.</p>
 
-      <div class="accordion-content">
-
-        <div class="section test-list">
-
-          <div class="test-card">
-            <a class="button" href="noais.html">NOAIS - Form 1</a>
-
-            <div class="test-info">
-              <p class="test-note">A combined high range battery formed from NOFRAT and OVAT 33.</p>
-
-              <div class="details-grid">
-                <div>Items</div><div>88</div>
-                <div>Timing</div><div>Untimed</div>
-                <div>Recommended time</div><div>At least 13 hours</div>
-                <div>Overall Test Complexity</div><div>High</div>
-                <div>Domains</div><div>Numerical, Verbal, Abstract, Spatial</div>
-                <div>Pros</div><div>Broad battery, combines verbal and nonverbal reasoning</div>
-                <div>Cons</div><div>Very long</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="test-card">
-            <a class="button" href="noais2.html">NOAIS - Form 2</a>
-
-            <div class="test-info">
-              <p class="test-note">A broad high range battery where subtests can be taken separately.</p>
-
-              <div class="details-grid">
-                <div>Items</div><div>115</div>
-                <div>Timing</div><div>Untimed</div>
-                <div>Recommended time</div><div>At least 18 hours</div>
-                <div>Overall Test Complexity</div><div>High</div>
-                <div>Domains</div><div>Numerical, Verbal, Abstract, Logical, Spatial</div>
-                <div>Pros</div><div>Very broad battery, longest logical subtest</div>
-                <div>Cons</div><div>Extremely long</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="test-card">
-            <a class="button" href="caiso.html">CAISO</a>
-
-            <div class="test-info">
-              <p class="test-note">A short high range battery designed as an extension of SAITO.</p>
-
-              <div class="details-grid">
-                <div>Items</div><div>56</div>
-                <div>Timing</div><div>Untimed</div>
-                <div>Recommended time</div><div>At least 7 hours</div>
-                <div>Overall Test Complexity</div><div>High</div>
-                <div>Domains</div><div>Numerical, Verbal, Abstract, Logical, Spatial</div>
-                <div>Pros</div><div>Short battery, broad, accessible to unauthenticated people</div>
-                <div>Cons</div><div>Doesn't have as much resolution as the longer batteries.</div>
-              </div>
-            </div>
-          </div>
-        
-          <div class="test-card">
-              <a class="button" href="hrcas.html">HRCAS</a>
-
-            <div class="test-info">
-                <p class="test-note">A broad high range battery formed from NOACT and SAT.</p>
-
-              <div class="details-grid">
-                  <div>Items</div><div>86</div>
-                  <div>Timing</div><div>Untimed</div>
-                  <div>Recommended time</div><div>At least 10 hours</div>
-                  <div>Overall Test Complexity</div><div>High</div>
-                  <div>Domains</div><div>Numerical, Verbal, Abstract, Logical, Spatial</div>
-                  <div>Pros</div><div>Very broad coverage</div>
-                  <div>Cons</div><div>Long battery, less convenient than a standalone test like NAITOR</div>
-              </div>
-            </div>
+          <div class="details-grid">
+            <div>Items</div><div>36</div>
+            <div>Timing</div><div>Untimed</div>
+            <div>Recommended time</div><div>At least 6 hours</div>
+            <div>Overall Test Complexity</div><div>High</div>
+            <div>Domains</div><div>Spatial</div>
+            <div>Pros</div><div>High difficulty, culture fair</div>
+            <div>Cons</div><div>Can take a long time to solve</div>
           </div>
         </div>
       </div>
     </div>
+  </div>
 
+  <div class="content-panel" id="tests-panel3">
+    <h2>Combined tests / batteries</h2>
+    <div class="test-list">
+      <div class="test-card">
+        <a class="button" href="noais.html">NOAIS - Form 1</a>
+
+        <div class="test-info">
+          <p class="test-note">A combined high range battery formed from NOFRAT and OVAT 33.</p>
+
+          <div class="details-grid">
+            <div>Items</div><div>88</div>
+            <div>Timing</div><div>Untimed</div>
+            <div>Recommended time</div><div>At least 13 hours</div>
+            <div>Overall Test Complexity</div><div>High</div>
+            <div>Domains</div><div>Numerical, Verbal, Abstract, Spatial</div>
+            <div>Pros</div><div>Broad battery, combines verbal and nonverbal reasoning</div>
+            <div>Cons</div><div>Very long</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="test-card">
+        <a class="button" href="noais2.html">NOAIS - Form 2</a>
+
+        <div class="test-info">
+          <p class="test-note">A broad high range battery where subtests can be taken separately.</p>
+
+          <div class="details-grid">
+            <div>Items</div><div>115</div>
+            <div>Timing</div><div>Untimed</div>
+            <div>Recommended time</div><div>At least 18 hours</div>
+            <div>Overall Test Complexity</div><div>High</div>
+            <div>Domains</div><div>Numerical, Verbal, Abstract, Logical, Spatial</div>
+            <div>Pros</div><div>Very broad battery, longest logical subtest</div>
+            <div>Cons</div><div>Extremely long</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="test-card">
+        <a class="button" href="caiso.html">CAISO</a>
+
+        <div class="test-info">
+          <p class="test-note">A short high range battery designed as an extension of SAITO.</p>
+
+          <div class="details-grid">
+            <div>Items</div><div>56</div>
+            <div>Timing</div><div>Untimed</div>
+            <div>Recommended time</div><div>At least 7 hours</div>
+            <div>Overall Test Complexity</div><div>High</div>
+            <div>Domains</div><div>Numerical, Verbal, Abstract, Logical, Spatial</div>
+            <div>Pros</div><div>Short battery, broad, accessible to unauthenticated people</div>
+            <div>Cons</div><div>Doesn't have as much resolution as the longer batteries.</div>
+          </div>
+        </div>
+      </div>
+    
+      <div class="test-card">
+          <a class="button" href="hrcas.html">HRCAS</a>
+
+        <div class="test-info">
+            <p class="test-note">A broad high range battery formed from NOACT and SAT.</p>
+
+          <div class="details-grid">
+              <div>Items</div><div>86</div>
+              <div>Timing</div><div>Untimed</div>
+              <div>Recommended time</div><div>At least 10 hours</div>
+              <div>Overall Test Complexity</div><div>High</div>
+              <div>Domains</div><div>Numerical, Verbal, Abstract, Logical, Spatial</div>
+              <div>Pros</div><div>Very broad coverage</div>
+              <div>Cons</div><div>Long battery, less convenient than a standalone test like NAITOR</div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <div class="content-panel" id="statistics-panel">
@@ -1199,6 +1066,24 @@
 
   </div>
 
+  <div class="content-panel" id="calculators-panel">
+    <h2>Calculators</h2>
+    <div class="section">
+      <div class="test-row">
+            <a class="button" href="compcalc.html">Composite calculator</a>
+            <p>An interface to estimate the general ability from high range test scores.</p>
+      </div>
+      <div class="test-row">
+            <a class="button" href="normcalc.html">Norm calculator</a>
+            <p>An interface that computes norms and item discrimination for high range tests.</p>
+      </div>
+      <div class="test-row">
+            <a class="button" href="cogniscorecalc.html">Cognimetrica score calculator</a>
+            <p>Calculate a Cognimetrica score.</p>
+      </div>
+    </div>
+  </div>
+
   <div class="content-panel" id="misc-panel">
   <h2>Miscellaneous</h2>
 
@@ -1219,18 +1104,6 @@
           <a class="button" href="verify.html">Verify Certificate</a>
           <p>A form that lets you verify a certificate.</p>
     </div>
-    <div class="test-row">
-          <a class="button" href="normcalc.html">Norm calculator</a>
-          <p>An interface that computes norms and item discrimination for high range tests.</p>
-    </div>
-    <div class="test-row">
-          <a class="button" href="cogniscorecalc.html">Cognimetrica score calculator</a>
-          <p>An interface to computes a cognimetrica score.</p>
-    </div>
-    <div class="test-row">
-          <a class="button" href="compcalc.html">General ability calculator</a>
-          <p>An interface to estimate the general ability from high range test scores.</p>
-    </div>
   </div>
 
   </div>
@@ -1250,43 +1123,6 @@
   </div>
   
   
-  </div>
-
-  <div class="content-panel" id="creators-panel">
-  <h2>Links to the work of other test creators </h2>
-
-  <div class="section">
-    <div class="creator-row">
-      <a class="creator-link" href="https://ivec.ultimaiq.net/" target="_blank">Ultimaiq</a>
-      <p>Tests by Ivan Ivec.</p>
-    </div>
-
-    <div class="creator-row">
-      <a class="creator-link" href="https://hriqtests.com/tests/" target="_blank">HRIQtests</a>
-      <p>Tests by Theodosios Prousalis.</p>
-    </div>
-
-    <div class="creator-row">
-      <a class="creator-link" href="https://alextoliousa.wixsite.com/puzzles/" target="_blank">High Range IQ Tests</a>
-      <p>Tests by Alexandros Toliopoulos.</p>
-    </div>
-
-    <div class="creator-row">
-      <a class="creator-link" href="https://neurolus.com/" target="_blank">Neurolus</a>
-      <p>Project by Matthew Scillitani.</p>
-    </div>
-
-    <div class="creator-row">
-      <a class="creator-link" href="https://advancediqtests.weebly.com/" target="_blank">Advanced IQ Tests</a>
-      <p>Tests by Dawid Skrzos.</p>
-    </div>
-
-    <div class="creator-row">
-      <a class="creator-link" href="https://nsl36.netlify.app/sequels/all/" target="_blank">NSL36</a>
-      <p>Tests by Andrei Udriște.</p>
-    </div>
-  </div>
-
   </div>
 
   <div class="content-panel" id="msg-panel">
@@ -1352,7 +1188,7 @@
     </section>
   </div>
 
-  <p style="text-align: left; font-size:0.9em; font-style:italic;">Project by M.-A. Nydegger 2025-2026</p>
+  <p style="text-align: left; font-size:0.9em; font-style:italic;">Project by M.-A. Nydegger 2025-2027/p>
 
   <hr>
 
@@ -1366,289 +1202,7 @@
   </div>
 
   <script>
-    const tests = [
-    {
-      name: "SAITO",
-      url: "saito.html",
-      auth: "no",
-      english: "no",
-      knowledge: "no",
-      fast: "yes",
-      fee: "no",
-      difficulty: "no",
-      pressure: "no"
-    },
-    {
-      name: "CAISO",
-      url: "caiso.html",
-      auth: "no",
-      english: "no",
-      knowledge: "yes",
-      fast: "yes",
-      fee: "no",
-      difficulty: "yes",
-      pressure: "no"
-    },
-    {
-      name: "NOAIS 2 Numerical",
-      url: "noais2.html",
-      auth: "yes",
-      english: "no",
-      knowledge: "no",
-      fast: "yes",
-      fee: "yes",
-      difficulty: "no",
-      pressure: "no"
-    },
-    {
-      name: "NOAIS 2 Spatial",
-      url: "noais2.html",
-      auth: "yes",
-      english: "no",
-      knowledge: "no",
-      fast: "yes",
-      fee: "yes",
-      difficulty: "no",
-      pressure: "no"
-    },
-    {
-      name: "NOAIS 2 Abstract",
-      url: "noais2.html",
-      auth: "yes",
-      english: "no",
-      knowledge: "no",
-      fast: "yes",
-      fee: "yes",
-      difficulty: "no",
-      pressure: "no"
-    },
-    {
-      name: "NOAIS 2 Verbal",
-      url: "noais2.html",
-      auth: "yes",
-      english: "yes",
-      knowledge: "yes",
-      fast: "yes",
-      fee: "yes",
-      difficulty: "no",
-      pressure: "no"
-    },
-    {
-      name: "NOAIS 2 Logical",
-      url: "noais2.html",
-      auth: "yes",
-      english: "no",
-      knowledge: "yes",
-      fast: "yes",
-      fee: "yes",
-      difficulty: "no",
-      pressure: "no"
-    },
-    {
-      name: "NOCTAE",
-      url: "noctae.html",
-      auth: "yes",
-      english: "no",
-      knowledge: "no",
-      fast: "yes",
-      fee: "yes",
-      difficulty: "yes",
-      pressure: "yes"
-    },
-    {
-      name: "NOFRAT",
-      url: "nofrat.html",
-      auth: "yes",
-      english: "no",
-      knowledge: "no",
-      fast: "no",
-      fee: "yes",
-      difficulty: "yes",
-      pressure: "no"
-    },
-    {
-      name: "SAT",
-      url: "https://nsl36.netlify.app/sequels/sat",
-      auth: "no",
-      english: "no",
-      knowledge: "no",
-      fast: "no",
-      fee: "yes",
-      difficulty: "no",
-      pressure: "no"
-    },
-    {
-      name: "NEAITO",
-      url: "neaito.html",
-      auth: "yes",
-      english: "yes",
-      knowledge: "yes",
-      fast: "no",
-      fee: "yes",
-      difficulty: "yes",
-      pressure: "no"
-    },
-    {
-      name: "NAITOR",
-      url: "naitor.html",
-      auth: "yes",
-      english: "yes",
-      knowledge: "yes",
-      fast: "no",
-      fee: "yes",
-      difficulty: "no",
-      pressure: "no"
-    },
-    {
-      name: "NOACT",
-      url: "noact.html",
-      auth: "yes",
-      english: "yes",
-      knowledge: "yes",
-      fast: "yes",
-      fee: "yes",
-      difficulty: "no",
-      pressure: "no"
-    },
-    {
-      name: "OVAT33",
-      url: "ovat.html",
-      auth: "yes",
-      english: "yes",
-      knowledge: "yes",
-      fast: "yes",
-      fee: "yes",
-      difficulty: "no",
-      pressure: "no"
-    }
-  ];
-
-  function getSelected(name) {
-
-    const selected = document.querySelector(
-      `input[name="${name}"]:checked`
-    );
-
-    return selected ? selected.value : null;
-  }
-
-  function matches(test) {
-    const auth = getSelected("auth");
-    const english = getSelected("english");
-    const knowledge = getSelected("knowledge");
-    const fast = getSelected("fast");
-    const fee = getSelected("fee");
-    const difficulty = getSelected("difficulty");
-    const pressure = getSelected("pressure");
-    if (auth === "no" && test.auth === "yes") {
-      return false;
-    }
-    if (english === "no" && test.english === "yes") {
-      return false;
-    }
-    if (knowledge === "no" && test.knowledge === "yes") {
-      return false;
-    }
-    if (fast === "no" && test.fast === "no") {
-      return false;
-    }
-    let testRequiresFee = test.fee;
-    if (test.fee === "conditional") {
-      testRequiresFee = auth === "yes" ? "no" : "yes";
-    }
-    if (fee === "no" && testRequiresFee === "yes") {
-      return false;
-    }
-    if (difficulty === "no" && test.difficulty === "yes") {
-      return false;
-    }
-    if (pressure === "no" && test.pressure === "yes") {
-      return false;
-    }
-    return true;
-  }
-
-  function updateResults() {
-    const container = document.getElementById("filter-results");
-    const matching = tests.filter(matches);
-    container.innerHTML = "";
-    if (matching.length === 0) {
-      container.innerHTML =
-        "<p>No tests match these criteria.</p>";
-      return;
-    }
-    matching.forEach(test => {
-      const card = document.createElement("div");
-      card.className = "filter-card";
-      card.innerHTML = `  <a href="${test.url}">    <h3>${test.name}</h3>  </a>`;
-      container.appendChild(card);
-    });
-  }
-
-  document.getElementById("find-tests").addEventListener("click",updateResults);
-
     document.addEventListener("DOMContentLoaded", () => {
-
-      const CHECK_RANK_URL =
-        "https://qlmlvtohtkiycwtohqwk.supabase.co/functions/v1/check_naitor_rank";
-
-      const rankBtn = document.getElementById("checkRankBtn");
-      const accordionButtons = document.querySelectorAll(".accordion-toggle");
-
-      accordionButtons.forEach(button => {
-        button.setAttribute("aria-expanded", "false");
-
-        button.addEventListener("click", () => {
-          const content = button.nextElementSibling;
-          const isOpen = content.classList.toggle("open");
-
-          button.classList.toggle("active", isOpen);
-          button.setAttribute("aria-expanded", isOpen ? "true" : "false");
-        });
-      });
-
-      if (rankBtn) {
-        rankBtn.addEventListener("click", async () => {
-          const email = document.getElementById("rankEmail").value.trim();
-          const resultBox = document.getElementById("rankResult");
-
-          resultBox.textContent = "";
-
-          if (!email) {
-            resultBox.textContent = "Please enter your email address.";
-            return;
-          }
-
-          rankBtn.disabled = true;
-          rankBtn.textContent = "Checking...";
-
-          try {
-            const res = await fetch(CHECK_RANK_URL, {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json"
-              },
-              body: JSON.stringify({ email })
-            });
-
-            const data = await res.json();
-
-            if (!res.ok) {
-              throw new Error(data.error || "Rank check failed.");
-            }
-
-            resultBox.textContent = data.message;
-
-          } catch {
-            resultBox.textContent =
-              "Could not check rank. Please try again later.";
-          } finally {
-            rankBtn.disabled = false;
-            rankBtn.textContent = "Check Rank";
-          }
-        });
-      }
-
       const tabButtons = document.querySelectorAll(".tab-button");
       const panels = document.querySelectorAll(".content-panel");
 
@@ -1675,6 +1229,8 @@
           showPanel(button.dataset.target);
         });
       });
+
+      showPanel("tests-panel1");
 
       fetch("news.txt")
         .then(r => r.text())
@@ -1713,45 +1269,6 @@
             container.innerHTML = "Could not load news.";
           }
         });
-
-      const form = document.getElementById("nait-form");
-      const section = document.getElementById("nait-section");
-
-      if (form && section) {
-        form.addEventListener("submit", async e => {
-          e.preventDefault();
-
-          const response = await fetch(form.action, {
-            method: form.method,
-            body: new FormData(form),
-            headers: {
-              Accept: "application/json"
-            }
-          });
-
-          if (response.ok) {
-            form.reset();
-
-            section.innerHTML = `
-              <div style="
-                max-width:800px;
-                margin:0 auto;
-                padding:30px;
-                background:#eeeeee;
-                border-radius:10px;
-                box-shadow:0 2px 6px rgba(0,0,0,0.08);
-              ">
-                <h2>Submission Received</h2>
-                <p>Your contest entry has been successfully submitted.</p>
-              </div>
-            `;
-          } else {
-            alert(
-              "There was an issue submitting the form. Please try again."
-            );
-          }
-        });
-      }
 
       const imgElement = document.getElementById("slideshow-image");
 
