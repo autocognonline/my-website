@@ -1,4 +1,4 @@
-1 January 2027 - Professionally administered tests scores have extra weight in the contribution score.
+1 January 2027 - Professionally administered cognitive tests have extra weight in the contribution score.
 1 January 2027 - NAITOR contest ended, leaderboard available.
 28 December 2026 - NOACT, NOFRAT and SAITO scoring system changed.
 22 December 2026 - NOCTÆ fee conditionally set to -5 €.
