@@ -831,7 +831,6 @@
 
   <nav class="top-nav" aria-label="Page sections">
     <button class="tab-button active" type="button" data-target="intro-panel">Introduction</button>
-    <button class="tab-button" type="button" data-target="contest-panel">NAITOR Contest</button>
     <button class="tab-button" type="button" data-target="tests-panel">Tests</button>
     <button class="tab-button" type="button" data-target="statistics-panel">Statistics</button>
     <button class="tab-button" type="button" data-target="misc-panel">Miscellaneous</button>
@@ -911,29 +910,6 @@
       <h2 class="results-title">Matching tests list:</h2>
       <div id="filter-results" class="filter-results"></div>
     </div>
-
-  </div>
-
-
-  <div class="content-panel" id="contest-panel">
-  <h2>NAITOR Contest</h2>
-  <p>Candidates must complete the test to receive a ranking and be eligible for prizes.</p>
-  <div class="section">
-    <a class="button" href="https://nsl36.netlify.app/events/naitor-certamen-ingenii">Contest Information</a>
-  </div> 
-    
-  <div class="form-container" style="margin-bottom:18px;">
-    <div class="form-group">
-      <label for="rankEmail">Check your NAITOR contest rank</label>
-      <input type="email" id="rankEmail" placeholder="Enter your email address">
-    </div>
-
-    <button type="button" class="button" id="checkRankBtn">
-      Check Rank
-    </button>
-
-    <p id="rankResult" style="margin-top:10px;font-weight:bold;"></p>
-  </div>
 
   </div>
 
@@ -1371,7 +1347,7 @@
     </section>
   </div>
 
-  <p style="text-align: left; font-size:0.9em; font-style:italic;">Project by M.-A. Nydegger 2025-2026</p>
+  <p style="text-align: left; font-size:0.9em; font-style:italic;">Project by M.-A. Nydegger 2025-2027</p>
 
   <hr>
 
@@ -1607,67 +1583,6 @@
   document.getElementById("find-tests").addEventListener("click",updateResults);
 
     document.addEventListener("DOMContentLoaded", () => {
-
-      const CHECK_RANK_URL =
-        "https://qlmlvtohtkiycwtohqwk.supabase.co/functions/v1/check_naitor_rank";
-
-      const rankBtn = document.getElementById("checkRankBtn");
-      const accordionButtons = document.querySelectorAll(".accordion-toggle");
-
-      accordionButtons.forEach(button => {
-        button.setAttribute("aria-expanded", "false");
-
-        button.addEventListener("click", () => {
-          const content = button.nextElementSibling;
-          const isOpen = content.classList.toggle("open");
-
-          button.classList.toggle("active", isOpen);
-          button.setAttribute("aria-expanded", isOpen ? "true" : "false");
-        });
-      });
-
-      if (rankBtn) {
-        rankBtn.addEventListener("click", async () => {
-          const email = document.getElementById("rankEmail").value.trim();
-          const resultBox = document.getElementById("rankResult");
-
-          resultBox.textContent = "";
-
-          if (!email) {
-            resultBox.textContent = "Please enter your email address.";
-            return;
-          }
-
-          rankBtn.disabled = true;
-          rankBtn.textContent = "Checking...";
-
-          try {
-            const res = await fetch(CHECK_RANK_URL, {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json"
-              },
-              body: JSON.stringify({ email })
-            });
-
-            const data = await res.json();
-
-            if (!res.ok) {
-              throw new Error(data.error || "Rank check failed.");
-            }
-
-            resultBox.textContent = data.message;
-
-          } catch {
-            resultBox.textContent =
-              "Could not check rank. Please try again later.";
-          } finally {
-            rankBtn.disabled = false;
-            rankBtn.textContent = "Check Rank";
-          }
-        });
-      }
-
       const tabButtons = document.querySelectorAll(".tab-button");
       const panels = document.querySelectorAll(".content-panel");
 
