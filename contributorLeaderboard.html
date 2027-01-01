@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Project Contributors Leaderboard</title>
   <link rel="icon" href="favicon.png">
-
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-3XHMB3NM73"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -13,228 +12,120 @@
     gtag('js', new Date());
     gtag('config', 'G-3XHMB3NM73');
   </script>
-
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f9f9f9;
-      margin: 30px;
-      text-align: center;
-      line-height: 1.6;
-    }
-
-    h1 {
-      font-size: 36px;
-      margin-bottom: 25px;
-    }
-
-    h2 {
-      font-size: 28px;
-      margin-bottom: 20px;
-    }
-
-    p {
-      max-width: 1200px;
-      margin: 10px auto;
-      font-size: 18px;
-      text-align: justify;
-    }
-
-    a {
-      text-decoration: none;
-      font-size: 18px;
-    }
-
-    .section {
-      margin: 25px auto;
-    }
-
-    .button {
-      display: inline-block;
-      padding: 12px 28px;
-      font-size: 20px;
-      border-radius: 8px;
-      color: white;
-      background-color: #0070ba;
-      transition: background-color 0.3s ease;
-      margin: 5px;
-    }
-
-    .button:hover {
-      background-color: #005c99;
-    }
-
-    .leaderboard-container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 20px;
-      border: 2px solid #000;
-      border-radius: 10px;
-      background-color: #f9f9f9;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    .leaderboard-container::-webkit-scrollbar {
-      height: 6px;
-    }
-
-    .leaderboard-container::-webkit-scrollbar-thumb {
-      background: rgba(0,0,0,0.2);
-      border-radius: 3px;
-    }
-
-    table {
-      border-collapse: collapse;
-      width: 100%;
-      font-family: sans-serif;
-    }
-
-    th, td {
-      border: 1px solid #ddd;
-      padding: 10px 16px;
-      text-align: center;
-    }
-
-    thead {
-      background-color: #007acc;
-      color: white;
-    }
-
-    tbody tr:nth-child(even) {
-      background-color: #eef6fb;
-    }
-
-    tbody tr:hover {
-      background-color: #d8ecf7;
-    }
-
-    .note {
-      font-size: 16px;
-      color: #555;
-      text-align: center;
-    }
+    body { font-family: Arial, sans-serif; background: #f9f9f9; margin: 30px; text-align: center; line-height: 1.6; }
+    h1 { font-size: 36px; margin-bottom: 25px; }
+    h2 { font-size: 28px; margin-bottom: 20px; }
+    p { max-width: 1200px; margin: 10px auto; font-size: 18px; text-align: left; }
+    .section { margin: 25px auto; }
+    .button { display: inline-block; padding: 12px 28px; font-size: 20px; border-radius: 8px;
+      color: white; background-color: #0070ba; transition: background-color .3s ease; margin: 5px; text-decoration: none; }
+    .button:hover { background-color: #005c99; }
+    .leaderboard-container { max-width: 1200px; margin: 0 auto; padding: 20px; border: 2px solid #000;
+      border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,.1); overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ddd; padding: 10px 16px; text-align: center; }
+    thead { background-color: #007acc; color: white; }
+    tbody tr:nth-child(even) { background-color: #eef6fb; }
+    tbody tr:hover { background-color: #d8ecf7; }
+    .note { font-size: 16px; color: #555; text-align: center; }
+    @media (max-width: 600px) { body { margin: 12px; } .leaderboard-container { padding: 8px; } }
   </style>
 </head>
-
 <body>
   <h1>Project Contributors Leaderboard</h1>
-
   <div class="section">
-    <p>
-      This leaderboard recognizes the participants who contribute the most to the project by taking tests on this website
-      and by sharing verified scores from other cognitive tests.
-    </p>
-
-    <p>
-      <strong>Contribution score = √(Internal tests taken × (3 × External scores shared + Total external scores + 1)), rounded to the nearest whole number.</strong>
-    </p>
-
-    <p>
-      Standalone tests and subtests are counted separately. For example, completing a test
-      composed of 5 subtests counts as 6 completed tests in total.
-      Combined tests count once.
-    </p>
+    <p>This leaderboard recognizes participants who take tests on this website and share verified scores from other cognitive tests.</p>
+    <p><strong>Contribution score = √(I × (3E + T + 1)) + 10√P</strong></p>
+    <p>The table headings identify each variable. Scores are rounded to one decimal place.</p>
+    <p>Internal tests and their subtests count separately. Completing a test with five subtests counts as six tests. Combined tests count once.</p>
+    <p>Only approved submissions count toward E. All recorded external results count toward T. Each recognized proctored test version with a recorded standard score also counts once toward P.</p>
   </div>
-
   <div class="leaderboard-container">
     <h2>Leaderboard</h2>
-
     <table>
       <thead>
         <tr>
           <th>Rank</th>
           <th>Name</th>
           <th>Contribution score</th>
-          <th>Internal tests taken</th>
-          <th>External scores shared</th>
-          <th>Total external scores</th>
+          <th>Internal tests taken (I)</th>
+          <th>External scores shared (E)</th>
+          <th>Total external scores (T)</th>
+          <th>Proctored tests (P)</th>
         </tr>
       </thead>
-
       <tbody>
-        
         <tr>
           <td>1</td>
           <td>Andrew Hayles</td>
-          <td>221</td>
+          <td>244.1</td>
           <td>53</td>
-          <td>208</td>
+          <td>204</td>
           <td>297</td>
+          <td>6</td>
         </tr>
-        
-
         <tr>
           <td>2</td>
           <td>Lorenzo Amadori</td>
-          <td>180</td>
+          <td>179.6</td>
           <td>49</td>
           <td>158</td>
           <td>183</td>
+          <td>0</td>
         </tr>
-        
-
         <tr>
           <td>3</td>
           <td>Motomasa Kurosawa</td>
-          <td>135</td>
+          <td>135.0</td>
           <td>45</td>
           <td>90</td>
           <td>134</td>
+          <td>0</td>
         </tr>
-        
-
         <tr>
           <td>4</td>
           <td>Jonathan Blevins</td>
-          <td>109</td>
+          <td>108.8</td>
           <td>45</td>
           <td>55</td>
           <td>97</td>
+          <td>0</td>
         </tr>
-        
-
         <tr>
           <td>5</td>
           <td>Marco Falchi</td>
-          <td>48</td>
+          <td>47.9</td>
           <td>29</td>
           <td>1</td>
           <td>75</td>
+          <td>0</td>
         </tr>
-        
-
         <tr>
           <td>6</td>
           <td>Sharif Hajiyev</td>
-          <td>30</td>
+          <td>29.7</td>
           <td>13</td>
           <td>16</td>
           <td>19</td>
+          <td>0</td>
         </tr>
-        
-
         <tr>
           <td>7</td>
           <td>Fatih Kiratli</td>
-          <td>19</td>
+          <td>18.8</td>
           <td>32</td>
           <td>0</td>
           <td>10</td>
+          <td>0</td>
         </tr>
-        
       </tbody>
     </table>
   </div>
-
   <div class="section">
-    <p class="note">
-      The leaderboard is refreshed every 5 days and includes only participants who opted to be listed.
-      <p>Last updated: 01 January 2027</p>
-    </p>
+    <p class="note">The leaderboard is refreshed every 5 days and includes only participants who opted to be listed.</p>
+    <p class="note">Last updated on 01 January 2027</p>
   </div>
-
   <div class="section">
     <a class="button" href="previousScores.html">Submit Scores</a>
     <a class="button" href="index.html">Back to main page</a>
